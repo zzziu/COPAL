@@ -1,0 +1,152 @@
+[
+    {
+        "name": "AutoDock Vina Rigid Docking",
+        "category": "rigid_docking",
+        "description": "리간드 유연성을 허용하되 수용체는 강체로 처리하는 빠른 분자 도킹 방법으로, 대규모 가상 스크리닝에 적합",
+        "application": "대규모 가상 스크리닝, 히트 발굴, 결합 모드 예측, 리드 최적화 초기 평가",
+        "platforms": ["AutoDock Vina", "AutoDock4", "DOCK6", "rDock"],
+        "key_metrics": ["binding affinity (kcal/mol)", "RMSD to crystal pose", "enrichment factor", "docking score"],
+        "advantages": ["빠른 계산 속도로 대규모 스크리닝 가능", "검증된 스코어링 함수", "오픈소스 접근 가능"],
+        "limitations": ["수용체 유연성 무시", "유도 적합 효과 반영 불가", "얕은 결합 사이트에서 정확도 저하"]
+    },
+    {
+        "name": "Glide SP/XP Flexible Docking",
+        "category": "flexible_docking",
+        "description": "리간드와 선택된 수용체 잔기의 유연성을 모두 고려하는 정밀 도킹으로, 결합 모드의 정확한 예측에 최적화",
+        "application": "리드 최적화, 결합 모드 정밀 예측, 구조-활성 관계(SAR) 분석, 선택성 프로파일링",
+        "platforms": ["Schrödinger Glide", "GOLD", "FlexX", "Surflex-Dock"],
+        "key_metrics": ["GlideScore", "Emodel score", "pose RMSD", "strain energy penalty"],
+        "advantages": ["수용체 측쇄 유연성 반영", "높은 포즈 예측 정확도", "다양한 스코어링 모드(SP/XP)"],
+        "limitations": ["강체 도킹 대비 계산 비용 높음", "소프트웨어 라이선스 필요", "백본 유연성 제한적"]
+    },
+    {
+        "name": "Induced Fit Docking (IFD)",
+        "category": "induced_fit_docking",
+        "description": "리간드 결합 시 수용체 구조 변화를 반복적 도킹-리파인먼트로 모델링하는 방법",
+        "application": "알로스테릭 사이트 분석, 유도 적합 메커니즘 연구, 유연한 결합 사이트 표적, 선택적 저해제 설계",
+        "platforms": ["Schrödinger IFD", "HADDOCK", "RosettaLigand", "AutoDock-Flex"],
+        "key_metrics": ["IFD score", "Prime energy", "receptor RMSD change", "binding pocket volume change"],
+        "advantages": ["수용체 구조 변화 반영", "알로스테릭 결합 예측 가능", "결합 메커니즘 이해에 기여"],
+        "limitations": ["계산 비용 매우 높음", "수렴 문제 발생 가능", "초기 구조 의존성 큼"]
+    },
+    {
+        "name": "Ensemble Docking",
+        "category": "ensemble_docking",
+        "description": "MD 시뮬레이션이나 실험적 구조 앙상블을 사용하여 수용체 유연성을 간접적으로 고려하는 도킹 전략",
+        "application": "유연한 타겟 도킹, 크립틱 사이트 발견, 구조적 다양성 포착, 강건한 가상 스크리닝",
+        "platforms": ["AutoDock Vina (multi-receptor)", "Glide (multi-grid)", "DOCK6 ensemble", "DockThor"],
+        "key_metrics": ["best ensemble score", "consensus hit rate", "structural diversity coverage", "cross-docking success rate"],
+        "advantages": ["수용체 유연성의 실질적 반영", "크립틱 포켓 탐색 가능", "강건한 히트 발굴"],
+        "limitations": ["앙상블 생성에 추가 계산 필요", "구조 선택 기준 모호", "최적 앙상블 크기 결정 어려움"]
+    },
+    {
+        "name": "CovDock Covalent Docking",
+        "category": "covalent_docking",
+        "description": "공유 결합 저해제의 결합 메커니즘을 모델링하는 특수 도킹 방법으로, 반응성 워헤드와 표적 잔기 간 공유 결합 형성 시뮬레이션",
+        "application": "공유 결합 저해제 설계, 워헤드 최적화, 키나제/프로테아제 저해제 개발, 비가역적 약물 설계",
+        "platforms": ["Schrödinger CovDock", "GOLD (covalent)", "AutoDock4 covalent", "DOCKovalent"],
+        "key_metrics": ["covalent docking score", "warhead reactivity index", "non-covalent contribution", "selectivity ratio"],
+        "advantages": ["공유 결합 메커니즘 정확 모델링", "워헤드 반응성 평가 가능", "비가역적 저해제 최적화"],
+        "limitations": ["제한된 워헤드 유형 지원", "반응 메커니즘 사전 지정 필요", "반응 경로 역학 미반영"]
+    },
+    {
+        "name": "Fragment-Based Docking (FBDD)",
+        "category": "fragment_docking",
+        "description": "소분자 프래그먼트를 결합 사이트에 도킹하고 링크/머지하여 리드 화합물을 설계하는 전략",
+        "application": "프래그먼트 기반 약물 발견, 신규 스캐폴드 발굴, 리드 호핑, 결합 사이트 핫스팟 매핑",
+        "platforms": ["FTMap", "SEED", "AutoDock Vina (fragment)", "Schrödinger WaterMap + Glide"],
+        "key_metrics": ["fragment efficiency (LE)", "group efficiency (GE)", "hotspot overlap score", "fragment linking score"],
+        "advantages": ["화학 공간의 효율적 탐색", "높은 리간드 효율", "신규 스캐폴드 발굴 가능"],
+        "limitations": ["프래그먼트 링킹/머징 최적화 난이도", "약한 결합으로 실험 검증 어려움", "합성 가능성 제한"]
+    },
+    {
+        "name": "Protein-Protein Docking",
+        "category": "protein_protein_docking",
+        "description": "단백질-단백질 상호작용(PPI) 인터페이스를 예측하고 PPI 저해제 결합 사이트를 식별하는 도킹 방법",
+        "application": "PPI 인터페이스 예측, PPI 저해제 설계, 항체-항원 상호작용 모델링, 단백질 복합체 구조 예측",
+        "platforms": ["HADDOCK", "ClusPro", "ZDOCK", "RosettaDock"],
+        "key_metrics": ["interface RMSD (I-RMSD)", "ligand RMSD (L-RMSD)", "DockQ score", "buried surface area"],
+        "advantages": ["PPI 인터페이스 사이트 식별", "약물 불가능 표적 접근 가능", "생물학적 복합체 구조 예측"],
+        "limitations": ["높은 계산 비용", "유연한 루프 처리 어려움", "스코어링 정확도 제한적"]
+    },
+    {
+        "name": "Pharmacophore-Based Virtual Screening",
+        "category": "pharmacophore_modeling",
+        "description": "수용체-리간드 상호작용의 3D 약리작용단 모델을 구축하고 화합물 라이브러리를 필터링하는 방법",
+        "application": "가상 스크리닝 전처리, 스캐폴드 호핑, 리간드 기반 약물 설계, 활성 화합물 분류",
+        "platforms": ["Phase (Schrödinger)", "LigandScout", "Pharmer", "ZINCPharmer"],
+        "key_metrics": ["pharmacophore fit score", "ROC AUC", "hit rate", "chemical diversity of hits"],
+        "advantages": ["3D 구조-활성 관계 포착", "빠른 대규모 필터링", "스캐폴드 다양성 확보"],
+        "limitations": ["약리작용단 모델 품질 의존적", "약한 상호작용 표현 제한", "유연성 처리 제한적"]
+    },
+    {
+        "name": "Molecular Dynamics Refinement",
+        "category": "MD_simulation",
+        "description": "도킹 포즈를 분자 동역학 시뮬레이션으로 정제하여 결합 안정성과 동역학적 거동을 평가하는 방법",
+        "application": "도킹 포즈 검증 및 정제, 결합 안정성 평가, 단백질-리간드 상호작용 동역학, 용매 효과 분석",
+        "platforms": ["GROMACS", "AMBER", "OpenMM", "Desmond (Schrödinger)"],
+        "key_metrics": ["RMSD stability", "binding free energy", "residence time", "hydrogen bond occupancy"],
+        "advantages": ["동역학적 거동 포착", "용매 효과 명시적 고려", "결합 안정성 시간 분해능 평가"],
+        "limitations": ["높은 계산 비용 (ns~μs)", "력장 정확도 의존적", "충분한 샘플링 확보 어려움"]
+    },
+    {
+        "name": "Free Energy Perturbation (FEP+)",
+        "category": "FEP_calculation",
+        "description": "열역학적 섭동을 통해 화합물 간 상대 결합 자유 에너지 차이를 정밀하게 계산하는 방법",
+        "application": "리드 최적화, 구조-활성 관계 정량화, 선택성 최적화, 내성 돌연변이 영향 예측",
+        "platforms": ["Schrödinger FEP+", "AMBER TI", "GROMACS FEP", "OpenFE"],
+        "key_metrics": ["ΔΔG accuracy (kcal/mol)", "correlation R²", "cycle closure error", "convergence time"],
+        "advantages": ["높은 ΔΔG 예측 정확도 (~1 kcal/mol)", "리드 최적화 의사결정 지원", "물리 기반 정밀 계산"],
+        "limitations": ["매우 높은 계산 비용", "수렴 확인 필요", "큰 구조 변화에 부정확"]
+    },
+    {
+        "name": "MM-GBSA/MM-PBSA Rescoring",
+        "category": "MM_GBSA",
+        "description": "분자역학과 연속체 용매 모델을 결합하여 도킹 포즈의 결합 자유 에너지를 재채점하는 방법",
+        "application": "도킹 스코어 재순위화, 결합 에너지 분해 분석, 핫스팟 잔기 식별, 리드 선별",
+        "platforms": ["Prime MM-GBSA (Schrödinger)", "AMBER MMPBSA.py", "gmx_MMPBSA", "CaFE"],
+        "key_metrics": ["ΔG_bind (kcal/mol)", "per-residue decomposition", "strain energy", "solvation energy"],
+        "advantages": ["도킹 스코어 대비 향상된 상관관계", "에너지 분해로 핫스팟 식별", "FEP 대비 낮은 계산 비용"],
+        "limitations": ["엔트로피 항 근사치 사용", "용매 모델 의존적", "절대 결합 에너지 정확도 제한"]
+    },
+    {
+        "name": "ROCS Shape-Based Screening",
+        "category": "shape_based_screening",
+        "description": "리간드의 3D 형상 유사성을 기반으로 화합물 라이브러리를 스크리닝하는 리간드 기반 가상 스크리닝 방법",
+        "application": "스캐폴드 호핑, 리간드 기반 가상 스크리닝, 특허 우회 전략, 바이오아이소스테어 탐색",
+        "platforms": ["ROCS (OpenEye)", "USR/USRCAT", "ShaEP", "Phase Shape (Schrödinger)"],
+        "key_metrics": ["Tanimoto combo score", "shape Tanimoto", "color Tanimoto", "hit rate enrichment"],
+        "advantages": ["타겟 구조 불필요 (리간드 기반)", "빠른 3D 유사성 검색", "스캐폴드 다양성 확보"],
+        "limitations": ["활성 리간드 3D 구조 필요", "결합 모드 정보 미제공", "정전기 상호작용 표현 제한"]
+    },
+    {
+        "name": "AI/ML-Based Scoring Function",
+        "category": "AI_scoring",
+        "description": "딥러닝 및 그래프 신경망을 활용한 차세대 스코어링 함수로, 대규모 구조-활성 데이터에서 학습한 결합 친화도 예측",
+        "application": "도킹 스코어 개선, 가상 스크리닝 정확도 향상, 결합 친화도 예측, 분자 생성 모델 평가",
+        "platforms": ["gnina (CNN)", "DeepDock", "OnionNet", "RTMScore", "DiffDock"],
+        "key_metrics": ["Pearson correlation", "Spearman correlation", "RMSE (pKi/pIC50)", "enrichment factor"],
+        "advantages": ["전통적 스코어링 대비 높은 정확도", "비선형 상호작용 패턴 포착", "대규모 데이터 활용"],
+        "limitations": ["학습 데이터 편향 가능성", "일반화 성능 불확실", "해석 가능성 제한"]
+    },
+    {
+        "name": "Consensus Scoring Strategy",
+        "category": "consensus_scoring",
+        "description": "여러 스코어링 함수의 결과를 종합하여 거짓 양성을 줄이고 히트 발굴의 신뢰도를 높이는 전략",
+        "application": "가상 스크리닝 히트 검증, 거짓 양성 필터링, 다중 도킹 프로그램 비교, 강건한 히트 리스트 생성",
+        "platforms": ["Consensus (Vina + Glide + GOLD)", "DockRMSD", "PLIP analysis", "SAnDReS"],
+        "key_metrics": ["consensus hit rate", "rank-by-rank correlation", "intersection enrichment", "false positive reduction ratio"],
+        "advantages": ["단일 스코어링 대비 높은 신뢰도", "거짓 양성 감소", "다양한 관점 통합"],
+        "limitations": ["계산 비용 배수 증가", "최적 합의 방법 선택 어려움", "상관된 스코어링 함수 간 중복"]
+    },
+    {
+        "name": "Blind Docking (Global Search)",
+        "category": "blind_docking",
+        "description": "결합 사이트 정보 없이 단백질 전체 표면을 탐색하여 잠재적 결합 부위를 발견하는 전역 도킹 방법",
+        "application": "결합 사이트 발견, 알로스테릭 사이트 탐색, 다중 결합 모드 탐색, 새로운 표적 검증",
+        "platforms": ["AutoDock Vina (large box)", "CB-Dock2", "COACH", "FPocket + Vina"],
+        "key_metrics": ["binding site prediction accuracy", "pocket druggability score", "global docking score", "site diversity index"],
+        "advantages": ["사전 결합 사이트 정보 불필요", "알로스테릭 사이트 발견 가능", "편향 없는 결합 탐색"],
+        "limitations": ["넓은 탐색 공간으로 계산 비용 증가", "낮은 스코어링 정확도", "거짓 양성 사이트 다수"]
+    }
+]

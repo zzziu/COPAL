@@ -1,0 +1,152 @@
+[
+    {
+        "name": "Anderson Constitutive Promoters (J23100 series)",
+        "category": "promoter",
+        "description": "Anderson 라이브러리 구성적 프로모터 시리즈. 다양한 발현 강도를 제공하는 표준화된 프로모터 패밀리로, iGEM 커뮤니티에서 가장 널리 사용됨",
+        "application": "구성적 유전자 발현 제어, 발현 강도 튜닝, 유전자 회로 설계 시 기본 전사 조절 요소",
+        "platforms": ["E. coli", "Bacillus subtilis", "Pseudomonas"],
+        "key_metrics": ["상대 프로모터 강도 (RPU)", "전사 개시 속도", "발현 균일성"],
+        "advantages": ["잘 특성화된 발현 강도 범위", "숙주 독립적 표준 측정 단위 (RPU) 제공", "라이브러리 내 연속적 강도 분포"],
+        "limitations": ["문맥 의존적 발현 변이 가능", "온도/배지 조건에 따른 변동", "높은 강도 프로모터에서 대사 부담 증가"]
+    },
+    {
+        "name": "T7/lac Inducible Promoter System",
+        "category": "promoter",
+        "description": "T7 RNA 중합효소 기반 유도성 프로모터 시스템. IPTG 유도로 매우 높은 수준의 유전자 발현을 달성하며, 단백질 과발현에 널리 사용",
+        "application": "고수준 재조합 단백질 발현, 유도성 유전자 발현 제어, 산업용 단백질 생산",
+        "platforms": ["E. coli BL21(DE3)", "E. coli Rosetta", "E. coli SHuffle"],
+        "key_metrics": ["유도 배수 (fold induction)", "기저 발현 수준 (leakiness)", "최대 발현량"],
+        "advantages": ["극히 높은 발현 수준 달성 가능", "IPTG 농도로 발현량 조절 가능", "광범위한 상업적 벡터 시스템 이용 가능"],
+        "limitations": ["BL21(DE3) 등 T7 RNAP 발현 숙주 필수", "IPTG 비용 및 독성 고려 필요", "기저 누출 발현으로 독성 단백질 발현 시 문제"]
+    },
+    {
+        "name": "pBAD Arabinose-Inducible Promoter",
+        "category": "promoter",
+        "description": "아라비노스 유도성 프로모터 시스템. 글루코스에 의한 억제와 아라비노스에 의한 유도로 타이트한 발현 조절이 가능",
+        "application": "독성 단백질 발현, 용량 의존적 발현 조절, 유전자 회로의 정밀 조절 요소",
+        "platforms": ["E. coli", "Salmonella", "Pseudomonas"],
+        "key_metrics": ["유도 배수", "억제 효율 (글루코스)", "농도-반응 곡선 (Hill coefficient)"],
+        "advantages": ["타이트한 억제 가능 (글루코스 catabolite repression)", "저렴하고 비독성인 유도인자 (아라비노스)", "All-or-none 또는 graded response 선택 가능"],
+        "limitations": ["아라비노스 대사 경로가 있는 균주에서 유도인자 소모", "세포 간 발현 이질성 (all-or-none)", "최대 발현 수준이 T7보다 낮음"]
+    },
+    {
+        "name": "Community RBS Library (BCD)",
+        "category": "rbs",
+        "description": "Bicistronic Design (BCD) 기반 표준 RBS 라이브러리. 선행 유전자 mRNA 구조에 독립적인 번역 개시를 보장하는 이중시스트론 설계",
+        "application": "번역 효율 표준화, 다중 유전자 오페론 발현 최적화, 문맥 독립적 번역 개시",
+        "platforms": ["E. coli", "Bacillus", "Gram-negative bacteria"],
+        "key_metrics": ["번역 개시 속도 (TIR)", "문맥 독립성 지수", "발현 재현성"],
+        "advantages": ["mRNA 2차 구조에 독립적인 번역 효율", "다중 유전자 발현 시 예측 가능한 비율 조절", "표준화된 측정 데이터 제공"],
+        "limitations": ["추가 시스트론으로 인한 서열 길이 증가", "일부 숙주에서 BCD 효율 검증 미비", "극도로 높은 번역률 달성 어려움"]
+    },
+    {
+        "name": "RBS Calculator (Salis Lab)",
+        "category": "rbs",
+        "description": "열역학 모델 기반 RBS 설계 도구. mRNA 2차 구조와 리보솜 결합 자유 에너지를 계산하여 원하는 번역 개시 속도의 RBS 서열을 설계",
+        "application": "맞춤형 RBS 서열 설계, 번역 효율 예측 및 최적화, 대사 경로 효소 발현 비율 조절",
+        "platforms": ["E. coli", "Bacillus subtilis", "Corynebacterium glutamicum", "다양한 원핵생물"],
+        "key_metrics": ["번역 개시 속도 (au)", "Gibbs 자유 에너지 (kcal/mol)", "예측-실험 상관계수"],
+        "advantages": ["100,000배 이상 동적 범위의 번역 제어", "서열 수준 설계로 실험 반복 최소화", "웹 도구로 접근성 높음"],
+        "limitations": ["예측 정확도는 숙주 및 조건에 따라 변동", "비표준 코돈 사용이나 특수 서열 구조에서 오차 증가", "진핵생물 적용 제한적"]
+    },
+    {
+        "name": "Double Terminator (BBa_B0015)",
+        "category": "terminator",
+        "description": "B0010-B0012 이중 전사 종결자. 두 개의 강력한 전사 종결자를 직렬 연결하여 99% 이상의 전사 종결 효율을 달성",
+        "application": "유전자 회로 내 전사 절연(insulation), 하류 유전자 리드스루 방지, 다중 유전자 구성체의 전사 단위 분리",
+        "platforms": ["E. coli", "Bacillus", "대부분의 원핵생물"],
+        "key_metrics": ["전사 종결 효율 (%)", "리드스루 비율", "역방향 전사 차단율"],
+        "advantages": ["iGEM 표준 파츠로 광범위하게 검증됨", "99% 이상 전사 종결 효율", "양방향 절연 효과"],
+        "limitations": ["서열 길이(129bp)로 소형 구성체에서 부담", "일부 RNA 중합효소(T7 등)에서 종결 효율 감소", "반복 서열로 인한 재조합 위험"]
+    },
+    {
+        "name": "GFP Reporter (sfGFP, mNeonGreen)",
+        "category": "reporter",
+        "description": "형광 단백질 리포터 시스템. superfolder GFP(sfGFP)와 mNeonGreen 등 차세대 형광 단백질로 유전자 발현 정량적 모니터링 가능",
+        "application": "프로모터/RBS 강도 측정, 단일 세포 수준 발현 분석, 유세포분석 기반 고속 스크리닝",
+        "platforms": ["E. coli", "Saccharomyces cerevisiae", "CHO cells", "대부분의 모델 생물"],
+        "key_metrics": ["형광 강도 (MEFL)", "성숙 시간 (maturation time)", "양자 수율 (quantum yield)"],
+        "advantages": ["비파괴적 실시간 측정 가능", "FACS 기반 고속 스크리닝 호환", "표준 교정 비드(MEFL)로 정량적 비교 가능"],
+        "limitations": ["형광 성숙에 시간 소요 (15-30분)", "혐기 조건에서 크로모포어 형성 불가", "자가 형광과의 구별이 약한 발현 시 어려움"]
+    },
+    {
+        "name": "Luciferase Reporter (NanoLuc)",
+        "category": "reporter",
+        "description": "NanoLuc 생물발광 리포터. 19kDa의 소형 루시퍼라아제로 극히 높은 감도의 발광 기반 유전자 발현 측정 시스템",
+        "application": "극미량 유전자 발현 검출, 약한 프로모터 활성 측정, 동적 유전자 발현 모니터링",
+        "platforms": ["E. coli", "mammalian cells", "Saccharomyces cerevisiae"],
+        "key_metrics": ["발광 강도 (RLU)", "반감기 (signal half-life)", "신호 대 잡음비 (S/N ratio)"],
+        "advantages": ["GFP 대비 100배 이상 감도", "소형 크기(19kDa)로 융합 단백질에 적합", "산소 비의존적 기질 반응"],
+        "limitations": ["외부 기질(furimazine) 첨가 필요", "실시간 연속 측정에 기질 공급 필요", "생체내(in vivo) 이미징 시 기질 투과성 고려"]
+    },
+    {
+        "name": "BioBrick Standard Assembly (RFC10)",
+        "category": "assembly_standard",
+        "description": "BioBrick 표준 어셈블리. EcoRI/XbaI와 SpeI/PstI 제한효소 사이트를 이용한 순차적 파츠 조립 표준으로, iGEM의 기본 어셈블리 규격",
+        "application": "표준 바이오파츠 순차 조립, iGEM 프로젝트 파츠 호환, 교육용 합성생물학 실습",
+        "platforms": ["E. coli", "iGEM standard vectors (pSB1C3 등)"],
+        "key_metrics": ["조립 효율 (%)", "콜로니 수", "정확 클론 비율"],
+        "advantages": ["가장 큰 표준 파츠 라이브러리(iGEM Registry)", "간단한 프로토콜(제한효소 절단 + 결찰)", "범용적 호환성"],
+        "limitations": ["순차 조립만 가능(하나씩 추가)", "흔적 서열(scar) 8bp 삽입", "대규모 다중 파츠 조립에 비효율적"]
+    },
+    {
+        "name": "Golden Gate (MoClo/Type IIS)",
+        "category": "assembly_standard",
+        "description": "Type IIS 제한효소(BsaI, BpiI) 기반 원팟 다중 파츠 어셈블리. MoClo(Modular Cloning) 시스템으로 표준화된 계층적 어셈블리 체계 제공",
+        "application": "다중 유전자 경로 원팟 조립, 조합적 라이브러리 구축, 대규모 유전자 회로 구성",
+        "platforms": ["E. coli", "Saccharomyces cerevisiae", "식물 (plant synthetic biology)"],
+        "key_metrics": ["원팟 조립 효율 (%)", "최대 조립 파트 수", "정확 클론 비율"],
+        "advantages": ["한 번의 반응으로 최대 6-12개 파츠 동시 조립", "무흔적(scarless) 또는 최소 흔적 조립 가능", "계층적 조립으로 대규모 구성체 구축"],
+        "limitations": ["파츠 내부에 BsaI/BpiI 사이트가 없어야 함 (domestication 필요)", "4bp 오버행 설계 최적화 필요", "초기 벡터 키트 구축에 시간 소요"]
+    },
+    {
+        "name": "Gibson Assembly",
+        "category": "assembly_standard",
+        "description": "T5 엑소뉴클레아제, Phusion 중합효소, Taq 리가아제를 이용한 등온 원팟 DNA 어셈블리. 서열 비의존적 연결이 가능한 범용 어셈블리 방법",
+        "application": "대형 DNA 구성체 조립, 유전체 편집 구성체 제작, 유전자 합성 단편 조립",
+        "platforms": ["E. coli", "Saccharomyces cerevisiae", "mammalian cells", "모든 숙주"],
+        "key_metrics": ["조립 효율 (%)", "최대 조립 단편 크기", "오버랩 길이 최적값"],
+        "advantages": ["제한효소 사이트 불필요 (서열 비의존적)", "무흔적 어셈블리 가능", "대형 DNA 단편 (수십 kb) 조립 가능"],
+        "limitations": ["반복 서열이 있는 단편에서 오류율 증가", "오버랩 영역 설계 필요 (20-40bp)", "3개 이상 단편 동시 조립 시 효율 감소 가능"]
+    },
+    {
+        "name": "BASIC Assembly",
+        "category": "assembly_standard",
+        "description": "Biopart Assembly Standard for Idempotent Cloning. 링커 기반 표준화된 다중 파츠 어셈블리로, iP/iS prefix/suffix와 BASIC 링커를 사용",
+        "application": "조합적 경로 최적화, 표준화된 다중 유전자 조립, 자동화 호환 워크플로우",
+        "platforms": ["E. coli", "자동화 워크스테이션 호환"],
+        "key_metrics": ["조립 정확도 (%)", "링커 다양성", "자동화 호환성"],
+        "advantages": ["멱등성(idempotent) 조립으로 반복 사용 가능", "링커 기반 조합적 설계 용이", "액체 핸들링 로봇과 높은 호환성"],
+        "limitations": ["BASIC 링커 서열 삽입됨 (21bp)", "전용 벡터 및 링커 키트 필요", "커뮤니티 크기가 Golden Gate보다 작음"]
+    },
+    {
+        "name": "Antibiotic Resistance Cassettes",
+        "category": "selection_marker",
+        "description": "항생제 내성 유전자 카세트. 암피실린(AmpR), 카나마이신(KanR), 클로람페니콜(CmR), 스펙티노마이신(SpecR) 등 다양한 선택 마커",
+        "application": "플라스미드 유지 선택, 형질전환체 선별, 다중 플라스미드 공존 시스템 구축",
+        "platforms": ["E. coli", "Bacillus", "Pseudomonas", "대부분의 원핵생물"],
+        "key_metrics": ["최소 억제 농도 (MIC)", "선택 효율", "플라스미드 안정성"],
+        "advantages": ["가장 널리 사용되고 검증된 선택 시스템", "다양한 항생제 옵션으로 다중 선택 가능", "상업적 벡터에 이미 탑재"],
+        "limitations": ["항생제 사용에 대한 규제 및 환경 우려", "내성 확산 위험 (수평적 유전자 전달)", "산업 규모에서 항생제 비용 증가"]
+    },
+    {
+        "name": "Auxotrophic Selection Markers",
+        "category": "selection_marker",
+        "description": "영양요구성 선택 마커. URA3, LEU2, TRP1 등 필수 대사 유전자를 이용한 항생제 무사용 선택 시스템",
+        "application": "효모 유전자 조작, 항생제 프리 산업 균주 개발, 생물안전성 봉쇄 전략",
+        "platforms": ["Saccharomyces cerevisiae", "Pichia pastoris", "E. coli 영양요구 균주"],
+        "key_metrics": ["선택 효율", "영양요구 성장률 차이", "마커 재활용 효율 (Cre-lox 등)"],
+        "advantages": ["항생제 불필요 (규제 친화적)", "마커 재활용 시스템과 결합 가능", "산업 스케일 배양에 적합"],
+        "limitations": ["숙주 균주에 해당 유전자 결손 필요", "영양요구성 균주 생장 속도 감소 가능", "원핵생물 적용 시 선택지 제한적"]
+    },
+    {
+        "name": "Degradation Tags (SsrA/LAA)",
+        "category": "protein_tag",
+        "description": "단백질 분해 태그 (SsrA/LAA 계열). ClpXP/ClpAP 프로테아제에 의한 표적 단백질 분해를 유도하여 단백질 수준의 동적 제어 가능",
+        "application": "유전자 회로 동적 범위 확장, 단백질 반감기 조절, 펄스 발생기 및 오실레이터 설계",
+        "platforms": ["E. coli", "Bacillus subtilis", "Caulobacter crescentus"],
+        "key_metrics": ["단백질 반감기 (분)", "분해 속도 상수", "분해 태그 강도 순위 (LAA > AAV > ASV)"],
+        "advantages": ["단백질 수준의 빠른 동적 제어 가능", "다양한 강도의 분해 태그 선택 가능", "유전자 회로 타이밍 조절에 필수적"],
+        "limitations": ["ClpXP 프로테아제 용량에 의한 포화 가능", "분해 태그가 단백질 접힘/기능에 영향 가능", "숙주 프로테아제 시스템에 대사 부담 증가"]
+    }
+]

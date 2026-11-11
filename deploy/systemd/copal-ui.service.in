@@ -1,0 +1,23 @@
+[Unit]
+Description=COPAL Streamlit UI
+After=copal-api.service
+PartOf=copal.target
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_ROOT@
+# 화면이 부를 API 주소 — .env 에 KRIBB_WEB_API_BASE_URL 이 있으면 그 값이 이긴다(EnvironmentFile 이 덮어쓴다).
+Environment=KRIBB_WEB_API_BASE_URL=http://localhost:@API_PORT@
+EnvironmentFile=@PROJECT_ROOT@/.env
+Environment=PYTHONPATH=@PROJECT_ROOT@
+ExecStart=@PROJECT_ROOT@/env/bin/python -m streamlit run web/app.py \
+    --server.port @UI_PORT@ --server.address @UI_BIND@ \
+    --server.baseUrlPath app \
+    --server.headless true --browser.gatherUsageStats false
+Restart=always
+RestartSec=5
+StandardOutput=append:@PROJECT_ROOT@/logs/ui.log
+StandardError=append:@PROJECT_ROOT@/logs/ui.log
+
+[Install]
+WantedBy=copal.target

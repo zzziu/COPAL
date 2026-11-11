@@ -1,0 +1,248 @@
+[
+    {
+        "component_type": "scFv",
+        "name": "FMC63 anti-CD19",
+        "target_antigen": "CD19",
+        "binding_affinity_kd_nm": 0.3,
+        "species_origin": "mouse",
+        "humanized": false,
+        "clinical_trials": ["ZUMA-1", "JULIET", "ELIANA"],
+        "approved_products": ["Yescarta", "Kymriah"],
+        "notes": "Most widely used anti-CD19 scFv in approved CAR-T products. Derived from murine hybridoma FMC63 targeting the extracellular domain of CD19."
+    },
+    {
+        "component_type": "scFv",
+        "name": "SJ25C1 anti-CD19",
+        "target_antigen": "CD19",
+        "binding_affinity_kd_nm": 0.2,
+        "species_origin": "mouse",
+        "humanized": false,
+        "clinical_trials": ["NCT01044069"],
+        "approved_products": [],
+        "notes": "Alternative anti-CD19 scFv with slightly higher affinity than FMC63. Used in early Memorial Sloan Kettering CAR-T trials."
+    },
+    {
+        "component_type": "scFv",
+        "name": "BCMA-targeting scFv (bb2121)",
+        "target_antigen": "BCMA",
+        "binding_affinity_kd_nm": 1.5,
+        "species_origin": "mouse",
+        "humanized": true,
+        "clinical_trials": ["KarMMa", "KarMMa-3"],
+        "approved_products": ["Abecma"],
+        "notes": "Anti-BCMA scFv used in idecabtagene vicleucel (Abecma) for relapsed/refractory multiple myeloma. BCMA is selectively expressed on plasma cells."
+    },
+    {
+        "component_type": "scFv",
+        "name": "LCAR-B38M anti-BCMA (biepitope)",
+        "target_antigen": "BCMA",
+        "binding_affinity_kd_nm": 0.8,
+        "species_origin": "llama",
+        "humanized": true,
+        "clinical_trials": ["CARTITUDE-1", "CARTITUDE-4"],
+        "approved_products": ["Carvykti"],
+        "notes": "Biepitope BCMA-targeting nanobody-based binding domain in ciltacabtagene autoleucel (Carvykti). Two VHH domains binding distinct BCMA epitopes for enhanced avidity."
+    },
+    {
+        "component_type": "scFv",
+        "name": "m971 anti-CD22",
+        "target_antigen": "CD22",
+        "binding_affinity_kd_nm": 2.0,
+        "species_origin": "human",
+        "humanized": true,
+        "clinical_trials": ["NCT02315612", "NCT04088890"],
+        "approved_products": [],
+        "notes": "Fully human anti-CD22 scFv for B-ALL patients with CD19-negative relapse. Targets membrane-proximal epitope of CD22 for improved CAR function."
+    },
+    {
+        "component_type": "scFv",
+        "name": "4D5 anti-HER2 (trastuzumab-derived)",
+        "target_antigen": "HER2",
+        "binding_affinity_kd_nm": 5.0,
+        "species_origin": "mouse",
+        "humanized": true,
+        "clinical_trials": ["NCT00924287", "NCT02442297"],
+        "approved_products": [],
+        "notes": "Derived from trastuzumab (Herceptin) mAb. High-affinity variant showed fatal on-target off-tumor toxicity; affinity-tuned variants with Kd ~50nM showed improved safety profile."
+    },
+    {
+        "component_type": "scFv",
+        "name": "14g2a anti-GD2",
+        "target_antigen": "GD2",
+        "binding_affinity_kd_nm": 10.0,
+        "species_origin": "mouse",
+        "humanized": true,
+        "clinical_trials": ["NCT01822652", "NCT03635632"],
+        "approved_products": [],
+        "notes": "Anti-GD2 scFv for neuroblastoma and other GD2-expressing solid tumors. GD2 is a disialoganglioside highly expressed on neuroblastoma with limited normal tissue expression."
+    },
+    {
+        "component_type": "scFv",
+        "name": "SS1 anti-Mesothelin",
+        "target_antigen": "Mesothelin",
+        "binding_affinity_kd_nm": 11.0,
+        "species_origin": "mouse",
+        "humanized": true,
+        "clinical_trials": ["NCT02159716", "NCT01583686"],
+        "approved_products": [],
+        "notes": "Anti-mesothelin scFv for mesothelioma, ovarian, and pancreatic cancers. Mesothelin is overexpressed on multiple solid tumors with limited expression on mesothelial cells."
+    },
+    {
+        "component_type": "scFv",
+        "name": "Leu-16 anti-CD20",
+        "target_antigen": "CD20",
+        "binding_affinity_kd_nm": 3.5,
+        "species_origin": "mouse",
+        "humanized": true,
+        "clinical_trials": ["NCT03277729", "NCT04007029"],
+        "approved_products": [],
+        "notes": "Anti-CD20 scFv for B-cell lymphomas. CD20 is an alternative B-cell target for CD19-negative relapse cases. Lower internalization rate than CD19."
+    },
+    {
+        "component_type": "hinge",
+        "name": "CD8\u03b1 hinge",
+        "length_aa": 45,
+        "flexibility": "moderate",
+        "advantages": ["Optimal distance for small epitopes", "Low immunogenicity", "Reduced activation-induced cell death"],
+        "disadvantages": ["May be suboptimal for membrane-proximal epitopes"],
+        "used_in": ["Kymriah", "Breyanzi"]
+    },
+    {
+        "component_type": "hinge",
+        "name": "IgG4 hinge (mutated)",
+        "length_aa": 12,
+        "flexibility": "low",
+        "advantages": ["Short spacer for membrane-proximal epitopes", "S228P mutation prevents Fab-arm exchange"],
+        "disadvantages": ["Potential Fc receptor binding if CH2/CH3 included", "May trigger off-target activation"],
+        "used_in": ["Some academic CAR-T constructs"]
+    },
+    {
+        "component_type": "hinge",
+        "name": "CD28 hinge",
+        "length_aa": 39,
+        "flexibility": "moderate",
+        "advantages": ["Integral part of CD28 costimulatory domain", "Proven clinical track record"],
+        "disadvantages": ["Higher tonic signaling reported in some contexts"],
+        "used_in": ["Yescarta", "Tecartus"]
+    },
+    {
+        "component_type": "hinge",
+        "name": "IgG1 hinge-CH2-CH3",
+        "length_aa": 229,
+        "flexibility": "high",
+        "advantages": ["Long spacer for membrane-proximal epitopes", "Improved target accessibility"],
+        "disadvantages": ["Fc receptor binding causes off-target activation", "Requires CH2 mutations (L235E, N297Q) to abrogate FcR binding"],
+        "used_in": ["Research constructs for GD2, MUC1"]
+    },
+    {
+        "component_type": "transmembrane",
+        "name": "CD8\u03b1 TM",
+        "stability": "high",
+        "dimerization": false,
+        "advantages": ["Stable membrane anchoring", "Minimal tonic signaling", "Does not promote CAR clustering"],
+        "disadvantages": ["Monomeric; lower avidity vs dimeric TM"],
+        "used_in": ["Kymriah", "Breyanzi"]
+    },
+    {
+        "component_type": "transmembrane",
+        "name": "CD28 TM",
+        "stability": "high",
+        "dimerization": true,
+        "advantages": ["Promotes CAR dimerization and enhanced signaling", "Stable membrane insertion"],
+        "disadvantages": ["Higher tonic signaling may accelerate exhaustion", "Associated with increased cytokine release"],
+        "used_in": ["Yescarta", "Tecartus"]
+    },
+    {
+        "component_type": "transmembrane",
+        "name": "CD3\u03b6 TM",
+        "stability": "moderate",
+        "dimerization": true,
+        "advantages": ["Natural TCR complex component", "Promotes association with endogenous CD3 signaling"],
+        "disadvantages": ["May compete with endogenous TCR assembly", "Less commonly used in clinical CARs"],
+        "used_in": ["First-generation CAR constructs"]
+    },
+    {
+        "component_type": "costimulatory",
+        "name": "4-1BB (CD137)",
+        "generation": "2nd",
+        "signaling_characteristics": "Promotes T cell persistence and memory formation via TRAF1/TRAF2-mediated NF-\u03baB signaling",
+        "advantages": ["Enhanced T cell persistence", "Lower exhaustion and tonic signaling", "Promotes central memory phenotype", "Lower CRS incidence"],
+        "disadvantages": ["Slower initial expansion kinetics", "Lower peak CAR-T levels"],
+        "used_in": ["Kymriah", "Breyanzi", "Abecma"]
+    },
+    {
+        "component_type": "costimulatory",
+        "name": "CD28",
+        "generation": "2nd",
+        "signaling_characteristics": "Rapid T cell activation and proliferation via PI3K/Akt/mTOR signaling pathway",
+        "advantages": ["Rapid expansion and effector function", "Strong cytolytic activity", "Higher peak CAR-T cell levels"],
+        "disadvantages": ["Faster exhaustion", "Higher CRS/ICANS incidence", "Predominantly effector memory phenotype"],
+        "used_in": ["Yescarta", "Tecartus"]
+    },
+    {
+        "component_type": "costimulatory",
+        "name": "ICOS",
+        "generation": "2nd",
+        "signaling_characteristics": "Promotes Th17-like polarization and enhanced persistence in solid tumors via PI3K signaling",
+        "advantages": ["Superior persistence in solid tumors", "Enhanced Th17 polarization", "Improved tumor infiltration"],
+        "disadvantages": ["Less clinical data than CD28/4-1BB", "May require combination with other domains"],
+        "used_in": ["Research and early-phase solid tumor trials"]
+    },
+    {
+        "component_type": "costimulatory",
+        "name": "OX40 (CD134)",
+        "generation": "3rd (typically combined)",
+        "signaling_characteristics": "Enhances T cell survival via TRAF2/TRAF5-mediated anti-apoptotic signaling (Bcl-2, Bcl-xL upregulation)",
+        "advantages": ["Enhanced T cell survival", "Synergistic with CD28 in 3rd-gen CARs", "Promotes long-lived memory cells"],
+        "disadvantages": ["Limited efficacy as sole costimulatory domain", "Best used in tandem with CD28 or 4-1BB"],
+        "used_in": ["3rd-generation CAR research constructs"]
+    },
+    {
+        "component_type": "signaling",
+        "name": "CD3\u03b6",
+        "role": "Primary activation signal (Signal 1)",
+        "itam_count": 3,
+        "notes": "Essential component in all CAR generations. Contains 3 ITAMs for ZAP-70 recruitment and downstream TCR signaling cascade activation."
+    },
+    {
+        "component_type": "signaling",
+        "name": "CD3\u03b6 (1XX mutant)",
+        "role": "Attenuated primary signal with single functional ITAM",
+        "itam_count": 1,
+        "notes": "Two of three ITAMs mutated (XX) to reduce tonic signaling. Shown to enhance T cell persistence and reduce exhaustion while maintaining anti-tumor efficacy in preclinical models."
+    },
+    {
+        "component_type": "signaling",
+        "name": "FcR\u03b3",
+        "role": "Alternative primary activation signal",
+        "itam_count": 1,
+        "notes": "Single ITAM domain from Fc epsilon receptor gamma chain. Lower signaling intensity than CD3\u03b6 promotes less differentiated T cell phenotype with enhanced stemness characteristics."
+    },
+    {
+        "component_type": "safety_switch",
+        "name": "iCasp9 (inducible Caspase 9)",
+        "mechanism": "Inducible apoptosis via AP1903 (rimiducid) chemical dimerizer that activates Caspase 9-mediated intrinsic apoptosis pathway",
+        "activation_time_hours": "0.5-2",
+        "advantages": ["Rapid and efficient cell elimination (>90% within 2h)", "Clinical validation in haploidentical HSCT", "Does not require cell surface expression"],
+        "disadvantages": ["Irreversible cell elimination", "Requires AP1903 drug availability"],
+        "clinical_use": "Used in BPX-501 haploidentical stem cell transplant (Bellicum Pharmaceuticals)"
+    },
+    {
+        "component_type": "safety_switch",
+        "name": "Truncated EGFR (EGFRt)",
+        "mechanism": "Surface-expressed truncated EGFR acts as antibody-dependent cell elimination target via cetuximab (anti-EGFR mAb) + complement/NK-mediated lysis",
+        "activation_time_hours": "4-24",
+        "advantages": ["Dual function: tracking marker and safety switch", "Uses FDA-approved cetuximab", "Enables FACS-based cell detection"],
+        "disadvantages": ["Slower elimination than iCasp9", "Requires functional immune effectors", "May be less effective in immunocompromised patients"],
+        "clinical_use": "Used in multiple City of Hope and Fred Hutch CAR-T trials"
+    },
+    {
+        "component_type": "safety_switch",
+        "name": "HSV-TK (Herpes Simplex Virus Thymidine Kinase)",
+        "mechanism": "Converts ganciclovir prodrug to toxic triphosphate form, causing DNA chain termination and apoptosis in dividing cells",
+        "activation_time_hours": "24-72",
+        "advantages": ["Extensive clinical experience in HSCT setting", "Selective for dividing cells"],
+        "disadvantages": ["Slow onset of action (days)", "Immunogenic (viral protein)", "Only kills actively dividing cells", "Conflicts with ganciclovir antiviral prophylaxis"],
+        "clinical_use": "First safety switch used in clinical donor lymphocyte infusions (Bonini et al., 1997)"
+    }
+]

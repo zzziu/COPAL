@@ -1,0 +1,33 @@
+Tabler Icons — https://tabler.io/icons
+MIT License, Copyright (c) 2020-2024 Paweł Kuna
+
+여기 담긴 SVG 는 @tabler/icons@3.31.0 의 outline 세트에서 가져온 것이다.
+랜딩 생성기(scripts/generate_landing.py)가 빌드 시 인라인하므로, 페이지는
+외부 CDN 을 호출하지 않는다 — 연구 데이터가 밖으로 나가지 않는다는 이 제품의
+약속을 페이지 자신이 어기지 않게 하려는 것이다.
+
+=====================================================================
+원문 (https://github.com/tabler/tabler-icons/blob/v3.31.0/LICENSE)
+=====================================================================
+
+MIT License
+
+Copyright (c) 2020-2024 Paweł Kuna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

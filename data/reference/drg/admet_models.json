@@ -1,0 +1,152 @@
+[
+    {
+        "name": "Caco-2 Permeability Prediction",
+        "category": "caco2_permeability",
+        "description": "Caco-2 세포 단층막 투과성 예측 모델로, 경구 흡수 잠재력을 평가. Papp 값을 기반으로 장관 투과성 분류",
+        "application": "경구 흡수 스크리닝, 장관 투과성 평가, 흡수 메커니즘 분류 (수동 확산 vs 능동 수송)",
+        "platforms": ["SwissADME", "pkCSM", "admetSAR", "ADMETlab 2.0"],
+        "key_metrics": ["Papp (cm/s)", "efflux ratio", "absorptive permeability", "log Papp classification"],
+        "advantages": ["경구 흡수 조기 스크리닝 가능", "in silico 대용으로 비용 절감", "transcellular/paracellular 경로 구분"],
+        "limitations": ["CYP 대사 반영 제한적", "Caco-2 클론 간 변이", "능동 수송 예측 정확도 낮음"]
+    },
+    {
+        "name": "Aqueous Solubility Prediction",
+        "category": "solubility",
+        "description": "수용해도 예측 모델로, 약물의 물에 대한 용해성을 log S 값으로 예측. 제형 설계 및 경구 생체이용률 평가 핵심",
+        "application": "제형 설계 최적화, BCS 분류, 리드 최적화 단계 용해도 스크리닝, crystalline/amorphous 형태 평가",
+        "platforms": ["SwissADME", "ALOGPS", "pkCSM", "ADMETlab 2.0", "OSIRIS DataWarrior"],
+        "key_metrics": ["log S (mol/L)", "intrinsic solubility", "pH-dependent solubility", "thermodynamic solubility"],
+        "advantages": ["BCS 분류 조기 예측", "다양한 pH 조건 시뮬레이션", "제형 전략 수립 지원"],
+        "limitations": ["결정형에 따른 변이 반영 어려움", "염 형태 효과 예측 제한", "고분자 화합물 정확도 감소"]
+    },
+    {
+        "name": "Plasma Protein Binding Prediction",
+        "category": "plasma_protein_binding",
+        "description": "혈장 단백질 결합률 예측 모델로, 알부민 및 α1-acid glycoprotein 결합 비율을 산출하여 유리 약물 농도 추정",
+        "application": "유리 약물 농도 예측, 분포 용적 추정, 약물 상호작용 평가, 치료 약물 모니터링 설계",
+        "platforms": ["pkCSM", "SwissADME", "ADMETlab 2.0", "PreADMET"],
+        "key_metrics": ["% bound", "fu (fraction unbound)", "Kd (dissociation constant)", "binding site classification"],
+        "advantages": ["PK 파라미터 예측의 핵심 입력값", "조직 분포 예측 연계", "약물 상호작용 위험 조기 평가"],
+        "limitations": ["질환 상태에 따른 변이 미반영", "다중 결합 사이트 모델링 복잡", "고결합률 약물 정확도 한계"]
+    },
+    {
+        "name": "CYP Inhibition Prediction",
+        "category": "CYP_inhibition",
+        "description": "주요 CYP450 아형(1A2, 2C9, 2C19, 2D6, 3A4) 억제 예측 모델로, 약물-약물 상호작용 위험 평가",
+        "application": "DDI 위험 평가, 리드 최적화 SAR 분석, CYP 선택성 프로파일링, 규제 제출 자료 지원",
+        "platforms": ["SwissADME", "pkCSM", "admetSAR", "ADMETlab 2.0", "StarDrop"],
+        "key_metrics": ["IC50 classification", "Ki value", "time-dependent inhibition", "mechanism-based inactivation"],
+        "advantages": ["5대 CYP 아형 동시 스크리닝", "DDI 위험 조기 식별", "구조-활성 관계 도출 지원"],
+        "limitations": ["시간 의존적 억제 예측 어려움", "대사체에 의한 억제 미반영", "in vivo 상관성 제한적"]
+    },
+    {
+        "name": "CYP Metabolism Site Prediction",
+        "category": "CYP_metabolism",
+        "description": "CYP450 효소에 의한 대사 부위(site of metabolism) 예측 및 대사 안정성 평가. 주요 대사 경로 식별",
+        "application": "대사 안정성 최적화, 대사 차단기 설계, 전구약물 설계, 대사체 식별 지원",
+        "platforms": ["SMARTCyp", "FAME", "StarDrop P450", "Xenosite", "ADMETlab 2.0"],
+        "key_metrics": ["site of metabolism probability", "metabolic stability (t1/2)", "CLint", "metabolite identification"],
+        "advantages": ["대사 취약 부위 시각화", "대사 안정성 최적화 가이드", "다양한 CYP 아형 대사 경로 예측"],
+        "limitations": ["Phase II 대사 예측 제한적", "반응성 대사체 예측 어려움", "비-CYP 대사 (UGT, FMO 등) 미포함"]
+    },
+    {
+        "name": "hERG Toxicity Prediction",
+        "category": "hERG_toxicity",
+        "description": "hERG 칼륨 채널 억제 예측 모델로, QT 연장 및 심장 부정맥 위험을 조기에 평가",
+        "application": "심장 안전성 스크리닝, QT 연장 위험 평가, 리드 최적화 시 심독성 회피, ICH S7B 대응",
+        "platforms": ["Pred-hERG", "pkCSM", "admetSAR", "ADMETlab 2.0", "CardioTox"],
+        "key_metrics": ["pIC50 (hERG)", "hERG inhibition class", "cardiac safety margin", "APD90 prolongation"],
+        "advantages": ["심장독성 조기 제거 가능", "비용 효율적 가상 스크리닝", "ICH 가이드라인 준수 지원"],
+        "limitations": ["multi-ion channel 효과 미반영", "trafficking 저해 예측 불가", "in vivo QT 연장 상관성 한계"]
+    },
+    {
+        "name": "Hepatotoxicity Prediction",
+        "category": "hepatotoxicity",
+        "description": "약물 유도 간손상(DILI) 위험을 예측하는 모델로, 미토콘드리아 독성, 담즙울체, 반응성 대사체 형성 등 다경로 평가",
+        "application": "DILI 위험 조기 평가, 간 안전성 스크리닝, 간독성 메커니즘 분류, 규제 제출 자료 지원",
+        "platforms": ["DILIrank", "pkCSM", "admetSAR", "ADMETlab 2.0", "Lazar"],
+        "key_metrics": ["DILI severity class", "TC50 (cytotoxicity)", "bile salt export pump inhibition", "reactive metabolite alert"],
+        "advantages": ["다중 간독성 메커니즘 통합 평가", "FDA DILIrank 데이터 기반", "구조적 경고 신호 제공"],
+        "limitations": ["특이질환 간독성 예측 어려움", "면역 매개 간독성 미반영", "용량 의존성 정량 예측 제한"]
+    },
+    {
+        "name": "Blood-Brain Barrier Penetration",
+        "category": "BBB_penetration",
+        "description": "혈액-뇌 장벽 투과성 예측 모델로, 중추신경계(CNS) 약물의 뇌 진입 가능성 및 말초 약물의 CNS 부작용 위험 평가",
+        "application": "CNS 약물 설계, 뇌 투과성 최적화, CNS 부작용 회피, 뇌종양 약물 전달 설계",
+        "platforms": ["SwissADME", "pkCSM", "admetSAR", "ADMETlab 2.0", "BBBPredict"],
+        "key_metrics": ["log BB", "BBB permeability class", "CNS MPO score", "P-gp substrate classification"],
+        "advantages": ["CNS 약물 조기 스크리닝", "MPO 점수 기반 다변량 최적화", "P-gp efflux 연계 평가"],
+        "limitations": ["질환 상태 BBB 변화 미반영", "능동 수송 정확도 제한", "뇌 내 자유 약물 농도 예측 어려움"]
+    },
+    {
+        "name": "P-glycoprotein Substrate Prediction",
+        "category": "Pgp_substrate",
+        "description": "P-glycoprotein(P-gp/MDR1) 기질 여부 예측 모델로, 장관 배출 수송 및 다약제 내성 위험 평가",
+        "application": "경구 흡수 배출 평가, BBB efflux 예측, 다약제 내성 위험 평가, DDI 수송체 상호작용 평가",
+        "platforms": ["SwissADME", "pkCSM", "admetSAR", "ADMETlab 2.0"],
+        "key_metrics": ["P-gp substrate class", "efflux ratio", "Pgp inhibition", "BA/AB permeability ratio"],
+        "advantages": ["흡수/분포 장벽 조기 식별", "BBB efflux 위험 평가 연계", "수송체 DDI 위험 예측"],
+        "limitations": ["다중 수송체 기질 식별 제한", "조직 특이적 발현 미반영", "억제제와 기질 구분 정확도 한계"]
+    },
+    {
+        "name": "Clearance Prediction",
+        "category": "clearance_prediction",
+        "description": "약물 클리어런스 예측 모델로, 간 클리어런스(CLh), 신장 클리어런스(CLr), 전신 클리어런스(CLtot) 예측",
+        "application": "PK 프로파일 예측, 투여 용량 설계, 반감기 추정, 대사 안정성 최적화",
+        "platforms": ["pkCSM", "ADMETlab 2.0", "StarDrop", "GastroPlus", "Simcyp"],
+        "key_metrics": ["CLint (in vitro)", "CLh (hepatic)", "CLr (renal)", "CLtot (total body)"],
+        "advantages": ["PK 파라미터 예측의 핵심", "투여 간격 설계 지원", "종간 스케일링 연계"],
+        "limitations": ["비선형 PK 예측 어려움", "간외 대사 경로 누락 가능", "수송체 매개 클리어런스 정확도 한계"]
+    },
+    {
+        "name": "Oral Bioavailability Prediction",
+        "category": "bioavailability",
+        "description": "경구 생체이용률(%F) 예측 모델로, 흡수, 초회통과 효과, 장관 대사를 종합하여 전신 약물 노출 예측",
+        "application": "경구 약물 후보 선별, BCS/BDDCS 분류, 제형 전략 수립, 전구약물 설계 평가",
+        "platforms": ["SwissADME", "pkCSM", "ADMETlab 2.0", "GastroPlus", "Simcyp"],
+        "key_metrics": ["%F (oral bioavailability)", "Fa (fraction absorbed)", "Fg (gut wall availability)", "Fh (hepatic availability)"],
+        "advantages": ["종합적 경구 흡수 예측", "Lipinski/Veber Rule 기반 평가 연계", "BCS 분류 자동화"],
+        "limitations": ["식이 효과 미반영", "제형 요인 미포함", "비선형 흡수 예측 어려움"]
+    },
+    {
+        "name": "Genotoxicity Prediction",
+        "category": "genotoxicity",
+        "description": "유전독성 예측 모델로, Ames 시험(변이원성), 소핵시험, 염색체 이상 등 유전독성 위험을 in silico 평가",
+        "application": "유전독성 위험 조기 평가, ICH M7 불순물 평가, 구조적 경고 신호 식별, 규제 제출 지원",
+        "platforms": ["Derek Nexus", "admetSAR", "Toxtree", "VEGA", "ADMETlab 2.0"],
+        "key_metrics": ["Ames mutagenicity class", "structural alert count", "micronucleus risk", "chromosomal aberration risk"],
+        "advantages": ["ICH M7 규제 대응 직접 지원", "구조적 경고 신호 자동 식별", "다중 유전독성 엔드포인트 동시 평가"],
+        "limitations": ["대사 활성화 경로 예측 제한", "양성 예측 과다 (false positive)", "정량적 TTC 계산 어려움"]
+    },
+    {
+        "name": "Cardiotoxicity Multi-Ion Channel",
+        "category": "cardiotoxicity",
+        "description": "다중 이온 채널(hERG, Nav1.5, Cav1.2) 억제 및 심근세포 기능 영향을 종합 평가하는 심독성 예측 모델",
+        "application": "CiPA 이니셔티브 대응, 다중 이온 채널 프로파일링, TdP 위험 분류, 심장 안전성 종합 평가",
+        "platforms": ["CardioTox", "ADMETlab 2.0", "CredibleMeds", "in silico AP models"],
+        "key_metrics": ["hERG IC50", "Nav1.5 IC50", "Cav1.2 IC50", "TdP risk class", "cardiac safety index"],
+        "advantages": ["CiPA 프레임워크 통합 평가", "다중 이온 채널 동시 분석", "활동전위 시뮬레이션 연계 가능"],
+        "limitations": ["이온 채널 trafficking 미반영", "구조적 심독성 미포함", "약물 농도-효과 관계 단순화"]
+    },
+    {
+        "name": "Skin Sensitization Prediction",
+        "category": "skin_sensitization",
+        "description": "피부 감작성 예측 모델로, AOP(Adverse Outcome Pathway) 기반 단백질 반응성, 각질세포 활성화, 수지상세포 활성화 평가",
+        "application": "화장품/외용제 안전성 평가, REACH 규제 대응, 동물 대체 시험 지원, 접촉성 피부염 위험 평가",
+        "platforms": ["Derek Nexus", "Toxtree", "OECD QSAR Toolbox", "admetSAR", "VEGA"],
+        "key_metrics": ["sensitizer class", "protein reactivity (DPRA)", "KeratinoSens EC1.5", "h-CLAT CV75"],
+        "advantages": ["AOP 기반 메커니즘 평가", "EU 동물 실험 대체 규제 대응", "다단계 통합 접근법(2-out-of-3)"],
+        "limitations": ["프로합텐(대사 활성화 필요) 예측 어려움", "정량적 효력 분류 제한", "복합 제형 효과 미반영"]
+    },
+    {
+        "name": "Drug-Drug Interaction Prediction",
+        "category": "drug_drug_interaction",
+        "description": "약물-약물 상호작용(DDI) 종합 예측 모델로, CYP 억제/유도, 수송체 상호작용, 혈장 단백 결합 경쟁을 통합 평가",
+        "application": "DDI 위험 종합 평가, 병용 금기 식별, 용량 조절 권고, FDA DDI 가이드라인 대응",
+        "platforms": ["DDInter", "ADMETlab 2.0", "Simcyp", "GastroPlus", "StarDrop"],
+        "key_metrics": ["perpetrator/victim classification", "AUC fold-change", "Cmax ratio", "DDI severity class"],
+        "advantages": ["CYP + 수송체 통합 DDI 평가", "PBPK 모델링 연계 정량 예측", "FDA 기질/억제제 분류 지원"],
+        "limitations": ["시간 의존적 상호작용 복잡성", "3제 이상 병용 예측 어려움", "유전적 다형성(PM, UM) 반영 제한"]
+    }
+]

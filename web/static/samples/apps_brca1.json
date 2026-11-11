@@ -1,0 +1,3495 @@
+{
+ "schema": 1,
+ "kind": "apps",
+ "meta": {
+  "captured": "2026-12-23",
+  "code": "v1.0.0",
+  "query": "Analyze the DNA repair mechanism of BRCA1 protein",
+  "lang": "en",
+  "duration_s": 50.2
+ },
+ "session_state": {
+  "user_query": "Analyze the DNA repair mechanism of BRCA1 protein",
+  "current_story": "MOL_03",
+  "status": "completed",
+  "total_steps": 4,
+  "plan": {
+   "story_id": "MOL_03",
+   "story_name_en": "Comprehensive Protein Analysis",
+   "workflow": [
+    "Literature_Agent",
+    "Sequence_Agent",
+    "Structure_Agent",
+    "Knowledge_Agent"
+   ]
+  }
+ },
+ "agent_results": {
+  "Intent_Analyzer": {
+   "agent_name": "Intent_Analyzer",
+   "status": "success",
+   "result": {
+    "primary_intent": "protein_function",
+    "secondary_intents": [],
+    "entities": {
+     "genes": [
+      "BRCA1"
+     ],
+     "proteins": [
+      "BRCA1 protein"
+     ]
+    },
+    "constraints": {
+     "year_range": null,
+     "organism": null,
+     "database": null
+    },
+    "confidence": 0.95,
+    "suggested_agents": [],
+    "keywords": [
+     "BRCA1",
+     "DNA repair",
+     "mechanism"
+    ],
+    "lang": "en"
+   },
+   "reasoning": "Primary intent: protein_function, confidence: 0.95",
+   "execution_time": 1.909528,
+   "metadata": {
+    "intent_vector": {
+     "primary_intent": "protein_function",
+     "secondary_intents": [],
+     "entities": {
+      "genes": [
+       "BRCA1"
+      ],
+      "proteins": [
+       "BRCA1 protein"
+      ]
+     },
+     "constraints": {
+      "year_range": null,
+      "organism": null,
+      "database": null
+     },
+     "confidence": 0.95,
+     "raw_query": "Analyze the DNA repair mechanism of BRCA1 protein"
+    }
+   }
+  },
+  "Story_Matcher": {
+   "agent_name": "Story_Matcher",
+   "status": "success",
+   "result": {
+    "matches": [
+     {
+      "story_id": "MOL_03",
+      "name": "Comprehensive Protein Analysis",
+      "match_score": 0.95,
+      "matched_intents": [
+       "protein_function"
+      ],
+      "missing_entities": [],
+      "name_en": "Comprehensive Protein Analysis",
+      "description": "Performs a comprehensive analysis of a protein or gene. Integrates PubMed literature, UniProt sequences, AlphaFold structures, and STRING interactions to provide an overall protein profile.",
+      "workflow": [
+       "Literature_Agent",
+       "Sequence_Agent",
+       "Structure_Agent",
+       "Knowledge_Agent"
+      ],
+      "workflow_details": [
+       {
+        "agent": "Literature_Agent",
+        "description": "Search related literature and identify key proteins",
+        "description_en": "Search related literature and identify key proteins",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Sequence_Agent",
+        "description": "Retrieve UniProt sequence and functional information",
+        "description_en": "Retrieve UniProt sequence and functional information",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": [
+         "Literature_Agent"
+        ]
+       },
+       {
+        "agent": "Structure_Agent",
+        "description": "Predict the structure with AlphaFold",
+        "description_en": "Predict the structure with AlphaFold",
+        "timeout": 90,
+        "optional": true,
+        "depends_on": [
+         "Sequence_Agent"
+        ]
+       },
+       {
+        "agent": "Knowledge_Agent",
+        "description": "Retrieve the STRING PPI network",
+        "description_en": "Retrieve the STRING PPI network",
+        "timeout": 90,
+        "optional": true,
+        "depends_on": [
+         "Sequence_Agent",
+         "Literature_Agent"
+        ]
+       }
+      ]
+     },
+     {
+      "story_id": "MOL_08",
+      "name": "Structure-Based Function Inference",
+      "match_score": 0.9,
+      "matched_intents": [
+       "protein_function"
+      ],
+      "missing_entities": [],
+      "name_en": "Structure-Based Function Inference",
+      "description": "Infers protein function from sequence and 3D structure analysis and formulates hypotheses about structure-function relationships. The focus is on deriving functional meaning from structural features.",
+      "workflow": [
+       "Sequence_Agent",
+       "Structure_Agent",
+       "Literature_Agent",
+       "Hypothesis_Agent",
+       "Inference_Agent"
+      ],
+      "workflow_details": [
+       {
+        "agent": "Sequence_Agent",
+        "description": "Retrieve sequence and analyze conserved domains",
+        "description_en": "Retrieve sequence and analyze conserved domains",
+        "timeout": 90,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Structure_Agent",
+        "description": "AlphaFold structure prediction and binding site analysis",
+        "description_en": "AlphaFold structure prediction and binding site analysis",
+        "timeout": 120,
+        "optional": false,
+        "depends_on": [
+         "Sequence_Agent"
+        ]
+       },
+       {
+        "agent": "Literature_Agent",
+        "description": "Search literature on structure-function relationships",
+        "description_en": "Search literature on structure-function relationships",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Hypothesis_Agent",
+        "description": "Formulate structure-based functional hypotheses",
+        "description_en": "Formulate structure-based functional hypotheses",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": [
+         "Structure_Agent",
+         "Literature_Agent"
+        ]
+       },
+       {
+        "agent": "Inference_Agent",
+        "description": "Integrated inference of structure-function relationships",
+        "description_en": "Integrated inference of structure-function relationships",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": [
+         "Hypothesis_Agent"
+        ]
+       }
+      ]
+     },
+     {
+      "story_id": "MOL_04",
+      "name": "Literature-Based Protein Research",
+      "match_score": 0.75,
+      "matched_intents": [
+       "protein_function"
+      ],
+      "missing_entities": [],
+      "name_en": "Literature-Based Protein Research",
+      "description": "Surveys the latest research trends for a given protein or gene, centered on PubMed. Provides the current state of research on that protein through related literature search and sequence information verification.",
+      "workflow": [
+       "Literature_Agent",
+       "Sequence_Agent"
+      ],
+      "workflow_details": [
+       {
+        "agent": "Literature_Agent",
+        "description": "Search PubMed literature",
+        "description_en": "Search PubMed literature",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Sequence_Agent",
+        "description": "Retrieve UniProt sequence information (supporting)",
+        "description_en": "Retrieve UniProt sequence information (supporting)",
+        "timeout": 60,
+        "optional": true,
+        "depends_on": []
+       }
+      ]
+     }
+    ],
+    "best_match": {
+     "story_id": "MOL_03",
+     "name": "Comprehensive Protein Analysis",
+     "match_score": 0.95,
+     "matched_intents": [
+      "protein_function"
+     ],
+     "missing_entities": [],
+     "name_en": "Comprehensive Protein Analysis",
+     "description": "Performs a comprehensive analysis of a protein or gene. Integrates PubMed literature, UniProt sequences, AlphaFold structures, and STRING interactions to provide an overall protein profile.",
+     "workflow": [
+      "Literature_Agent",
+      "Sequence_Agent",
+      "Structure_Agent",
+      "Knowledge_Agent"
+     ],
+     "workflow_details": [
+      {
+       "agent": "Literature_Agent",
+       "description": "Search related literature and identify key proteins",
+       "description_en": "Search related literature and identify key proteins",
+       "timeout": 60,
+       "optional": false,
+       "depends_on": []
+      },
+      {
+       "agent": "Sequence_Agent",
+       "description": "Retrieve UniProt sequence and functional information",
+       "description_en": "Retrieve UniProt sequence and functional information",
+       "timeout": 60,
+       "optional": false,
+       "depends_on": [
+        "Literature_Agent"
+       ]
+      },
+      {
+       "agent": "Structure_Agent",
+       "description": "Predict the structure with AlphaFold",
+       "description_en": "Predict the structure with AlphaFold",
+       "timeout": 90,
+       "optional": true,
+       "depends_on": [
+        "Sequence_Agent"
+       ]
+      },
+      {
+       "agent": "Knowledge_Agent",
+       "description": "Retrieve the STRING PPI network",
+       "description_en": "Retrieve the STRING PPI network",
+       "timeout": 90,
+       "optional": true,
+       "depends_on": [
+        "Sequence_Agent",
+        "Literature_Agent"
+       ]
+      }
+     ]
+    },
+    "action": "execute"
+   },
+   "reasoning": "Matched stories: 3, recommended action: execute",
+   "execution_time": 3.74276,
+   "metadata": {
+    "matches": [
+     {
+      "story_id": "MOL_03",
+      "name": "Comprehensive Protein Analysis",
+      "match_score": 0.95,
+      "matched_intents": [
+       "protein_function"
+      ],
+      "missing_entities": [],
+      "name_en": "Comprehensive Protein Analysis",
+      "description": "Performs a comprehensive analysis of a protein or gene. Integrates PubMed literature, UniProt sequences, AlphaFold structures, and STRING interactions to provide an overall protein profile.",
+      "workflow": [
+       "Literature_Agent",
+       "Sequence_Agent",
+       "Structure_Agent",
+       "Knowledge_Agent"
+      ],
+      "workflow_details": [
+       {
+        "agent": "Literature_Agent",
+        "description": "Search related literature and identify key proteins",
+        "description_en": "Search related literature and identify key proteins",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Sequence_Agent",
+        "description": "Retrieve UniProt sequence and functional information",
+        "description_en": "Retrieve UniProt sequence and functional information",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": [
+         "Literature_Agent"
+        ]
+       },
+       {
+        "agent": "Structure_Agent",
+        "description": "Predict the structure with AlphaFold",
+        "description_en": "Predict the structure with AlphaFold",
+        "timeout": 90,
+        "optional": true,
+        "depends_on": [
+         "Sequence_Agent"
+        ]
+       },
+       {
+        "agent": "Knowledge_Agent",
+        "description": "Retrieve the STRING PPI network",
+        "description_en": "Retrieve the STRING PPI network",
+        "timeout": 90,
+        "optional": true,
+        "depends_on": [
+         "Sequence_Agent",
+         "Literature_Agent"
+        ]
+       }
+      ]
+     },
+     {
+      "story_id": "MOL_08",
+      "name": "Structure-Based Function Inference",
+      "match_score": 0.9,
+      "matched_intents": [
+       "protein_function"
+      ],
+      "missing_entities": [],
+      "name_en": "Structure-Based Function Inference",
+      "description": "Infers protein function from sequence and 3D structure analysis and formulates hypotheses about structure-function relationships. The focus is on deriving functional meaning from structural features.",
+      "workflow": [
+       "Sequence_Agent",
+       "Structure_Agent",
+       "Literature_Agent",
+       "Hypothesis_Agent",
+       "Inference_Agent"
+      ],
+      "workflow_details": [
+       {
+        "agent": "Sequence_Agent",
+        "description": "Retrieve sequence and analyze conserved domains",
+        "description_en": "Retrieve sequence and analyze conserved domains",
+        "timeout": 90,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Structure_Agent",
+        "description": "AlphaFold structure prediction and binding site analysis",
+        "description_en": "AlphaFold structure prediction and binding site analysis",
+        "timeout": 120,
+        "optional": false,
+        "depends_on": [
+         "Sequence_Agent"
+        ]
+       },
+       {
+        "agent": "Literature_Agent",
+        "description": "Search literature on structure-function relationships",
+        "description_en": "Search literature on structure-function relationships",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Hypothesis_Agent",
+        "description": "Formulate structure-based functional hypotheses",
+        "description_en": "Formulate structure-based functional hypotheses",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": [
+         "Structure_Agent",
+         "Literature_Agent"
+        ]
+       },
+       {
+        "agent": "Inference_Agent",
+        "description": "Integrated inference of structure-function relationships",
+        "description_en": "Integrated inference of structure-function relationships",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": [
+         "Hypothesis_Agent"
+        ]
+       }
+      ]
+     },
+     {
+      "story_id": "MOL_04",
+      "name": "Literature-Based Protein Research",
+      "match_score": 0.75,
+      "matched_intents": [
+       "protein_function"
+      ],
+      "missing_entities": [],
+      "name_en": "Literature-Based Protein Research",
+      "description": "Surveys the latest research trends for a given protein or gene, centered on PubMed. Provides the current state of research on that protein through related literature search and sequence information verification.",
+      "workflow": [
+       "Literature_Agent",
+       "Sequence_Agent"
+      ],
+      "workflow_details": [
+       {
+        "agent": "Literature_Agent",
+        "description": "Search PubMed literature",
+        "description_en": "Search PubMed literature",
+        "timeout": 60,
+        "optional": false,
+        "depends_on": []
+       },
+       {
+        "agent": "Sequence_Agent",
+        "description": "Retrieve UniProt sequence information (supporting)",
+        "description_en": "Retrieve UniProt sequence information (supporting)",
+        "timeout": 60,
+        "optional": true,
+        "depends_on": []
+       }
+      ]
+     }
+    ],
+    "action": "execute"
+   }
+  },
+  "Literature_Agent": {
+   "agent_name": "Literature_Agent",
+   "status": "success",
+   "result": {
+    "articles": [
+     {
+      "pmid": "39004561",
+      "title": "PARPi, BRCA, and gaps: controversies and future research.",
+      "authors": [
+       "Diego Dibitetto",
+       "Carmen A Widmer",
+       "Sven Rottenberg"
+      ],
+      "journal": "Trends in cancer",
+      "year": 2024,
+      "doi": "10.1016/j.trecan.2024.06.008",
+      "keywords": [
+       "BRCA",
+       "DNA damage",
+       "PARP inhibitors",
+       "cancer",
+       "gaps",
+       "homologous recombination"
+      ]
+     },
+     {
+      "pmid": "39643918",
+      "title": "BRCA1 & BRCA2 methylation as a prognostic and predictive biomarker in cancer: Implementation in liquid biopsy in the era of precision medicine.",
+      "authors": [
+       "Maria Panagopoulou",
+       "Theodoros Panou",
+       "Anastasios Gkountakos",
+       "Gesthimani Tarapatzi",
+       "Makrina Karaglani",
+       "Ioannis Tsamardinos",
+       "Ekaterini Chatzaki"
+      ],
+      "journal": "Clinical epigenetics",
+      "year": 2024,
+      "doi": "10.1186/s13148-024-01787-8",
+      "keywords": [
+       "BRCA1",
+       "BRCA2",
+       "Breast cancer",
+       "Cancer",
+       "DNA promoter methylation",
+       "Liquid biopsy",
+       "Ovarian",
+       "PARP inhibitors"
+      ]
+     },
+     {
+      "pmid": "38658755",
+      "title": "Mechanism of single-stranded DNA annealing by RAD52-RPA complex.",
+      "authors": [
+       "Chih-Chao Liang",
+       "Luke A Greenhough",
+       "Laura Masino",
+       "Sarah Maslen",
+       "Ilirjana Bajrami",
+       "Marcel Tuppi",
+       "Mark Skehel",
+       "Ian A Taylor",
+       "Stephen C West"
+      ],
+      "journal": "Nature",
+      "year": 2024,
+      "doi": "10.1038/s41586-024-07347-7",
+      "keywords": []
+     },
+     {
+      "pmid": "34102105",
+      "title": "Structural insight into BRCA1-BARD1 complex recruitment to damaged chromatin.",
+      "authors": [
+       "Linchang Dai",
+       "Yaxin Dai",
+       "Jinhua Han",
+       "Yan Huang",
+       "Longge Wang",
+       "Jun Huang",
+       "Zheng Zhou"
+      ],
+      "journal": "Molecular cell",
+      "year": 2021,
+      "doi": "10.1016/j.molcel.2021.05.010",
+      "keywords": [
+       "BARD1",
+       "BRCA1",
+       "DNA double strand break repair",
+       "cryo-electron microscopy structure",
+       "homologous recombination",
+       "nucleosomes",
+       "structural biology",
+       "tumour-suppressor proteins"
+      ]
+     },
+     {
+      "pmid": "33371494",
+      "title": "Chromosome Instability in Fanconi Anemia: From Breaks to Phenotypic Consequences.",
+      "authors": [
+       "Benilde García-de-Teresa",
+       "Alfredo Rodríguez",
+       "Sara Frias"
+      ],
+      "journal": "Genes",
+      "year": 2020,
+      "doi": "10.3390/genes11121528",
+      "keywords": [
+       "FA pathway",
+       "MYC",
+       "TGFβ pathway",
+       "bone marrow failure",
+       "cancer",
+       "chromosomal instability",
+       "infertility",
+       "p53",
+       "physical abnormalities",
+       "radial figures"
+      ]
+     },
+     {
+      "pmid": "38374229",
+      "title": "FSP1 inhibition enhances olaparib sensitivity in BRCA-proficient ovarian cancer patients via a nonferroptosis mechanism.",
+      "authors": [
+       "Huixian Miao",
+       "Huangyang Meng",
+       "Yashuang Zhang",
+       "Tian Chen",
+       "Lin Zhang",
+       "Wenjun Cheng"
+      ],
+      "journal": "Cell death and differentiation",
+      "year": 2024,
+      "doi": "10.1038/s41418-024-01263-z",
+      "keywords": []
+     },
+     {
+      "pmid": "38394540",
+      "title": "Time-series analysis of hematopoietic stem cells.",
+      "authors": [
+       "Jingjing Han",
+       "Shuangshuang Duan",
+       "Ya Li",
+       "Chunlei Xin"
+      ],
+      "journal": "Medicine",
+      "year": 2024,
+      "doi": "10.1097/MD.0000000000036509",
+      "keywords": []
+     },
+     {
+      "pmid": "38990952",
+      "title": "Germline BARD1 variants predispose to mesothelioma by impairing DNA repair and calcium signaling.",
+      "authors": [
+       "Flavia Novelli",
+       "Yoshie Yoshikawa",
+       "Veronica Angela Maria Vitto",
+       "Lorenzo Modesti",
+       "Michael Minaai",
+       "Sandra Pastorino",
+       "Mitsuru Emi",
+       "Jin-Hee Kim",
+       "Franz Kricek",
+       "Fang Bai",
+       "José N Onuchic",
+       "Angela Bononi",
+       "Joelle S Suarez",
+       "Mika Tanji",
+       "Cristina Favaron",
+       "Alicia A Zolondick",
+       "Ronghui Xu",
+       "Yasutaka Takanishi",
+       "Zhanwei Wang",
+       "Greg Sakamoto",
+       "Giovanni Gaudino",
+       "Joseph Grzymski",
+       "Federica Grosso",
+       "David S Schrump",
+       "Harvey I Pass",
+       "Lilit Atanesyan",
+       "Jan Smout",
+       "Suvi Savola",
+       "Kavita Y Sarin",
+       "Hassan Abolhassani",
+       "Lennart Hammarström",
+       "Qiang Pan-Hammarström",
+       "Carlotta Giorgi",
+       "Paolo Pinton",
+       "Haining Yang",
+       "Michele Carbone"
+      ],
+      "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+      "year": 2024,
+      "doi": "10.1073/pnas.2405231121",
+      "keywords": [
+       "cancer prevention",
+       "carcinogenesis",
+       "gene × environment",
+       "genetics",
+       "mesothelioma"
+      ]
+     },
+     {
+      "pmid": "39500552",
+      "title": "TPX2 serves as a novel target for expanding the utility of PARPi in pancreatic cancer through conferring synthetic lethality.",
+      "authors": [
+       "Mingming Xiao",
+       "Rong Tang",
+       "Haoqi Pan",
+       "Jing Yang",
+       "Xuhui Tong",
+       "He Xu",
+       "Yanmei Guo",
+       "Yalan Lei",
+       "Di Wu",
+       "Yubin Lei",
+       "Yamei Han",
+       "Zhilong Ma",
+       "Wei Wang",
+       "Jin Xu",
+       "Xianjun Yu",
+       "Si Shi"
+      ],
+      "journal": "Gut",
+      "year": 2025,
+      "doi": "10.1136/gutjnl-2024-332782",
+      "keywords": [
+       "CELL BIOLOGY",
+       "CELL SIGNALLING",
+       "CHEMOTHERAPY",
+       "DRUG RESISTANCE",
+       "PANCREATIC CANCER"
+      ]
+     },
+     {
+      "pmid": "34083046",
+      "title": "Function and molecular mechanisms of APE2 in genome and epigenome integrity.",
+      "authors": [
+       "Yunfeng Lin",
+       "Anne McMahon",
+       "Garrett Driscoll",
+       "Sharon Bullock",
+       "Jianjun Zhao",
+       "Shan Yan"
+      ],
+      "journal": "Mutation research. Reviews in mutation research",
+      "year": 2021,
+      "doi": "10.1016/j.mrrev.2020.108347",
+      "keywords": [
+       "APE2",
+       "ATR-Chk1 pathway",
+       "DNA demethylation",
+       "DNA repair",
+       "Genome and epigenome integrity",
+       "Immune response"
+      ]
+     }
+    ],
+    "total_count": 76,
+    "query_used": "BRCA1 BRCA1 protein Analyze the DNA repair mechanism of protein",
+    "summary": "Here's a summary of each paper, presented in 2-3 sentences:\n\n*   **[PARPi, BRCA, and gaps: controversies and future research.] (2024):** This review examines the ongoing debates surrounding PARP inhibitors (PARPis) used to treat cancers with BRCA1/2 deficiencies. It contrasts two models explaining how PARPis induce synthetic lethality – the double-strand break (DSB) model and the single-stranded DNA (ssDNA) gap model – highlighting recent breakthroughs in their application. The review aims to clarify these controversies and suggest directions for future research.\n\n*   **[BRCA1 & BRCA2 methylation as a prognostic and predictive biomarker in cancer: Implementation in liquid biopsy in the era of precision medicine.] (2024):** This paper discusses how BRCA1 and BRCA2, crucial for DNA damage repair via homologous recombination (HR), are increasingly recognized as biomarkers in cancer. It highlights their role in predicting treatment response and prognosis, particularly with the rise of precision medicine approaches including liquid biopsies to detect alterations in these genes.  The paper underscores the importance of understanding BRCA1/2 dysfunction in cancer management.\n\n*   **[Mechanism of single-stranded DNA annealing by RAD52-RPA complex.] (2024):** This study investigates the role of RAD52, a protein involved in DNA repair that can function as an alternative to BRCA2/RAD51. It demonstrates how RAD52 promotes the annealing of complementary single-stranded DNA and its synthetic lethality when combined with BRCA1 or BRCA2 deficiencies, offering insights into alternative DNA repair pathways. The research emphasizes RAD52's critical role in maintaining genomic stability.\n\n*   **[Structural insight into BRCA1-BARD1 complex recruitment to damaged chromatin.] (2021):** This paper presents a cryo-EM structure revealing how the BRCA1-BARD1 complex is recruited to sites of DNA double-strand breaks (DSBs) for error-free homologous recombination. The structure shows that BARD1 recognizes histone modifications and interacts with damaged DNA, guiding the repair process and ensuring accurate DSB repair. This provides a detailed understanding of the molecular mechanisms involved in BRCA1's function.\n\n*   **[Chromosome Instability in Fanconi Anemia: From Breaks to Phenotypic Consequences.] (2020):** This review focuses on Fanconi anemia (FA), a syndrome characterized by chromosomal instability due to defects in the FA/BRCA pathway. It explains how impaired DNA interstrand crosslink (ICL) repair leads to toxic DNA double-strand break accumulation, ultimately triggering error-prone repair mechanisms and contributing to the disease's phenotypic consequences. The paper highlights the interconnectedness of these pathways in maintaining genomic integrity.",
+    "search_query": "BRCA1 BRCA1 protein Analyze the DNA repair mechanism of protein"
+   },
+   "reasoning": "PubMed search: 'BRCA1 BRCA1 protein Analyze the DNA repair mechanism of protein': 2016~2026 76 total, 10 articles reviewed",
+   "execution_time": 12.382711,
+   "metadata": {
+    "pmids": [
+     "39004561",
+     "39643918",
+     "38658755",
+     "34102105",
+     "33371494",
+     "38374229",
+     "38394540",
+     "38990952",
+     "39500552",
+     "34083046"
+    ],
+    "total_count": 76
+   }
+  },
+  "Sequence_Agent": {
+   "agent_name": "Sequence_Agent",
+   "status": "success",
+   "result": {
+    "proteins": [
+     {
+      "accession": "Q8RXD4",
+      "entry_name": "BRCA1_ARATH",
+      "protein_name": "Protein BREAST CANCER SUSCEPTIBILITY 1 homolog",
+      "gene_names": [
+       "BRCA1"
+      ],
+      "organism": "Arabidopsis thaliana",
+      "sequence": "MADTSHLERMGRELKCPICLSLYNSAVSLSCNHVFCNACIVKSMKMDATCPVCKIPYHRREIRGAPHMDSLVSIYKNMEDASGIKLFVSQNNPSPSDKEKQVRDASVEKASDKNRQGSRKGRASKRNEYGKTKEIDVDAPGPIVMKPSSQTKKRVQLLQNLSAESLTKPTESVETAEKPKDYTENTVIRLDEHPSLNKEGNLSPFFWLRDEDDGENSSQRTESDQLLGTTPVNVPSFSDLMDSDHESPSKEDEQQKPNPGDMFDSEMFEWTQRPCSPEILPSPVKAKVLGRDEIDLTQKKLPKVKVASSKCKNRKAGSARNTVARRSIGVSQEDNMESSAAATISEQQDSRGTSGTIIRNDVNTDENVKAKRATRSKAQSTRVQSDLNVSNEADGKQGTKRKRSSIKSSPAHPIAGPNELSLGTEIVGKGDQDQAHGPSDTHPEKRSPTEKPSLKKRGRKSNASSSLKDLSGKTQKKTSEKKLKLDSHMISSKATQPHGNGILTAGLNQGGDKQDSRNNRKSTVGKDDHTMQVIEKCSTINKSSSGGSAHLRRCNGSLTKKFTCAFCQCSEDTEASGEMTHYYRGEPVSADFNGGSKVIHVHKNCAEWAPNVYFNDLTIVNLDVELTRSRRISCSCCGLKGAALGCYNKSCKNSFHVTCAKLIPECRWDNVKFVMLCPLDASIKLPCEEANSKDRKCKRTPKEPLHSQPKQVSGKANIRELHIKQFHGFSKKLVLSCSGLTVEEKTVIAEFAELSGVTISKNWDSTVTHVIASINENGACKRTLKFMMAILEGKWILTIDWIKACMKNTKYVSEEPYEITMDVHGIREGPYLGRQRALKKKPKLFTGLKFYIMGDFELAYKGYLQDLIVAAGGTILRRRPVSSDDNEASTIVVFSVEPSKKKTLTQRRSDAEALAKSARARAASSSWVLDSIAGCQILVLI",
+      "length": 941,
+      "function": "Plays a role in DNA repair and in cell-cycle control. Required for the repair of DNA double-strand breaks (DSBs), both natural and induced by genotoxic stress, by homologous recombination (HR)",
+      "subcellular_location": [
+       "Nucleus"
+      ],
+      "domains": [
+       {
+        "name": "BRCT 1",
+        "start": 724,
+        "end": 819
+       },
+       {
+        "name": "BRCT 2",
+        "start": 840,
+        "end": 941
+       }
+      ],
+      "binding_sites": [],
+      "active_sites": [],
+      "go_terms": [
+       {
+        "id": "GO:0000794",
+        "term": "C:condensed nuclear chromosome",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:1990391",
+        "term": "C:DNA repair complex",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0005634",
+        "term": "C:nucleus",
+        "category": "IDA:UniProtKB"
+       },
+       {
+        "id": "GO:0003684",
+        "term": "F:damaged DNA binding",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0004842",
+        "term": "F:ubiquitin-protein transferase activity",
+        "category": "IDA:TAIR"
+       },
+       {
+        "id": "GO:0071480",
+        "term": "P:cellular response to gamma radiation",
+        "category": "IEP:UniProtKB"
+       },
+       {
+        "id": "GO:0006310",
+        "term": "P:DNA recombination",
+        "category": "IMP:TAIR"
+       },
+       {
+        "id": "GO:0006281",
+        "term": "P:DNA repair",
+        "category": "IMP:TAIR"
+       },
+       {
+        "id": "GO:0000724",
+        "term": "P:double-strand break repair via homologous recombination",
+        "category": "IMP:UniProtKB"
+       },
+       {
+        "id": "GO:0044818",
+        "term": "P:mitotic G2/M transition checkpoint",
+        "category": "IBA:GO_Central"
+       }
+      ]
+     },
+     {
+      "accession": "Q95153",
+      "entry_name": "BRCA1_CANLF",
+      "protein_name": "Breast cancer type 1 susceptibility protein homolog",
+      "gene_names": [
+       "BRCA1"
+      ],
+      "organism": "Canis lupus familiaris",
+      "sequence": "MDLSADRVEEVQNVLNAMQKILECPICLELIKEPVSTKCDHIFCKFCMLKLLNQRKGPSQCPLCKNDITKRSLQESTRFSQLVEELLKIIHAFELDTGLQFADSYNFSKKENNSPEHLKEEVSIIQSMGYRNRAKRLRQSEPENPTLETSLSVQLSNLGIVRSLRTKQQIQPQNKSVYIELGSDSSEDTVNKASSCSVGDDELEITSQGARAEASLNPAKKAACEFSGDITNIEHHQSSNKDLTTTEKHATKKHPEKYQGISVSNLHVEPCGTNTHASSLQHENSSLLLTKHRMNVEKAEICNNSKQPGLARSQQSRWAESKETCNDRQIPSTEKKVVVNADLLCGRKELNKQKPPHSDSPRDSQDVPWITLNSSIRKVNEWFSRSDEILTSDDSHDRGSELNTEVGGAVEVPNEVGEYSGSSEKIDLMASDPQDAFICESERVHTKPVGGNIEDKIFGKTYRRKASLPKVSHTTEVLTIGACAIEPQTMQTHPFMNKAEHKRRTTSSLHPEDFIKKVELGIVPKTPEKLIEGINQIKRDGHVINITNNGPENETEGDYVQKEKNANPTESLEKESAFRTKTEPMSSRISNMELELNSSSSKAPKKNRLRRKSSARHTCALEFVVNRNLNPPDHSELQIESCSSSEEMKKQHLDQVPVRHNKTLQLMQDKEPAGRAKKSSKPGEQINKRLASHAFPELTLTNVSGFFANYSSSSKPQECINPGLRREEIEESRRMTQVSDSTRDPKELVLSGGRGLQTERSVESTSISLVLDTDYGTQDSISLLEADTLRKAKTVSNQQANLCATIENPKEPIHGCSKDTRNDTEGFVVPLTCKDNHTQETSIEMEESELDTQCLRNMFKVSKRQSFALFSYPRDPEEDCVTVCPRSGAFGKQGPKVTLECGQKEESQGKKESEIRHVQAVHTNAGFSAVSQKAKKPGDFAKCSIKGVSRLCLSSQFKGKETELLIANYHGISQNPYHIPPLSPIRSCVKTLCQENLSEEKFEQHSMSPERAVGNERVIQSTVSTISQNNIRECASKEVGSSSVNEVVSSTNEVGSSVNEVGSSGENIQAELGRNRGPKLNAMLRLGLMQPEVCKQSLSLSNCKHPEMKWQGQSEGAVLSVSADFSPCLISDNPEQPMGSSRSSQVCSETPDDLLNGDKIKGKVSFAESDIKEKSAVFSKSVQSGEFSRSPSPSDHTRLAQGYQRGTKKLESSEENMSSEEEELPCFQHLIFGKVTNMPSQSTSHNAVAAEGLSNKTEENLDSLKNSLSDISNQVPSAKASQEHHLSEEARCSGSLFSSQCSALEDLTVNTNTQDPFSMFDPTSKQVRHQSENLDVLNDKELVSDDDDEREPGLEEDSPQEEQSVDSDLGEVASGYESETSLSEDCSRLSSQSDILTTQQRDTMQDNLIKLQQEMAELEAVLEQHESQPSNSSPSLIADSCSPEDLLNPEQNASERVLTSEKSSDSPISQNPESLSTDKFQVFLDSSTSKNGEPGMIRSSPSQSRLLDTRWYVHSCPRSLQDTNCPSQKELTKVVSMEEQQPTESEARDLMEQSYLSRPDLEGAPYLESGISLFSDDPESDPSSHRASELAHVSSMPTSTSALKLPQFQVEESAKSTAAVHIASTAGYNKSEDSVGIEKPEVISSTRGVNKRISMVASGLTPKEFMLVHKFARKHHISLTNLISEETTHVIMKTDAEFVCERTLKYFLGIAGGKWVVSYFWVTQSIKERKILDEHDFEVRGDVVNGRNHQGPKRARESQDRESQDRKIFRGLEICCYGPFTNMPTDQLEWMVHLCGASVVKEPSLFTLSKGTHPVVVVQPDAWTEDSGFHAIGQMCEAPVVTREWVLDSVALYQCQELDTYLIPQIPRTAADSSQPCV",
+      "length": 1878,
+      "function": "E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage. It is unclear whether it also mediates the formation of other types of polyubiquitin chains. The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability. Regulates centrosomal microtubule nucleation. Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle. Required for FANCD2 targeting to sites of DNA damage. Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation. Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks. Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8. Acts as a transcriptional activator",
+      "subcellular_location": [
+       "Nucleus",
+       "Chromosome",
+       "Cytoplasm"
+      ],
+      "domains": [
+       {
+        "name": "BRCT 1",
+        "start": 1652,
+        "end": 1739
+       },
+       {
+        "name": "BRCT 2",
+        "start": 1764,
+        "end": 1863
+       }
+      ],
+      "binding_sites": [],
+      "active_sites": [],
+      "go_terms": [
+       {
+        "id": "GO:0070531",
+        "term": "C:BRCA1-A complex",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0070532",
+        "term": "C:BRCA1-B complex",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0031436",
+        "term": "C:BRCA1-BARD1 complex",
+        "category": "ISS:UniProtKB"
+       },
+       {
+        "id": "GO:0070533",
+        "term": "C:BRCA1-C complex",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0005694",
+        "term": "C:chromosome",
+        "category": "ISS:UniProtKB"
+       },
+       {
+        "id": "GO:0000794",
+        "term": "C:condensed nuclear chromosome",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0005737",
+        "term": "C:cytoplasm",
+        "category": "ISS:UniProtKB"
+       },
+       {
+        "id": "GO:1990391",
+        "term": "C:DNA repair complex",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0005634",
+        "term": "C:nucleus",
+        "category": "ISS:UniProtKB"
+       },
+       {
+        "id": "GO:0003684",
+        "term": "F:damaged DNA binding",
+        "category": "IBA:GO_Central"
+       }
+      ]
+     },
+     {
+      "accession": "P38398",
+      "entry_name": "BRCA1_HUMAN",
+      "protein_name": "Breast cancer type 1 susceptibility protein",
+      "gene_names": [
+       "BRCA1"
+      ],
+      "organism": "Homo sapiens",
+      "sequence": "MDLSALRVEEVQNVINAMQKILECPICLELIKEPVSTKCDHIFCKFCMLKLLNQKKGPSQCPLCKNDITKRSLQESTRFSQLVEELLKIICAFQLDTGLEYANSYNFAKKENNSPEHLKDEVSIIQSMGYRNRAKRLLQSEPENPSLQETSLSVQLSNLGTVRTLRTKQRIQPQKTSVYIELGSDSSEDTVNKATYCSVGDQELLQITPQGTRDEISLDSAKKAACEFSETDVTNTEHHQPSNNDLNTTEKRAAERHPEKYQGSSVSNLHVEPCGTNTHASSLQHENSSLLLTKDRMNVEKAEFCNKSKQPGLARSQHNRWAGSKETCNDRRTPSTEKKVDLNADPLCERKEWNKQKLPCSENPRDTEDVPWITLNSSIQKVNEWFSRSDELLGSDDSHDGESESNAKVADVLDVLNEVDEYSGSSEKIDLLASDPHEALICKSERVHSKSVESNIEDKIFGKTYRKKASLPNLSHVTENLIIGAFVTEPQIIQERPLTNKLKRKRRPTSGLHPEDFIKKADLAVQKTPEMINQGTNQTEQNGQVMNITNSGHENKTKGDSIQNEKNPNPIESLEKESAFKTKAEPISSSISNMELELNIHNSKAPKKNRLRRKSSTRHIHALELVVSRNLSPPNCTELQIDSCSSSEEIKKKKYNQMPVRHSRNLQLMEGKEPATGAKKSNKPNEQTSKRHDSDTFPELKLTNAPGSFTKCSNTSELKEFVNPSLPREEKEEKLETVKVSNNAEDPKDLMLSGERVLQTERSVESSSISLVPGTDYGTQESISLLEVSTLGKAKTEPNKCVSQCAAFENPKGLIHGCSKDNRNDTEGFKYPLGHEVNHSRETSIEMEESELDAQYLQNTFKVSKRQSFAPFSNPGNAEEECATFSAHSGSLKKQSPKVTFECEQKEENQGKNESNIKPVQTVNITAGFPVVGQKDKPVDNAKCSIKGGSRFCLSSQFRGNETGLITPNKHGLLQNPYRIPPLFPIKSFVKTKCKKNLLEENFEEHSMSPEREMGNENIPSTVSTISRNNIRENVFKEASSSNINEVGSSTNEVGSSINEIGSSDENIQAELGRNRGPKLNAMLRLGVLQPEVYKQSLPGSNCKHPEIKKQEYEEVVQTVNTDFSPYLISDNLEQPMGSSHASQVCSETPDDLLDDGEIKEDTSFAENDIKESSAVFSKSVQKGELSRSPSPFTHTHLAQGYRRGAKKLESSEENLSSEDEELPCFQHLLFGKVNNIPSQSTRHSTVATECLSKNTEENLLSLKNSLNDCSNQVILAKASQEHHLSEETKCSASLFSSQCSELEDLTANTNTQDPFLIGSSKQMRHQSESQGVGLSDKELVSDDEERGTGLEENNQEEQSMDSNLGEAASGCESETSVSEDCSGLSSQSDILTTQQRDTMQHNLIKLQQEMAELEAVLEQHGSQPSNSYPSIISDSSALEDLRNPEQSTSEKAVLTSQKSSEYPISQNPEGLSADKFEVSADSSTSKNKEPGVERSSPSKCPSLDDRWYMHSCSGSLQNRNYPSQEELIKVVDVEEQQLEESGPHDLTETSYLPRQDLEGTPYLESGISLFSDDPESDPSEDRAPESARVGNIPSSTSALKVPQLKVAESAQSPAAAHTTDTAGYNAMEESVSREKPELTASTERVNKRMSMVVSGLTPEEFMLVYKFARKHHITLTNLITEETTHVVMKTDAEFVCERTLKYFLGIAGGKWVVSYFWVTQSIKERKMLNEHDFEVRGDVVNGRNHQGPKRARESQDRKIFRGLEICCYGPFTNMPTDQLEWMVQLCGASVVKELSSFTLGTGVHPIVVVQPDAWTEDNGFHAIGQMCEAPVVTREWVLDSVALYQCQELDTYLIPQIPHSHY",
+      "length": 1863,
+      "function": "E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage (PubMed:10500182, PubMed:12887909, PubMed:12890688, PubMed:14976165, PubMed:16818604, PubMed:17525340, PubMed:19261748). It is unclear whether it also mediates the formation of other types of polyubiquitin chains (PubMed:12890688). The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability (PubMed:12890688, PubMed:14976165, PubMed:20351172). Regulates centrosomal microtubule nucleation (PubMed:18056443). Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle (PubMed:10724175, PubMed:11836499, PubMed:12183412, PubMed:19261748). Required for FANCD2 targeting to sites of DNA damage (PubMed:12887909). Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation (PubMed:16326698). Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks (PubMed:19369211). Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8 (PubMed:16818604). Acts as a transcriptional activator (PubMed:20160719)",
+      "subcellular_location": [
+       "Nucleus",
+       "Chromosome",
+       "Cytoplasm",
+       "Cytoplasm",
+       "Cytoplasm"
+      ],
+      "domains": [
+       {
+        "name": "BRCT 1",
+        "start": 1642,
+        "end": 1736
+       },
+       {
+        "name": "BRCT 2",
+        "start": 1756,
+        "end": 1855
+       }
+      ],
+      "binding_sites": [],
+      "active_sites": [],
+      "go_terms": [
+       {
+        "id": "GO:0070531",
+        "term": "C:BRCA1-A complex",
+        "category": "IDA:UniProtKB"
+       },
+       {
+        "id": "GO:0070532",
+        "term": "C:BRCA1-B complex",
+        "category": "IPI:ComplexPortal"
+       },
+       {
+        "id": "GO:0031436",
+        "term": "C:BRCA1-BARD1 complex",
+        "category": "IDA:UniProtKB"
+       },
+       {
+        "id": "GO:0070533",
+        "term": "C:BRCA1-C complex",
+        "category": "IPI:ComplexPortal"
+       },
+       {
+        "id": "GO:0005694",
+        "term": "C:chromosome",
+        "category": "EXP:UniProtKB"
+       },
+       {
+        "id": "GO:0000794",
+        "term": "C:condensed nuclear chromosome",
+        "category": "IBA:GO_Central"
+       },
+       {
+        "id": "GO:0005737",
+        "term": "C:cytoplasm",
+        "category": "IDA:UniProtKB"
+       },
+       {
+        "id": "GO:1990391",
+        "term": "C:DNA repair complex",
+        "category": "IPI:ComplexPortal"
+       },
+       {
+        "id": "GO:0000931",
+        "term": "C:gamma-tubulin ring complex",
+        "category": "NAS:UniProtKB"
+       },
+       {
+        "id": "GO:0000800",
+        "term": "C:lateral element",
+        "category": "IDA:MGI"
+       }
+      ]
+     },
+     {
+      "accession": "Q9W157",
+      "entry_name": "BRCA2_DROME",
+      "protein_name": "Breast cancer type 2 susceptibility protein homolog",
+      "gene_names": [
+       "Brca2"
+      ],
+      "organism": "Drosophila melanogaster",
+      "sequence": "MDQNGASGSHPNRLSQGRGAHARERGATVSAAANRSNIIDEMAKICEADRQTFAIARRTRGHERLAVDNSDFVAVEDLILSYAEPTPEDQVEMIMSDFCSSPTYAEDEDEPSHESEPWFRFRNKRIRTYSRKRDPKSHKAVQNEKRRGSSGLSVQRDLNTSFTSMACDFDASSQKIHEVLLNLSQYFSATATASGPTPVPSQIDLPTEARQDSGDECFNAELENLRDDLLQSGFTFEASFYENEHEQEGPGTMADTIYGDSMQSVPTTRLRLESGKRNVWSDADSTLKKADVEIAENKKLLMGQTQAKNVDIEENTNFILEGIPLSEWLTPMELPEISKDVIKHIPDKKLKLEPSSQKEQKSSKDSNASKVRGASKQSCDINTKNEGTTILDQPNAAEQENLLNDGELLEEFLFNDWQPMQCSNGPSTSKNAIQGPKENINSINLDDKEQPEKQTPNKSQTISSHQLNGIRKKSFKFIEVSEEMKIKGEEFVDKVVSGLYHFSHKCNLRTEEYSDNHSQVMESTQCAEFKSAPSKPIEILDGKETYNAIAKVDVGEINGKFSPLNNDTIAEPEFCGFRTASNKAIPISEKMKIKTAEFMAEFQSKETIQQNDYLVHQPNDKPTSVGLDTALKRSIESSEEMRSKASKLVVVDTTMREPHQPTLDPVCRDLNESQFFGFRTASNKAIEITEAMEKRGAMFLAQSKATDQLNGWQPSDFPDVLPTSPNNEIHSINVENNKAVNTKTVSETEFFGFRTASNKGIVISENTKIKVAQFMSEFQAADASTDSNQPTVISEESRNIDAKFVDEAAAEDSANKPTFCNVQSLKNTSDIEHFKHDFFVEHSAKEEHPLCSQPLVRTPRRSQEIHSSLSQLAGKSPLDQATKKSVIARRNLLSLKRKRKIILSTETSTSCALPTMERFAPKPSSTSTPLADRDLNRSKDCTKNRQDAEDMSPICMQPKKSRRLGLSRSRY",
+      "length": 971,
+      "function": "Involved in and required for double-strand break repair by meiotic and mitotic homologous recombination. During meiosis, has a dual role in the repair of meiotic double-stranded breaks and the efficient activation of the meiotic recombination checkpoint",
+      "subcellular_location": [
+       "Nucleus"
+      ],
+      "domains": [],
+      "binding_sites": [],
+      "active_sites": [],
+      "go_terms": [
+       {
+        "id": "GO:0005634",
+        "term": "C:nucleus",
+        "category": "IDA:UniProtKB"
+       },
+       {
+        "id": "GO:0006281",
+        "term": "P:DNA repair",
+        "category": "IDA:FlyBase"
+       },
+       {
+        "id": "GO:0043150",
+        "term": "P:DNA synthesis involved in double-strand break repair via homologous recombination",
+        "category": "IMP:UniProtKB"
+       },
+       {
+        "id": "GO:0000724",
+        "term": "P:double-strand break repair via homologous recombination",
+        "category": "IMP:FlyBase"
+       },
+       {
+        "id": "GO:0010778",
+        "term": "P:meiotic DNA repair synthesis involved in reciprocal meiotic recombination",
+        "category": "IMP:UniProtKB"
+       },
+       {
+        "id": "GO:0051598",
+        "term": "P:meiotic recombination checkpoint signaling",
+        "category": "IMP:UniProtKB"
+       },
+       {
+        "id": "GO:1901563",
+        "term": "P:response to camptothecin",
+        "category": "IMP:FlyBase"
+       }
+      ]
+     },
+     {
+      "accession": "B6VQ60",
+      "entry_name": "BRCA1_CAEEL",
+      "protein_name": "Breast cancer type 1 susceptibility protein homolog",
+      "gene_names": [
+       "brc-1"
+      ],
+      "organism": "Caenorhabditis elegans",
+      "sequence": "MADVALRITETVARLQKELKCGICCSTYKDPILSTCFHIFCRSCINACFERKRKVQCPICRSVLDKRSCRDTYQITMAVQNYLKLSEAFKKDIENMNTFKSLPPEKMFMESQMPLDITIIPENDGKRCAPDFAIPFLPVRRKRPSRPQPPSAFAEEPAEPVEPPEPATKQPVELQSRVFPLEKLKKDVETSTETYKISREELKNVDIEEYINTLRENSTEIDEIDALFQLMPTMRQFLRNNINQLMEKFHVAPPKKSEKPANRRVSFASSQDLENIKIMTASESLETPPEPIQKLAQKPEVFKSTQNLIDLNLNTAVKKPVVVASDDDEVVEDSEGELQIDEDDLANVTCATSSTTLDADRTPKAIQDDEDRIDDELSQVPKTIVCSRIHNDADEVELLSDFYHKFLSNACRFAEDVNEHTTHLVMMNSEGRSISQKSTAYLYAIARKCVIVGRQWLVDCITTGLLLSEADYTITSCSSTIPVKIPPSIGSEMGWLRSRNDEHGKLFAGRRFMILRKFTMNPYFDYKQLIELVQQCGGEILSCYENLSPEKLYIIFSKHSKAIEESKNIENLYKCDVVTMEWVLDSISEYLILPTQPYKAVDSIGCLQD",
+      "length": 609,
+      "function": "E3 ubiquitin-protein ligase that specifically mediates the formation of polyubiquitin chains and plays a central role in DNA repair (PubMed:16628214). Plays a role in triggering cellular responses at damage sites in response to DNA damage that may be induced by UV and ionizing radiation for example (PubMed:14711411, PubMed:16628214, PubMed:24424777, PubMed:26903030, PubMed:30383754). Functions in double-strand break repair, and is required for homologous recombination between sister chromatids in meiotic and mitotic cells (PubMed:18219312, PubMed:19646877, PubMed:24424777, PubMed:26903030). In particular, protects against chromosome non-disjunction and nuclear fragmentation during meiotic double-strand break repair to ensure sister chromatid recombination and aid chromosome stability (PubMed:14711411, PubMed:18219312, PubMed:24424777). Required for normal cell cycle progression (PubMed:20207739). Along with brap-2 modulates the expression of cell cycle arrest protein cki-1 in response to increased levels of reactive oxygen species (PubMed:20207739). Constituent of the CeBCD complex that possesses E3 ubiquitin-protein ligase activity (PubMed:14711411). When bound to chromatin, the brc-1-brd-1 heterodimer within the CeBCD complex is inactive during normal conditions, but in response to DNA damage, the brc-1-brd-1 heterodimer associates with other proteins such as the recombinase rad-51 or the E2-ubiquitin-conjugating enzyme let-70, which activate the CeBCD complex as an E3-ubiquitin ligase (PubMed:16628214). Moreover, association between the brc-1-brd-1 heterodimer and rad-51 and let-70, probably requires DNA checkpoint proteins such as atl-1 and mre-11 in order to induce ubiquitination at DNA damage sites (PubMed:16628214). To this end, the brc-1-brd-1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability (PubMed:14711411)",
+      "subcellular_location": [
+       "Nucleus",
+       "Chromosome",
+       "Cytoplasm"
+      ],
+      "domains": [
+       {
+        "name": "BRCT 1",
+        "start": 412,
+        "end": 474
+       },
+       {
+        "name": "BRCT 2",
+        "start": 502,
+        "end": 600
+       }
+      ],
+      "binding_sites": [],
+      "active_sites": [],
+      "go_terms": [
+       {
+        "id": "GO:0031436",
+        "term": "C:BRCA1-BARD1 complex",
+        "category": "IDA:WormBase"
+       },
+       {
+        "id": "GO:0005694",
+        "term": "C:chromosome",
+        "category": "EXP:UniProtKB"
+       },
+       {
+        "id": "GO:0005737",
+        "term": "C:cytoplasm",
+        "category": "EXP:UniProtKB"
+       },
+       {
+        "id": "GO:0005634",
+        "term": "C:nucleus",
+        "category": "EXP:UniProtKB"
+       },
+       {
+        "id": "GO:0046872",
+        "term": "F:metal ion binding",
+        "category": "IEA:InterPro"
+       },
+       {
+        "id": "GO:0061630",
+        "term": "F:ubiquitin protein ligase activity",
+        "category": "IDA:WormBase"
+       },
+       {
+        "id": "GO:0006915",
+        "term": "P:apoptotic process",
+        "category": "IMP:WormBase"
+       },
+       {
+        "id": "GO:0071479",
+        "term": "P:cellular response to ionizing radiation",
+        "category": "IMP:UniProtKB"
+       },
+       {
+        "id": "GO:0006974",
+        "term": "P:DNA damage response",
+        "category": "IMP:WormBase"
+       },
+       {
+        "id": "GO:0006281",
+        "term": "P:DNA repair",
+        "category": "IMP:WormBase"
+       }
+      ]
+     }
+    ],
+    "total_found": 5,
+    "analysis_summary": "Protein BREAST CANCER SUSCEPTIBILITY 1 homolog (Q8RXD4): Arabidopsis thaliana, 941 aa"
+   },
+   "reasoning": "UniProt: 5 protein(s) retrieved",
+   "execution_time": 2.500114,
+   "metadata": {
+    "accessions": [
+     "Q8RXD4",
+     "Q95153",
+     "P38398",
+     "Q9W157",
+     "B6VQ60"
+    ],
+    "analysis_type": "info"
+   }
+  },
+  "Structure_Agent": {
+   "agent_name": "Structure_Agent",
+   "status": "success",
+   "result": {
+    "structures": [
+     {
+      "uniprot_id": "P38398",
+      "gene_name": "BRCA1",
+      "protein_name": "Breast cancer type 1 susceptibility protein",
+      "organism": "Homo sapiens",
+      "plddt_score": 41.59,
+      "model_url": null,
+      "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P38398-F1-model_v6.pdb",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P38398-F1-model_v6.cif",
+      "pae_image_url": "https://alphafold.ebi.ac.uk/files/AF-P38398-F1-predicted_aligned_error_v6.png",
+      "sequence_length": 1863
+     },
+     {
+      "uniprot_id": "E7ENB7",
+      "gene_name": "BRCA1",
+      "protein_name": "Breast cancer type 1 susceptibility protein",
+      "organism": "Homo sapiens",
+      "plddt_score": 79.5,
+      "model_url": null,
+      "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-E7ENB7-F1-model_v6.pdb",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-E7ENB7-F1-model_v6.cif",
+      "pae_image_url": "https://alphafold.ebi.ac.uk/files/AF-E7ENB7-F1-predicted_aligned_error_v6.png",
+      "sequence_length": 98
+     },
+     {
+      "uniprot_id": "C9IZW4",
+      "gene_name": "BRCA1",
+      "protein_name": "Breast cancer type 1 susceptibility protein",
+      "organism": "Homo sapiens",
+      "plddt_score": 59.0,
+      "model_url": null,
+      "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-C9IZW4-F1-model_v6.pdb",
+      "cif_url": "https://alphafold.ebi.ac.uk/files/AF-C9IZW4-F1-model_v6.cif",
+      "pae_image_url": "https://alphafold.ebi.ac.uk/files/AF-C9IZW4-F1-predicted_aligned_error_v6.png",
+      "sequence_length": 177
+     }
+    ],
+    "total_count": 3,
+    "query": "Analyze the DNA repair mechanism of BRCA1 protein"
+   },
+   "reasoning": "Found 3 structure predictions in total. High-confidence structures: 1 (pLDDT > 70) - P38398 (BRCA1): pLDDT=41.6 (low) - E7ENB7 (BRCA1): pLDDT=79.5 (high) - C9IZW4 (BRCA1): pLDDT=59.0 (medium)",
+   "execution_time": 3.560253,
+   "metadata": {
+    "structure_count": 3,
+    "has_high_confidence": true
+   }
+  },
+  "Knowledge_Agent": {
+   "agent_name": "Knowledge_Agent",
+   "status": "success",
+   "result": {
+    "proteins": [
+     "BRCA1",
+     "BRCA2",
+     "BARD1",
+     "MYC",
+     "TPX2"
+    ],
+    "interactions": [
+     {
+      "protein_a": "BARD1",
+      "protein_b": "TPX2",
+      "combined_score": 668,
+      "experimental_score": 0.066,
+      "database_score": 0.0,
+      "textmining_score": 0.612,
+      "coexpression_score": 0.158
+     },
+     {
+      "protein_a": "BARD1",
+      "protein_b": "BRCA2",
+      "combined_score": 999,
+      "experimental_score": 0.996,
+      "database_score": 0.9,
+      "textmining_score": 0.94,
+      "coexpression_score": 0.212
+     },
+     {
+      "protein_a": "BARD1",
+      "protein_b": "BRCA1",
+      "combined_score": 999,
+      "experimental_score": 0.999,
+      "database_score": 0.9,
+      "textmining_score": 0.882,
+      "coexpression_score": 0.235
+     },
+     {
+      "protein_a": "TPX2",
+      "protein_b": "MYC",
+      "combined_score": 458,
+      "experimental_score": 0.218,
+      "database_score": 0.0,
+      "textmining_score": 0.297,
+      "coexpression_score": 0.094
+     },
+     {
+      "protein_a": "TPX2",
+      "protein_b": "BRCA2",
+      "combined_score": 513,
+      "experimental_score": 0.0,
+      "database_score": 0.0,
+      "textmining_score": 0.43,
+      "coexpression_score": 0.181
+     },
+     {
+      "protein_a": "TPX2",
+      "protein_b": "BRCA1",
+      "combined_score": 970,
+      "experimental_score": 0.919,
+      "database_score": 0.0,
+      "textmining_score": 0.505,
+      "coexpression_score": 0.312
+     },
+     {
+      "protein_a": "BRCA2",
+      "protein_b": "MYC",
+      "combined_score": 657,
+      "experimental_score": 0.0,
+      "database_score": 0.0,
+      "textmining_score": 0.645,
+      "coexpression_score": 0.075
+     },
+     {
+      "protein_a": "BRCA2",
+      "protein_b": "BRCA1",
+      "combined_score": 999,
+      "experimental_score": 0.999,
+      "database_score": 0.9,
+      "textmining_score": 0.99,
+      "coexpression_score": 0.372
+     },
+     {
+      "protein_a": "BRCA1",
+      "protein_b": "MYC",
+      "combined_score": 999,
+      "experimental_score": 0.999,
+      "database_score": 0.0,
+      "textmining_score": 0.808,
+      "coexpression_score": 0.075
+     }
+    ],
+    "enrichment": [
+     {
+      "category": "PMID",
+      "term": "PMID:20386695",
+      "description": "(2010) Identification of candidate growth promoting genes in ovarian cancer through integrated copy number and expression analysis.",
+      "count": 5,
+      "p_value": 2.5e-16,
+      "fdr": 1.53e-09
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:31067289",
+      "description": "(2019) Reviewing the characteristics of BRCA and PALB2-related cancers in the precision medicine era.",
+      "count": 5,
+      "p_value": 4.81e-15,
+      "fdr": 1.46e-08
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:32231069",
+      "description": "(2020) Hyaluronan Mediated Motility Receptor (HMMR) Encodes an Evolutionarily Conserved Homeostasis, Mitosis, and Meiosis Regulator Rather than a Hyaluronan Receptor.",
+      "count": 5,
+      "p_value": 1.53e-14,
+      "fdr": 3.1e-08
+     },
+     {
+      "category": "DISEASES",
+      "term": "DOID:2394",
+      "description": "Ovarian cancer",
+      "count": 4,
+      "p_value": 1.63e-11,
+      "fdr": 4.03e-08
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:10195418",
+      "description": "(1999) The functions of breast cancer susceptibility gene 1 (BRCA1) product and its associated proteins.",
+      "count": 4,
+      "p_value": 2.79e-14,
+      "fdr": 4.25e-08
+     },
+     {
+      "category": "DISEASES",
+      "term": "DOID:1612",
+      "description": "Breast cancer",
+      "count": 4,
+      "p_value": 1.19e-10,
+      "fdr": 1.17e-07
+     },
+     {
+      "category": "DISEASES",
+      "term": "DOID:5093",
+      "description": "Thoracic cancer",
+      "count": 4,
+      "p_value": 1.42e-10,
+      "fdr": 1.17e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:28833843",
+      "description": "(2018) A novel model to characterize structure and function of BRCA1.",
+      "count": 4,
+      "p_value": 1e-13,
+      "fdr": 1.22e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:32708251",
+      "description": "(2020) The Effects of Genetic and Epigenetic Alterations of BARD1 on the Development of Non-Breast and Non-Gynecological Cancers.",
+      "count": 5,
+      "p_value": 1.41e-13,
+      "fdr": 1.43e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34898566",
+      "description": "(2021) BRCA12 Mutation Types Do Not Affect Prognosis in Ovarian Cancer Patients.",
+      "count": 4,
+      "p_value": 2.63e-13,
+      "fdr": 2.29e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:12698194",
+      "description": "(2003) A role for BRCA1 in sporadic breast cancer.",
+      "count": 4,
+      "p_value": 3.94e-13,
+      "fdr": 3e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:41254645",
+      "description": "(2025) HMMR in human cancers: regulatory mechanism and biological function.",
+      "count": 5,
+      "p_value": 1.04e-12,
+      "fdr": 5.1e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:37373225",
+      "description": "(2023) p53 Dysregulation in Breast Cancer: Insights on Mutations in the TP53 Network and p53 Isoform Expression.",
+      "count": 4,
+      "p_value": 1.09e-12,
+      "fdr": 5.1e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34277102",
+      "description": "(2021) A clinical case of diagnosis of breast cancer in patients with family history of BRCA mutations 1.",
+      "count": 4,
+      "p_value": 7.98e-13,
+      "fdr": 5.1e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:31865918",
+      "description": "(2019) UGM: a more stable procedure for large-scale multiple testing problems, new solutions to identify oncogene.",
+      "count": 4,
+      "p_value": 1.09e-12,
+      "fdr": 5.1e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:19706752",
+      "description": "(2009) Multimodal assessment of protein functional deficiency supports pathogenicity of BRCA1 p.V1688del.",
+      "count": 4,
+      "p_value": 1.09e-12,
+      "fdr": 5.1e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34071321",
+      "description": "(2021) Ubiquitin Proteasome Pathway Transcriptome in Epithelial Ovarian Cancer.",
+      "count": 5,
+      "p_value": 1.33e-12,
+      "fdr": 5.78e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:42801735",
+      "description": "(2027) Real-World Landscape of BRCA Deleterious Alterations in Advanced Prostate Cancer: Insights From a Nationwide Genomic Database.",
+      "count": 3,
+      "p_value": 7.85e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:41614928",
+      "description": "(2026) Hypoxia Signaling and Non-Coding RNAs: Regulatory Networks and Therapeutic Implications in Breast Cancer.",
+      "count": 5,
+      "p_value": 3.72e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:39778370",
+      "description": "(2025) Genomic characterization and molecular predictive biomarkers for chemotherapy in patients with metastatic triple-negative breast cancer treated in a real-world setting.",
+      "count": 4,
+      "p_value": 4.77e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:39937427",
+      "description": "(2025) Prospective observational study on the relationships between genetic alterations and survival in Japanese patients with metastatic castration-sensitive prostate cancer: the impact of IDC-P.",
+      "count": 4,
+      "p_value": 8.46e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:40611295",
+      "description": "(2025) Joint inference of mutational signatures from indels and single-nucleotide substitutions reveals prognostic impact of DNA repair deficiencies.",
+      "count": 4,
+      "p_value": 7.05e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:41052987",
+      "description": "(2025) Non canonical BRCA1 promotes cell survival via modulating PARP13-mediated SEC61G mRNA decay.",
+      "count": 4,
+      "p_value": 5.83e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:38869771",
+      "description": "(2024) Neoadjuvant talazoparib in patients with germline BRCA12 mutation-positive, early-stage triple-negative breast cancer: exploration of tumor BRCA mutational status.",
+      "count": 4,
+      "p_value": 4.77e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:39090304",
+      "description": "(2024) XRCC2 driven homologous recombination subtypes and therapeutic targeting in lung adenocarcinoma metastasis.",
+      "count": 4,
+      "p_value": 8.46e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:39582020",
+      "description": "(2024) Germline sequence variation in cancer genes in Rwandan breast and prostate cancer cases.",
+      "count": 4,
+      "p_value": 7.05e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:37370830",
+      "description": "(2023) Chasing Immune Checkpoint Inhibitors in Ovarian Cancer: Novel Combinations and Biomarker Discovery.",
+      "count": 4,
+      "p_value": 7.05e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:37803017",
+      "description": "(2023) Genomic analysis of advanced breast cancer tumors from talazoparib-treated gBRCA12mut carriers in the ABRAZO study.",
+      "count": 4,
+      "p_value": 2.44e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:37864041",
+      "description": "(2023) TRIM21 mediates the synergistic effect of Olaparib and Sorafenib by degrading BRCA1 through ubiquitination in TNBC.",
+      "count": 4,
+      "p_value": 3.09e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:35091441",
+      "description": "(2022) Determinants of Response to Talazoparib in Patients with HER2-Negative, Germline BRCA12-Mutated Breast Cancer.",
+      "count": 4,
+      "p_value": 4.77e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:35398881",
+      "description": "(2022) The Genomic Landscape of Early-Stage Ovarian High-Grade Serous Carcinoma.",
+      "count": 4,
+      "p_value": 3.09e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:35534113",
+      "description": "(2022) Computational structural assessment of BReast CAncer type 1 susceptibility protein (BRCA1) and BRCA1-Associated Ring Domain protein 1 (BARD1) mutations on the protein-protein interface.",
+      "count": 3,
+      "p_value": 7.85e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:36077818",
+      "description": "(2022) DNA Damage Repair Classifier Defines Distinct Groups in Hepatocellular Carcinoma.",
+      "count": 4,
+      "p_value": 7.05e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:33127389",
+      "description": "(2021) Challenges of the current precision medicine approach for pancreatic cancer: A single institution experience between 2013 and 2017.",
+      "count": 4,
+      "p_value": 8.46e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34084283",
+      "description": "(2021) Ex vivo analysis of DNA repair targeting in extreme rare cutaneous apocrine sweat gland carcinoma.",
+      "count": 4,
+      "p_value": 8.46e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34301763",
+      "description": "(2021) ATRATM-Mediated Phosphorylation of BRCA1 T1394 Promotes Homologous Recombinational Repair and G2-M Checkpoint Maintenance.",
+      "count": 4,
+      "p_value": 2.44e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34433815",
+      "description": "(2021) Current gene panels account for nearly all homologous recombination repair-associated multiple-case breast cancer families.",
+      "count": 4,
+      "p_value": 8.46e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34439131",
+      "description": "(2021) USP19 and RPL23 as Candidate Prognostic Markers for Advanced-Stage High-Grade Serous Ovarian Carcinoma.",
+      "count": 4,
+      "p_value": 5.83e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:34786213",
+      "description": "(2021) lncRNA DDGC participates in premature ovarian insufficiency through regulating RAD51 and WT1.",
+      "count": 4,
+      "p_value": 7.05e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:36860287",
+      "description": "(2021) BRCA1ATF1-Mediated Transactivation is Involved in Resistance to PARP Inhibitors and Cisplatin.",
+      "count": 4,
+      "p_value": 5.83e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:31986064",
+      "description": "(2020) Germline and Somatic Tumor Testing in Epithelial Ovarian Cancer: ASCO Guideline.",
+      "count": 4,
+      "p_value": 8.46e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:32080114",
+      "description": "(2020) Variants in the 8q24 region associated with risk of breast cancer: Systematic research synopsis and meta-analysis.",
+      "count": 3,
+      "p_value": 7.85e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:30775244",
+      "description": "(2019) Current progress and questions in germline genetics of prostate cancer.",
+      "count": 4,
+      "p_value": 3.86e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:30992324",
+      "description": "(2019) BRCA1-No Matter How You Splice It.",
+      "count": 4,
+      "p_value": 5.83e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:31144781",
+      "description": "(2019) Predicting pathogenicity of missense variants with weakly supervised regression.",
+      "count": 3,
+      "p_value": 7.85e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:29459887",
+      "description": "(2018) Role of BRCA Mutations in the Modulation of Response to Platinum Therapy.",
+      "count": 4,
+      "p_value": 4.77e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:29996917",
+      "description": "(2018) A new bioinformatics tool to help assess the significance of BRCA1 variants.",
+      "count": 4,
+      "p_value": 3.86e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:30104763",
+      "description": "(2018) Copy number signatures and mutational processes in ovarian carcinoma.",
+      "count": 4,
+      "p_value": 8.46e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:29168504",
+      "description": "(2017) Mechanism of tandem duplication formation in BRCA1-mutant cells.",
+      "count": 4,
+      "p_value": 2.44e-12,
+      "fdr": 7.47e-07
+     },
+     {
+      "category": "PMID",
+      "term": "PMID:27634905",
+      "description": "(2016) Association between 8q24 (rs13281615 and rs6983267) polymorphism and breast cancer susceptibility: a meta-analysis involving 117,355 subjects.",
+      "count": 3,
+      "p_value": 7.85e-12,
+      "fdr": 7.47e-07
+     }
+    ],
+    "network_stats": {
+     "interaction_count": 9,
+     "avg_score": 806.8888888888889,
+     "unique_proteins": 5,
+     "enrichment_terms": 50
+    },
+    "query": "Analyze the DNA repair mechanism of BRCA1 protein"
+   },
+   "reasoning": "Proteins analyzed: BRCA1, BRCA2, BARD1, MYC, TPX2 | Interactions found: 9 |   - BARD1 ↔ BRCA2 (score: 999) |   - BARD1 ↔ BRCA1 (score: 999) |   - BRCA2 ↔ BRCA1 (score: 999) | Functional enrichment results: 50 terms |   - PMID: (2010) Identification of candidate growth promoting genes in ovarian cancer through integrated copy number and expression analysis. (FDR: 1.53e-09) |   - PMID: (2019) Reviewing the characteristics of BRCA and PALB2-related cancers in the precision medicine era. (FDR: 1.46e-08) |   - PMID: (2020) Hyaluronan Mediated Motility Receptor (HMMR) Encodes an Evolutionarily Conserved Homeostasis, Mitosis, and Meiosis Regulator Rather than a Hyaluronan Receptor. (FDR: 3.10e-08)",
+   "execution_time": 1.431115,
+   "metadata": {
+    "protein_count": 5,
+    "interaction_count": 9,
+    "enrichment_count": 50
+   }
+  },
+  "Orchestrator": {
+   "agent_name": "Orchestrator",
+   "status": "success",
+   "result": {
+    "story_id": "MOL_03",
+    "total_steps": 4,
+    "completed_steps": 4,
+    "status": "completed",
+    "steps": [
+     {
+      "step": 1,
+      "agent_name": "Literature_Agent",
+      "status": "success",
+      "result": {
+       "articles": [
+        {
+         "pmid": "39004561",
+         "title": "PARPi, BRCA, and gaps: controversies and future research.",
+         "authors": [
+          "Diego Dibitetto",
+          "Carmen A Widmer",
+          "Sven Rottenberg"
+         ],
+         "journal": "Trends in cancer",
+         "year": 2024,
+         "doi": "10.1016/j.trecan.2024.06.008",
+         "keywords": [
+          "BRCA",
+          "DNA damage",
+          "PARP inhibitors",
+          "cancer",
+          "gaps",
+          "homologous recombination"
+         ]
+        },
+        {
+         "pmid": "39643918",
+         "title": "BRCA1 & BRCA2 methylation as a prognostic and predictive biomarker in cancer: Implementation in liquid biopsy in the era of precision medicine.",
+         "authors": [
+          "Maria Panagopoulou",
+          "Theodoros Panou",
+          "Anastasios Gkountakos",
+          "Gesthimani Tarapatzi",
+          "Makrina Karaglani",
+          "Ioannis Tsamardinos",
+          "Ekaterini Chatzaki"
+         ],
+         "journal": "Clinical epigenetics",
+         "year": 2024,
+         "doi": "10.1186/s13148-024-01787-8",
+         "keywords": [
+          "BRCA1",
+          "BRCA2",
+          "Breast cancer",
+          "Cancer",
+          "DNA promoter methylation",
+          "Liquid biopsy",
+          "Ovarian",
+          "PARP inhibitors"
+         ]
+        },
+        {
+         "pmid": "38658755",
+         "title": "Mechanism of single-stranded DNA annealing by RAD52-RPA complex.",
+         "authors": [
+          "Chih-Chao Liang",
+          "Luke A Greenhough",
+          "Laura Masino",
+          "Sarah Maslen",
+          "Ilirjana Bajrami",
+          "Marcel Tuppi",
+          "Mark Skehel",
+          "Ian A Taylor",
+          "Stephen C West"
+         ],
+         "journal": "Nature",
+         "year": 2024,
+         "doi": "10.1038/s41586-024-07347-7",
+         "keywords": []
+        },
+        {
+         "pmid": "34102105",
+         "title": "Structural insight into BRCA1-BARD1 complex recruitment to damaged chromatin.",
+         "authors": [
+          "Linchang Dai",
+          "Yaxin Dai",
+          "Jinhua Han",
+          "Yan Huang",
+          "Longge Wang",
+          "Jun Huang",
+          "Zheng Zhou"
+         ],
+         "journal": "Molecular cell",
+         "year": 2021,
+         "doi": "10.1016/j.molcel.2021.05.010",
+         "keywords": [
+          "BARD1",
+          "BRCA1",
+          "DNA double strand break repair",
+          "cryo-electron microscopy structure",
+          "homologous recombination",
+          "nucleosomes",
+          "structural biology",
+          "tumour-suppressor proteins"
+         ]
+        },
+        {
+         "pmid": "33371494",
+         "title": "Chromosome Instability in Fanconi Anemia: From Breaks to Phenotypic Consequences.",
+         "authors": [
+          "Benilde García-de-Teresa",
+          "Alfredo Rodríguez",
+          "Sara Frias"
+         ],
+         "journal": "Genes",
+         "year": 2020,
+         "doi": "10.3390/genes11121528",
+         "keywords": [
+          "FA pathway",
+          "MYC",
+          "TGFβ pathway",
+          "bone marrow failure",
+          "cancer",
+          "chromosomal instability",
+          "infertility",
+          "p53",
+          "physical abnormalities",
+          "radial figures"
+         ]
+        },
+        {
+         "pmid": "38374229",
+         "title": "FSP1 inhibition enhances olaparib sensitivity in BRCA-proficient ovarian cancer patients via a nonferroptosis mechanism.",
+         "authors": [
+          "Huixian Miao",
+          "Huangyang Meng",
+          "Yashuang Zhang",
+          "Tian Chen",
+          "Lin Zhang",
+          "Wenjun Cheng"
+         ],
+         "journal": "Cell death and differentiation",
+         "year": 2024,
+         "doi": "10.1038/s41418-024-01263-z",
+         "keywords": []
+        },
+        {
+         "pmid": "38394540",
+         "title": "Time-series analysis of hematopoietic stem cells.",
+         "authors": [
+          "Jingjing Han",
+          "Shuangshuang Duan",
+          "Ya Li",
+          "Chunlei Xin"
+         ],
+         "journal": "Medicine",
+         "year": 2024,
+         "doi": "10.1097/MD.0000000000036509",
+         "keywords": []
+        },
+        {
+         "pmid": "38990952",
+         "title": "Germline BARD1 variants predispose to mesothelioma by impairing DNA repair and calcium signaling.",
+         "authors": [
+          "Flavia Novelli",
+          "Yoshie Yoshikawa",
+          "Veronica Angela Maria Vitto",
+          "Lorenzo Modesti",
+          "Michael Minaai",
+          "Sandra Pastorino",
+          "Mitsuru Emi",
+          "Jin-Hee Kim",
+          "Franz Kricek",
+          "Fang Bai",
+          "José N Onuchic",
+          "Angela Bononi",
+          "Joelle S Suarez",
+          "Mika Tanji",
+          "Cristina Favaron",
+          "Alicia A Zolondick",
+          "Ronghui Xu",
+          "Yasutaka Takanishi",
+          "Zhanwei Wang",
+          "Greg Sakamoto",
+          "Giovanni Gaudino",
+          "Joseph Grzymski",
+          "Federica Grosso",
+          "David S Schrump",
+          "Harvey I Pass",
+          "Lilit Atanesyan",
+          "Jan Smout",
+          "Suvi Savola",
+          "Kavita Y Sarin",
+          "Hassan Abolhassani",
+          "Lennart Hammarström",
+          "Qiang Pan-Hammarström",
+          "Carlotta Giorgi",
+          "Paolo Pinton",
+          "Haining Yang",
+          "Michele Carbone"
+         ],
+         "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+         "year": 2024,
+         "doi": "10.1073/pnas.2405231121",
+         "keywords": [
+          "cancer prevention",
+          "carcinogenesis",
+          "gene × environment",
+          "genetics",
+          "mesothelioma"
+         ]
+        },
+        {
+         "pmid": "39500552",
+         "title": "TPX2 serves as a novel target for expanding the utility of PARPi in pancreatic cancer through conferring synthetic lethality.",
+         "authors": [
+          "Mingming Xiao",
+          "Rong Tang",
+          "Haoqi Pan",
+          "Jing Yang",
+          "Xuhui Tong",
+          "He Xu",
+          "Yanmei Guo",
+          "Yalan Lei",
+          "Di Wu",
+          "Yubin Lei",
+          "Yamei Han",
+          "Zhilong Ma",
+          "Wei Wang",
+          "Jin Xu",
+          "Xianjun Yu",
+          "Si Shi"
+         ],
+         "journal": "Gut",
+         "year": 2025,
+         "doi": "10.1136/gutjnl-2024-332782",
+         "keywords": [
+          "CELL BIOLOGY",
+          "CELL SIGNALLING",
+          "CHEMOTHERAPY",
+          "DRUG RESISTANCE",
+          "PANCREATIC CANCER"
+         ]
+        },
+        {
+         "pmid": "34083046",
+         "title": "Function and molecular mechanisms of APE2 in genome and epigenome integrity.",
+         "authors": [
+          "Yunfeng Lin",
+          "Anne McMahon",
+          "Garrett Driscoll",
+          "Sharon Bullock",
+          "Jianjun Zhao",
+          "Shan Yan"
+         ],
+         "journal": "Mutation research. Reviews in mutation research",
+         "year": 2021,
+         "doi": "10.1016/j.mrrev.2020.108347",
+         "keywords": [
+          "APE2",
+          "ATR-Chk1 pathway",
+          "DNA demethylation",
+          "DNA repair",
+          "Genome and epigenome integrity",
+          "Immune response"
+         ]
+        }
+       ],
+       "total_count": 76,
+       "query_used": "BRCA1 BRCA1 protein Analyze the DNA repair mechanism of protein",
+       "summary": "Here's a summary of each paper, presented in 2-3 sentences:\n\n*   **[PARPi, BRCA, and gaps: controversies and future research.] (2024):** This review examines the ongoing debates surrounding PARP inhibitors (PARPis) used to treat cancers with BRCA1/2 deficiencies. It contrasts two models explaining how PARPis induce synthetic lethality – the double-strand break (DSB) model and the single-stranded DNA (ssDNA) gap model – highlighting recent breakthroughs in their application. The review aims to clarify these controversies and suggest directions for future research.\n\n*   **[BRCA1 & BRCA2 methylation as a prognostic and predictive biomarker in cancer: Implementation in liquid biopsy in the era of precision medicine.] (2024):** This paper discusses how BRCA1 and BRCA2, crucial for DNA damage repair via homologous recombination (HR), are increasingly recognized as biomarkers in cancer. It highlights their role in predicting treatment response and prognosis, particularly with the rise of precision medicine approaches including liquid biopsies to detect alterations in these genes.  The paper underscores the importance of understanding BRCA1/2 dysfunction in cancer management.\n\n*   **[Mechanism of single-stranded DNA annealing by RAD52-RPA complex.] (2024):** This study investigates the role of RAD52, a protein involved in DNA repair that can function as an alternative to BRCA2/RAD51. It demonstrates how RAD52 promotes the annealing of complementary single-stranded DNA and its synthetic lethality when combined with BRCA1 or BRCA2 deficiencies, offering insights into alternative DNA repair pathways. The research emphasizes RAD52's critical role in maintaining genomic stability.\n\n*   **[Structural insight into BRCA1-BARD1 complex recruitment to damaged chromatin.] (2021):** This paper presents a cryo-EM structure revealing how the BRCA1-BARD1 complex is recruited to sites of DNA double-strand breaks (DSBs) for error-free homologous recombination. The structure shows that BARD1 recognizes histone modifications and interacts with damaged DNA, guiding the repair process and ensuring accurate DSB repair. This provides a detailed understanding of the molecular mechanisms involved in BRCA1's function.\n\n*   **[Chromosome Instability in Fanconi Anemia: From Breaks to Phenotypic Consequences.] (2020):** This review focuses on Fanconi anemia (FA), a syndrome characterized by chromosomal instability due to defects in the FA/BRCA pathway. It explains how impaired DNA interstrand crosslink (ICL) repair leads to toxic DNA double-strand break accumulation, ultimately triggering error-prone repair mechanisms and contributing to the disease's phenotypic consequences. The paper highlights the interconnectedness of these pathways in maintaining genomic integrity.",
+       "search_query": "BRCA1 BRCA1 protein Analyze the DNA repair mechanism of protein"
+      },
+      "execution_time": 12.382711
+     },
+     {
+      "step": 2,
+      "agent_name": "Sequence_Agent",
+      "status": "success",
+      "result": {
+       "proteins": [
+        {
+         "accession": "Q8RXD4",
+         "entry_name": "BRCA1_ARATH",
+         "protein_name": "Protein BREAST CANCER SUSCEPTIBILITY 1 homolog",
+         "gene_names": [
+          "BRCA1"
+         ],
+         "organism": "Arabidopsis thaliana",
+         "sequence": "MADTSHLERMGRELKCPICLSLYNSAVSLSCNHVFCNACIVKSMKMDATCPVCKIPYHRREIRGAPHMDSLVSIYKNMEDASGIKLFVSQNNPSPSDKEKQVRDASVEKASDKNRQGSRKGRASKRNEYGKTKEIDVDAPGPIVMKPSSQTKKRVQLLQNLSAESLTKPTESVETAEKPKDYTENTVIRLDEHPSLNKEGNLSPFFWLRDEDDGENSSQRTESDQLLGTTPVNVPSFSDLMDSDHESPSKEDEQQKPNPGDMFDSEMFEWTQRPCSPEILPSPVKAKVLGRDEIDLTQKKLPKVKVASSKCKNRKAGSARNTVARRSIGVSQEDNMESSAAATISEQQDSRGTSGTIIRNDVNTDENVKAKRATRSKAQSTRVQSDLNVSNEADGKQGTKRKRSSIKSSPAHPIAGPNELSLGTEIVGKGDQDQAHGPSDTHPEKRSPTEKPSLKKRGRKSNASSSLKDLSGKTQKKTSEKKLKLDSHMISSKATQPHGNGILTAGLNQGGDKQDSRNNRKSTVGKDDHTMQVIEKCSTINKSSSGGSAHLRRCNGSLTKKFTCAFCQCSEDTEASGEMTHYYRGEPVSADFNGGSKVIHVHKNCAEWAPNVYFNDLTIVNLDVELTRSRRISCSCCGLKGAALGCYNKSCKNSFHVTCAKLIPECRWDNVKFVMLCPLDASIKLPCEEANSKDRKCKRTPKEPLHSQPKQVSGKANIRELHIKQFHGFSKKLVLSCSGLTVEEKTVIAEFAELSGVTISKNWDSTVTHVIASINENGACKRTLKFMMAILEGKWILTIDWIKACMKNTKYVSEEPYEITMDVHGIREGPYLGRQRALKKKPKLFTGLKFYIMGDFELAYKGYLQDLIVAAGGTILRRRPVSSDDNEASTIVVFSVEPSKKKTLTQRRSDAEALAKSARARAASSSWVLDSIAGCQILVLI",
+         "length": 941,
+         "function": "Plays a role in DNA repair and in cell-cycle control. Required for the repair of DNA double-strand breaks (DSBs), both natural and induced by genotoxic stress, by homologous recombination (HR)",
+         "subcellular_location": [
+          "Nucleus"
+         ],
+         "domains": [
+          {
+           "name": "BRCT 1",
+           "start": 724,
+           "end": 819
+          },
+          {
+           "name": "BRCT 2",
+           "start": 840,
+           "end": 941
+          }
+         ],
+         "binding_sites": [],
+         "active_sites": [],
+         "go_terms": [
+          {
+           "id": "GO:0000794",
+           "term": "C:condensed nuclear chromosome",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:1990391",
+           "term": "C:DNA repair complex",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0005634",
+           "term": "C:nucleus",
+           "category": "IDA:UniProtKB"
+          },
+          {
+           "id": "GO:0003684",
+           "term": "F:damaged DNA binding",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0004842",
+           "term": "F:ubiquitin-protein transferase activity",
+           "category": "IDA:TAIR"
+          },
+          {
+           "id": "GO:0071480",
+           "term": "P:cellular response to gamma radiation",
+           "category": "IEP:UniProtKB"
+          },
+          {
+           "id": "GO:0006310",
+           "term": "P:DNA recombination",
+           "category": "IMP:TAIR"
+          },
+          {
+           "id": "GO:0006281",
+           "term": "P:DNA repair",
+           "category": "IMP:TAIR"
+          },
+          {
+           "id": "GO:0000724",
+           "term": "P:double-strand break repair via homologous recombination",
+           "category": "IMP:UniProtKB"
+          },
+          {
+           "id": "GO:0044818",
+           "term": "P:mitotic G2/M transition checkpoint",
+           "category": "IBA:GO_Central"
+          }
+         ]
+        },
+        {
+         "accession": "Q95153",
+         "entry_name": "BRCA1_CANLF",
+         "protein_name": "Breast cancer type 1 susceptibility protein homolog",
+         "gene_names": [
+          "BRCA1"
+         ],
+         "organism": "Canis lupus familiaris",
+         "sequence": "MDLSADRVEEVQNVLNAMQKILECPICLELIKEPVSTKCDHIFCKFCMLKLLNQRKGPSQCPLCKNDITKRSLQESTRFSQLVEELLKIIHAFELDTGLQFADSYNFSKKENNSPEHLKEEVSIIQSMGYRNRAKRLRQSEPENPTLETSLSVQLSNLGIVRSLRTKQQIQPQNKSVYIELGSDSSEDTVNKASSCSVGDDELEITSQGARAEASLNPAKKAACEFSGDITNIEHHQSSNKDLTTTEKHATKKHPEKYQGISVSNLHVEPCGTNTHASSLQHENSSLLLTKHRMNVEKAEICNNSKQPGLARSQQSRWAESKETCNDRQIPSTEKKVVVNADLLCGRKELNKQKPPHSDSPRDSQDVPWITLNSSIRKVNEWFSRSDEILTSDDSHDRGSELNTEVGGAVEVPNEVGEYSGSSEKIDLMASDPQDAFICESERVHTKPVGGNIEDKIFGKTYRRKASLPKVSHTTEVLTIGACAIEPQTMQTHPFMNKAEHKRRTTSSLHPEDFIKKVELGIVPKTPEKLIEGINQIKRDGHVINITNNGPENETEGDYVQKEKNANPTESLEKESAFRTKTEPMSSRISNMELELNSSSSKAPKKNRLRRKSSARHTCALEFVVNRNLNPPDHSELQIESCSSSEEMKKQHLDQVPVRHNKTLQLMQDKEPAGRAKKSSKPGEQINKRLASHAFPELTLTNVSGFFANYSSSSKPQECINPGLRREEIEESRRMTQVSDSTRDPKELVLSGGRGLQTERSVESTSISLVLDTDYGTQDSISLLEADTLRKAKTVSNQQANLCATIENPKEPIHGCSKDTRNDTEGFVVPLTCKDNHTQETSIEMEESELDTQCLRNMFKVSKRQSFALFSYPRDPEEDCVTVCPRSGAFGKQGPKVTLECGQKEESQGKKESEIRHVQAVHTNAGFSAVSQKAKKPGDFAKCSIKGVSRLCLSSQFKGKETELLIANYHGISQNPYHIPPLSPIRSCVKTLCQENLSEEKFEQHSMSPERAVGNERVIQSTVSTISQNNIRECASKEVGSSSVNEVVSSTNEVGSSVNEVGSSGENIQAELGRNRGPKLNAMLRLGLMQPEVCKQSLSLSNCKHPEMKWQGQSEGAVLSVSADFSPCLISDNPEQPMGSSRSSQVCSETPDDLLNGDKIKGKVSFAESDIKEKSAVFSKSVQSGEFSRSPSPSDHTRLAQGYQRGTKKLESSEENMSSEEEELPCFQHLIFGKVTNMPSQSTSHNAVAAEGLSNKTEENLDSLKNSLSDISNQVPSAKASQEHHLSEEARCSGSLFSSQCSALEDLTVNTNTQDPFSMFDPTSKQVRHQSENLDVLNDKELVSDDDDEREPGLEEDSPQEEQSVDSDLGEVASGYESETSLSEDCSRLSSQSDILTTQQRDTMQDNLIKLQQEMAELEAVLEQHESQPSNSSPSLIADSCSPEDLLNPEQNASERVLTSEKSSDSPISQNPESLSTDKFQVFLDSSTSKNGEPGMIRSSPSQSRLLDTRWYVHSCPRSLQDTNCPSQKELTKVVSMEEQQPTESEARDLMEQSYLSRPDLEGAPYLESGISLFSDDPESDPSSHRASELAHVSSMPTSTSALKLPQFQVEESAKSTAAVHIASTAGYNKSEDSVGIEKPEVISSTRGVNKRISMVASGLTPKEFMLVHKFARKHHISLTNLISEETTHVIMKTDAEFVCERTLKYFLGIAGGKWVVSYFWVTQSIKERKILDEHDFEVRGDVVNGRNHQGPKRARESQDRESQDRKIFRGLEICCYGPFTNMPTDQLEWMVHLCGASVVKEPSLFTLSKGTHPVVVVQPDAWTEDSGFHAIGQMCEAPVVTREWVLDSVALYQCQELDTYLIPQIPRTAADSSQPCV",
+         "length": 1878,
+         "function": "E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage. It is unclear whether it also mediates the formation of other types of polyubiquitin chains. The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability. Regulates centrosomal microtubule nucleation. Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle. Required for FANCD2 targeting to sites of DNA damage. Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation. Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks. Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8. Acts as a transcriptional activator",
+         "subcellular_location": [
+          "Nucleus",
+          "Chromosome",
+          "Cytoplasm"
+         ],
+         "domains": [
+          {
+           "name": "BRCT 1",
+           "start": 1652,
+           "end": 1739
+          },
+          {
+           "name": "BRCT 2",
+           "start": 1764,
+           "end": 1863
+          }
+         ],
+         "binding_sites": [],
+         "active_sites": [],
+         "go_terms": [
+          {
+           "id": "GO:0070531",
+           "term": "C:BRCA1-A complex",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0070532",
+           "term": "C:BRCA1-B complex",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0031436",
+           "term": "C:BRCA1-BARD1 complex",
+           "category": "ISS:UniProtKB"
+          },
+          {
+           "id": "GO:0070533",
+           "term": "C:BRCA1-C complex",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0005694",
+           "term": "C:chromosome",
+           "category": "ISS:UniProtKB"
+          },
+          {
+           "id": "GO:0000794",
+           "term": "C:condensed nuclear chromosome",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0005737",
+           "term": "C:cytoplasm",
+           "category": "ISS:UniProtKB"
+          },
+          {
+           "id": "GO:1990391",
+           "term": "C:DNA repair complex",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0005634",
+           "term": "C:nucleus",
+           "category": "ISS:UniProtKB"
+          },
+          {
+           "id": "GO:0003684",
+           "term": "F:damaged DNA binding",
+           "category": "IBA:GO_Central"
+          }
+         ]
+        },
+        {
+         "accession": "P38398",
+         "entry_name": "BRCA1_HUMAN",
+         "protein_name": "Breast cancer type 1 susceptibility protein",
+         "gene_names": [
+          "BRCA1"
+         ],
+         "organism": "Homo sapiens",
+         "sequence": "MDLSALRVEEVQNVINAMQKILECPICLELIKEPVSTKCDHIFCKFCMLKLLNQKKGPSQCPLCKNDITKRSLQESTRFSQLVEELLKIICAFQLDTGLEYANSYNFAKKENNSPEHLKDEVSIIQSMGYRNRAKRLLQSEPENPSLQETSLSVQLSNLGTVRTLRTKQRIQPQKTSVYIELGSDSSEDTVNKATYCSVGDQELLQITPQGTRDEISLDSAKKAACEFSETDVTNTEHHQPSNNDLNTTEKRAAERHPEKYQGSSVSNLHVEPCGTNTHASSLQHENSSLLLTKDRMNVEKAEFCNKSKQPGLARSQHNRWAGSKETCNDRRTPSTEKKVDLNADPLCERKEWNKQKLPCSENPRDTEDVPWITLNSSIQKVNEWFSRSDELLGSDDSHDGESESNAKVADVLDVLNEVDEYSGSSEKIDLLASDPHEALICKSERVHSKSVESNIEDKIFGKTYRKKASLPNLSHVTENLIIGAFVTEPQIIQERPLTNKLKRKRRPTSGLHPEDFIKKADLAVQKTPEMINQGTNQTEQNGQVMNITNSGHENKTKGDSIQNEKNPNPIESLEKESAFKTKAEPISSSISNMELELNIHNSKAPKKNRLRRKSSTRHIHALELVVSRNLSPPNCTELQIDSCSSSEEIKKKKYNQMPVRHSRNLQLMEGKEPATGAKKSNKPNEQTSKRHDSDTFPELKLTNAPGSFTKCSNTSELKEFVNPSLPREEKEEKLETVKVSNNAEDPKDLMLSGERVLQTERSVESSSISLVPGTDYGTQESISLLEVSTLGKAKTEPNKCVSQCAAFENPKGLIHGCSKDNRNDTEGFKYPLGHEVNHSRETSIEMEESELDAQYLQNTFKVSKRQSFAPFSNPGNAEEECATFSAHSGSLKKQSPKVTFECEQKEENQGKNESNIKPVQTVNITAGFPVVGQKDKPVDNAKCSIKGGSRFCLSSQFRGNETGLITPNKHGLLQNPYRIPPLFPIKSFVKTKCKKNLLEENFEEHSMSPEREMGNENIPSTVSTISRNNIRENVFKEASSSNINEVGSSTNEVGSSINEIGSSDENIQAELGRNRGPKLNAMLRLGVLQPEVYKQSLPGSNCKHPEIKKQEYEEVVQTVNTDFSPYLISDNLEQPMGSSHASQVCSETPDDLLDDGEIKEDTSFAENDIKESSAVFSKSVQKGELSRSPSPFTHTHLAQGYRRGAKKLESSEENLSSEDEELPCFQHLLFGKVNNIPSQSTRHSTVATECLSKNTEENLLSLKNSLNDCSNQVILAKASQEHHLSEETKCSASLFSSQCSELEDLTANTNTQDPFLIGSSKQMRHQSESQGVGLSDKELVSDDEERGTGLEENNQEEQSMDSNLGEAASGCESETSVSEDCSGLSSQSDILTTQQRDTMQHNLIKLQQEMAELEAVLEQHGSQPSNSYPSIISDSSALEDLRNPEQSTSEKAVLTSQKSSEYPISQNPEGLSADKFEVSADSSTSKNKEPGVERSSPSKCPSLDDRWYMHSCSGSLQNRNYPSQEELIKVVDVEEQQLEESGPHDLTETSYLPRQDLEGTPYLESGISLFSDDPESDPSEDRAPESARVGNIPSSTSALKVPQLKVAESAQSPAAAHTTDTAGYNAMEESVSREKPELTASTERVNKRMSMVVSGLTPEEFMLVYKFARKHHITLTNLITEETTHVVMKTDAEFVCERTLKYFLGIAGGKWVVSYFWVTQSIKERKMLNEHDFEVRGDVVNGRNHQGPKRARESQDRKIFRGLEICCYGPFTNMPTDQLEWMVQLCGASVVKELSSFTLGTGVHPIVVVQPDAWTEDNGFHAIGQMCEAPVVTREWVLDSVALYQCQELDTYLIPQIPHSHY",
+         "length": 1863,
+         "function": "E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage (PubMed:10500182, PubMed:12887909, PubMed:12890688, PubMed:14976165, PubMed:16818604, PubMed:17525340, PubMed:19261748). It is unclear whether it also mediates the formation of other types of polyubiquitin chains (PubMed:12890688). The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability (PubMed:12890688, PubMed:14976165, PubMed:20351172). Regulates centrosomal microtubule nucleation (PubMed:18056443). Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle (PubMed:10724175, PubMed:11836499, PubMed:12183412, PubMed:19261748). Required for FANCD2 targeting to sites of DNA damage (PubMed:12887909). Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation (PubMed:16326698). Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks (PubMed:19369211). Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8 (PubMed:16818604). Acts as a transcriptional activator (PubMed:20160719)",
+         "subcellular_location": [
+          "Nucleus",
+          "Chromosome",
+          "Cytoplasm",
+          "Cytoplasm",
+          "Cytoplasm"
+         ],
+         "domains": [
+          {
+           "name": "BRCT 1",
+           "start": 1642,
+           "end": 1736
+          },
+          {
+           "name": "BRCT 2",
+           "start": 1756,
+           "end": 1855
+          }
+         ],
+         "binding_sites": [],
+         "active_sites": [],
+         "go_terms": [
+          {
+           "id": "GO:0070531",
+           "term": "C:BRCA1-A complex",
+           "category": "IDA:UniProtKB"
+          },
+          {
+           "id": "GO:0070532",
+           "term": "C:BRCA1-B complex",
+           "category": "IPI:ComplexPortal"
+          },
+          {
+           "id": "GO:0031436",
+           "term": "C:BRCA1-BARD1 complex",
+           "category": "IDA:UniProtKB"
+          },
+          {
+           "id": "GO:0070533",
+           "term": "C:BRCA1-C complex",
+           "category": "IPI:ComplexPortal"
+          },
+          {
+           "id": "GO:0005694",
+           "term": "C:chromosome",
+           "category": "EXP:UniProtKB"
+          },
+          {
+           "id": "GO:0000794",
+           "term": "C:condensed nuclear chromosome",
+           "category": "IBA:GO_Central"
+          },
+          {
+           "id": "GO:0005737",
+           "term": "C:cytoplasm",
+           "category": "IDA:UniProtKB"
+          },
+          {
+           "id": "GO:1990391",
+           "term": "C:DNA repair complex",
+           "category": "IPI:ComplexPortal"
+          },
+          {
+           "id": "GO:0000931",
+           "term": "C:gamma-tubulin ring complex",
+           "category": "NAS:UniProtKB"
+          },
+          {
+           "id": "GO:0000800",
+           "term": "C:lateral element",
+           "category": "IDA:MGI"
+          }
+         ]
+        },
+        {
+         "accession": "Q9W157",
+         "entry_name": "BRCA2_DROME",
+         "protein_name": "Breast cancer type 2 susceptibility protein homolog",
+         "gene_names": [
+          "Brca2"
+         ],
+         "organism": "Drosophila melanogaster",
+         "sequence": "MDQNGASGSHPNRLSQGRGAHARERGATVSAAANRSNIIDEMAKICEADRQTFAIARRTRGHERLAVDNSDFVAVEDLILSYAEPTPEDQVEMIMSDFCSSPTYAEDEDEPSHESEPWFRFRNKRIRTYSRKRDPKSHKAVQNEKRRGSSGLSVQRDLNTSFTSMACDFDASSQKIHEVLLNLSQYFSATATASGPTPVPSQIDLPTEARQDSGDECFNAELENLRDDLLQSGFTFEASFYENEHEQEGPGTMADTIYGDSMQSVPTTRLRLESGKRNVWSDADSTLKKADVEIAENKKLLMGQTQAKNVDIEENTNFILEGIPLSEWLTPMELPEISKDVIKHIPDKKLKLEPSSQKEQKSSKDSNASKVRGASKQSCDINTKNEGTTILDQPNAAEQENLLNDGELLEEFLFNDWQPMQCSNGPSTSKNAIQGPKENINSINLDDKEQPEKQTPNKSQTISSHQLNGIRKKSFKFIEVSEEMKIKGEEFVDKVVSGLYHFSHKCNLRTEEYSDNHSQVMESTQCAEFKSAPSKPIEILDGKETYNAIAKVDVGEINGKFSPLNNDTIAEPEFCGFRTASNKAIPISEKMKIKTAEFMAEFQSKETIQQNDYLVHQPNDKPTSVGLDTALKRSIESSEEMRSKASKLVVVDTTMREPHQPTLDPVCRDLNESQFFGFRTASNKAIEITEAMEKRGAMFLAQSKATDQLNGWQPSDFPDVLPTSPNNEIHSINVENNKAVNTKTVSETEFFGFRTASNKGIVISENTKIKVAQFMSEFQAADASTDSNQPTVISEESRNIDAKFVDEAAAEDSANKPTFCNVQSLKNTSDIEHFKHDFFVEHSAKEEHPLCSQPLVRTPRRSQEIHSSLSQLAGKSPLDQATKKSVIARRNLLSLKRKRKIILSTETSTSCALPTMERFAPKPSSTSTPLADRDLNRSKDCTKNRQDAEDMSPICMQPKKSRRLGLSRSRY",
+         "length": 971,
+         "function": "Involved in and required for double-strand break repair by meiotic and mitotic homologous recombination. During meiosis, has a dual role in the repair of meiotic double-stranded breaks and the efficient activation of the meiotic recombination checkpoint",
+         "subcellular_location": [
+          "Nucleus"
+         ],
+         "domains": [],
+         "binding_sites": [],
+         "active_sites": [],
+         "go_terms": [
+          {
+           "id": "GO:0005634",
+           "term": "C:nucleus",
+           "category": "IDA:UniProtKB"
+          },
+          {
+           "id": "GO:0006281",
+           "term": "P:DNA repair",
+           "category": "IDA:FlyBase"
+          },
+          {
+           "id": "GO:0043150",
+           "term": "P:DNA synthesis involved in double-strand break repair via homologous recombination",
+           "category": "IMP:UniProtKB"
+          },
+          {
+           "id": "GO:0000724",
+           "term": "P:double-strand break repair via homologous recombination",
+           "category": "IMP:FlyBase"
+          },
+          {
+           "id": "GO:0010778",
+           "term": "P:meiotic DNA repair synthesis involved in reciprocal meiotic recombination",
+           "category": "IMP:UniProtKB"
+          },
+          {
+           "id": "GO:0051598",
+           "term": "P:meiotic recombination checkpoint signaling",
+           "category": "IMP:UniProtKB"
+          },
+          {
+           "id": "GO:1901563",
+           "term": "P:response to camptothecin",
+           "category": "IMP:FlyBase"
+          }
+         ]
+        },
+        {
+         "accession": "B6VQ60",
+         "entry_name": "BRCA1_CAEEL",
+         "protein_name": "Breast cancer type 1 susceptibility protein homolog",
+         "gene_names": [
+          "brc-1"
+         ],
+         "organism": "Caenorhabditis elegans",
+         "sequence": "MADVALRITETVARLQKELKCGICCSTYKDPILSTCFHIFCRSCINACFERKRKVQCPICRSVLDKRSCRDTYQITMAVQNYLKLSEAFKKDIENMNTFKSLPPEKMFMESQMPLDITIIPENDGKRCAPDFAIPFLPVRRKRPSRPQPPSAFAEEPAEPVEPPEPATKQPVELQSRVFPLEKLKKDVETSTETYKISREELKNVDIEEYINTLRENSTEIDEIDALFQLMPTMRQFLRNNINQLMEKFHVAPPKKSEKPANRRVSFASSQDLENIKIMTASESLETPPEPIQKLAQKPEVFKSTQNLIDLNLNTAVKKPVVVASDDDEVVEDSEGELQIDEDDLANVTCATSSTTLDADRTPKAIQDDEDRIDDELSQVPKTIVCSRIHNDADEVELLSDFYHKFLSNACRFAEDVNEHTTHLVMMNSEGRSISQKSTAYLYAIARKCVIVGRQWLVDCITTGLLLSEADYTITSCSSTIPVKIPPSIGSEMGWLRSRNDEHGKLFAGRRFMILRKFTMNPYFDYKQLIELVQQCGGEILSCYENLSPEKLYIIFSKHSKAIEESKNIENLYKCDVVTMEWVLDSISEYLILPTQPYKAVDSIGCLQD",
+         "length": 609,
+         "function": "E3 ubiquitin-protein ligase that specifically mediates the formation of polyubiquitin chains and plays a central role in DNA repair (PubMed:16628214). Plays a role in triggering cellular responses at damage sites in response to DNA damage that may be induced by UV and ionizing radiation for example (PubMed:14711411, PubMed:16628214, PubMed:24424777, PubMed:26903030, PubMed:30383754). Functions in double-strand break repair, and is required for homologous recombination between sister chromatids in meiotic and mitotic cells (PubMed:18219312, PubMed:19646877, PubMed:24424777, PubMed:26903030). In particular, protects against chromosome non-disjunction and nuclear fragmentation during meiotic double-strand break repair to ensure sister chromatid recombination and aid chromosome stability (PubMed:14711411, PubMed:18219312, PubMed:24424777). Required for normal cell cycle progression (PubMed:20207739). Along with brap-2 modulates the expression of cell cycle arrest protein cki-1 in response to increased levels of reactive oxygen species (PubMed:20207739). Constituent of the CeBCD complex that possesses E3 ubiquitin-protein ligase activity (PubMed:14711411). When bound to chromatin, the brc-1-brd-1 heterodimer within the CeBCD complex is inactive during normal conditions, but in response to DNA damage, the brc-1-brd-1 heterodimer associates with other proteins such as the recombinase rad-51 or the E2-ubiquitin-conjugating enzyme let-70, which activate the CeBCD complex as an E3-ubiquitin ligase (PubMed:16628214). Moreover, association between the brc-1-brd-1 heterodimer and rad-51 and let-70, probably requires DNA checkpoint proteins such as atl-1 and mre-11 in order to induce ubiquitination at DNA damage sites (PubMed:16628214). To this end, the brc-1-brd-1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability (PubMed:14711411)",
+         "subcellular_location": [
+          "Nucleus",
+          "Chromosome",
+          "Cytoplasm"
+         ],
+         "domains": [
+          {
+           "name": "BRCT 1",
+           "start": 412,
+           "end": 474
+          },
+          {
+           "name": "BRCT 2",
+           "start": 502,
+           "end": 600
+          }
+         ],
+         "binding_sites": [],
+         "active_sites": [],
+         "go_terms": [
+          {
+           "id": "GO:0031436",
+           "term": "C:BRCA1-BARD1 complex",
+           "category": "IDA:WormBase"
+          },
+          {
+           "id": "GO:0005694",
+           "term": "C:chromosome",
+           "category": "EXP:UniProtKB"
+          },
+          {
+           "id": "GO:0005737",
+           "term": "C:cytoplasm",
+           "category": "EXP:UniProtKB"
+          },
+          {
+           "id": "GO:0005634",
+           "term": "C:nucleus",
+           "category": "EXP:UniProtKB"
+          },
+          {
+           "id": "GO:0046872",
+           "term": "F:metal ion binding",
+           "category": "IEA:InterPro"
+          },
+          {
+           "id": "GO:0061630",
+           "term": "F:ubiquitin protein ligase activity",
+           "category": "IDA:WormBase"
+          },
+          {
+           "id": "GO:0006915",
+           "term": "P:apoptotic process",
+           "category": "IMP:WormBase"
+          },
+          {
+           "id": "GO:0071479",
+           "term": "P:cellular response to ionizing radiation",
+           "category": "IMP:UniProtKB"
+          },
+          {
+           "id": "GO:0006974",
+           "term": "P:DNA damage response",
+           "category": "IMP:WormBase"
+          },
+          {
+           "id": "GO:0006281",
+           "term": "P:DNA repair",
+           "category": "IMP:WormBase"
+          }
+         ]
+        }
+       ],
+       "total_found": 5,
+       "analysis_summary": "Protein BREAST CANCER SUSCEPTIBILITY 1 homolog (Q8RXD4): Arabidopsis thaliana, 941 aa"
+      },
+      "execution_time": 2.500114
+     },
+     {
+      "step": 3,
+      "agent_name": "Structure_Agent",
+      "status": "success",
+      "result": {
+       "structures": [
+        {
+         "uniprot_id": "P38398",
+         "gene_name": "BRCA1",
+         "protein_name": "Breast cancer type 1 susceptibility protein",
+         "organism": "Homo sapiens",
+         "plddt_score": 41.59,
+         "model_url": null,
+         "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-P38398-F1-model_v6.pdb",
+         "cif_url": "https://alphafold.ebi.ac.uk/files/AF-P38398-F1-model_v6.cif",
+         "pae_image_url": "https://alphafold.ebi.ac.uk/files/AF-P38398-F1-predicted_aligned_error_v6.png",
+         "sequence_length": 1863
+        },
+        {
+         "uniprot_id": "E7ENB7",
+         "gene_name": "BRCA1",
+         "protein_name": "Breast cancer type 1 susceptibility protein",
+         "organism": "Homo sapiens",
+         "plddt_score": 79.5,
+         "model_url": null,
+         "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-E7ENB7-F1-model_v6.pdb",
+         "cif_url": "https://alphafold.ebi.ac.uk/files/AF-E7ENB7-F1-model_v6.cif",
+         "pae_image_url": "https://alphafold.ebi.ac.uk/files/AF-E7ENB7-F1-predicted_aligned_error_v6.png",
+         "sequence_length": 98
+        },
+        {
+         "uniprot_id": "C9IZW4",
+         "gene_name": "BRCA1",
+         "protein_name": "Breast cancer type 1 susceptibility protein",
+         "organism": "Homo sapiens",
+         "plddt_score": 59.0,
+         "model_url": null,
+         "pdb_url": "https://alphafold.ebi.ac.uk/files/AF-C9IZW4-F1-model_v6.pdb",
+         "cif_url": "https://alphafold.ebi.ac.uk/files/AF-C9IZW4-F1-model_v6.cif",
+         "pae_image_url": "https://alphafold.ebi.ac.uk/files/AF-C9IZW4-F1-predicted_aligned_error_v6.png",
+         "sequence_length": 177
+        }
+       ],
+       "total_count": 3,
+       "query": "Analyze the DNA repair mechanism of BRCA1 protein"
+      },
+      "execution_time": 3.560253
+     },
+     {
+      "step": 4,
+      "agent_name": "Knowledge_Agent",
+      "status": "success",
+      "result": {
+       "proteins": [
+        "BRCA1",
+        "BRCA2",
+        "BARD1",
+        "MYC",
+        "TPX2"
+       ],
+       "interactions": [
+        {
+         "protein_a": "BARD1",
+         "protein_b": "TPX2",
+         "combined_score": 668,
+         "experimental_score": 0.066,
+         "database_score": 0.0,
+         "textmining_score": 0.612,
+         "coexpression_score": 0.158
+        },
+        {
+         "protein_a": "BARD1",
+         "protein_b": "BRCA2",
+         "combined_score": 999,
+         "experimental_score": 0.996,
+         "database_score": 0.9,
+         "textmining_score": 0.94,
+         "coexpression_score": 0.212
+        },
+        {
+         "protein_a": "BARD1",
+         "protein_b": "BRCA1",
+         "combined_score": 999,
+         "experimental_score": 0.999,
+         "database_score": 0.9,
+         "textmining_score": 0.882,
+         "coexpression_score": 0.235
+        },
+        {
+         "protein_a": "TPX2",
+         "protein_b": "MYC",
+         "combined_score": 458,
+         "experimental_score": 0.218,
+         "database_score": 0.0,
+         "textmining_score": 0.297,
+         "coexpression_score": 0.094
+        },
+        {
+         "protein_a": "TPX2",
+         "protein_b": "BRCA2",
+         "combined_score": 513,
+         "experimental_score": 0.0,
+         "database_score": 0.0,
+         "textmining_score": 0.43,
+         "coexpression_score": 0.181
+        },
+        {
+         "protein_a": "TPX2",
+         "protein_b": "BRCA1",
+         "combined_score": 970,
+         "experimental_score": 0.919,
+         "database_score": 0.0,
+         "textmining_score": 0.505,
+         "coexpression_score": 0.312
+        },
+        {
+         "protein_a": "BRCA2",
+         "protein_b": "MYC",
+         "combined_score": 657,
+         "experimental_score": 0.0,
+         "database_score": 0.0,
+         "textmining_score": 0.645,
+         "coexpression_score": 0.075
+        },
+        {
+         "protein_a": "BRCA2",
+         "protein_b": "BRCA1",
+         "combined_score": 999,
+         "experimental_score": 0.999,
+         "database_score": 0.9,
+         "textmining_score": 0.99,
+         "coexpression_score": 0.372
+        },
+        {
+         "protein_a": "BRCA1",
+         "protein_b": "MYC",
+         "combined_score": 999,
+         "experimental_score": 0.999,
+         "database_score": 0.0,
+         "textmining_score": 0.808,
+         "coexpression_score": 0.075
+        }
+       ],
+       "enrichment": [
+        {
+         "category": "PMID",
+         "term": "PMID:20386695",
+         "description": "(2010) Identification of candidate growth promoting genes in ovarian cancer through integrated copy number and expression analysis.",
+         "count": 5,
+         "p_value": 2.5e-16,
+         "fdr": 1.53e-09
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:31067289",
+         "description": "(2019) Reviewing the characteristics of BRCA and PALB2-related cancers in the precision medicine era.",
+         "count": 5,
+         "p_value": 4.81e-15,
+         "fdr": 1.46e-08
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:32231069",
+         "description": "(2020) Hyaluronan Mediated Motility Receptor (HMMR) Encodes an Evolutionarily Conserved Homeostasis, Mitosis, and Meiosis Regulator Rather than a Hyaluronan Receptor.",
+         "count": 5,
+         "p_value": 1.53e-14,
+         "fdr": 3.1e-08
+        },
+        {
+         "category": "DISEASES",
+         "term": "DOID:2394",
+         "description": "Ovarian cancer",
+         "count": 4,
+         "p_value": 1.63e-11,
+         "fdr": 4.03e-08
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:10195418",
+         "description": "(1999) The functions of breast cancer susceptibility gene 1 (BRCA1) product and its associated proteins.",
+         "count": 4,
+         "p_value": 2.79e-14,
+         "fdr": 4.25e-08
+        },
+        {
+         "category": "DISEASES",
+         "term": "DOID:1612",
+         "description": "Breast cancer",
+         "count": 4,
+         "p_value": 1.19e-10,
+         "fdr": 1.17e-07
+        },
+        {
+         "category": "DISEASES",
+         "term": "DOID:5093",
+         "description": "Thoracic cancer",
+         "count": 4,
+         "p_value": 1.42e-10,
+         "fdr": 1.17e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:28833843",
+         "description": "(2018) A novel model to characterize structure and function of BRCA1.",
+         "count": 4,
+         "p_value": 1e-13,
+         "fdr": 1.22e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:32708251",
+         "description": "(2020) The Effects of Genetic and Epigenetic Alterations of BARD1 on the Development of Non-Breast and Non-Gynecological Cancers.",
+         "count": 5,
+         "p_value": 1.41e-13,
+         "fdr": 1.43e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34898566",
+         "description": "(2021) BRCA12 Mutation Types Do Not Affect Prognosis in Ovarian Cancer Patients.",
+         "count": 4,
+         "p_value": 2.63e-13,
+         "fdr": 2.29e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:12698194",
+         "description": "(2003) A role for BRCA1 in sporadic breast cancer.",
+         "count": 4,
+         "p_value": 3.94e-13,
+         "fdr": 3e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:41254645",
+         "description": "(2025) HMMR in human cancers: regulatory mechanism and biological function.",
+         "count": 5,
+         "p_value": 1.04e-12,
+         "fdr": 5.1e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:37373225",
+         "description": "(2023) p53 Dysregulation in Breast Cancer: Insights on Mutations in the TP53 Network and p53 Isoform Expression.",
+         "count": 4,
+         "p_value": 1.09e-12,
+         "fdr": 5.1e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34277102",
+         "description": "(2021) A clinical case of diagnosis of breast cancer in patients with family history of BRCA mutations 1.",
+         "count": 4,
+         "p_value": 7.98e-13,
+         "fdr": 5.1e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:31865918",
+         "description": "(2019) UGM: a more stable procedure for large-scale multiple testing problems, new solutions to identify oncogene.",
+         "count": 4,
+         "p_value": 1.09e-12,
+         "fdr": 5.1e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:19706752",
+         "description": "(2009) Multimodal assessment of protein functional deficiency supports pathogenicity of BRCA1 p.V1688del.",
+         "count": 4,
+         "p_value": 1.09e-12,
+         "fdr": 5.1e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34071321",
+         "description": "(2021) Ubiquitin Proteasome Pathway Transcriptome in Epithelial Ovarian Cancer.",
+         "count": 5,
+         "p_value": 1.33e-12,
+         "fdr": 5.78e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:42801735",
+         "description": "(2027) Real-World Landscape of BRCA Deleterious Alterations in Advanced Prostate Cancer: Insights From a Nationwide Genomic Database.",
+         "count": 3,
+         "p_value": 7.85e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:41614928",
+         "description": "(2026) Hypoxia Signaling and Non-Coding RNAs: Regulatory Networks and Therapeutic Implications in Breast Cancer.",
+         "count": 5,
+         "p_value": 3.72e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:39778370",
+         "description": "(2025) Genomic characterization and molecular predictive biomarkers for chemotherapy in patients with metastatic triple-negative breast cancer treated in a real-world setting.",
+         "count": 4,
+         "p_value": 4.77e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:39937427",
+         "description": "(2025) Prospective observational study on the relationships between genetic alterations and survival in Japanese patients with metastatic castration-sensitive prostate cancer: the impact of IDC-P.",
+         "count": 4,
+         "p_value": 8.46e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:40611295",
+         "description": "(2025) Joint inference of mutational signatures from indels and single-nucleotide substitutions reveals prognostic impact of DNA repair deficiencies.",
+         "count": 4,
+         "p_value": 7.05e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:41052987",
+         "description": "(2025) Non canonical BRCA1 promotes cell survival via modulating PARP13-mediated SEC61G mRNA decay.",
+         "count": 4,
+         "p_value": 5.83e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:38869771",
+         "description": "(2024) Neoadjuvant talazoparib in patients with germline BRCA12 mutation-positive, early-stage triple-negative breast cancer: exploration of tumor BRCA mutational status.",
+         "count": 4,
+         "p_value": 4.77e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:39090304",
+         "description": "(2024) XRCC2 driven homologous recombination subtypes and therapeutic targeting in lung adenocarcinoma metastasis.",
+         "count": 4,
+         "p_value": 8.46e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:39582020",
+         "description": "(2024) Germline sequence variation in cancer genes in Rwandan breast and prostate cancer cases.",
+         "count": 4,
+         "p_value": 7.05e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:37370830",
+         "description": "(2023) Chasing Immune Checkpoint Inhibitors in Ovarian Cancer: Novel Combinations and Biomarker Discovery.",
+         "count": 4,
+         "p_value": 7.05e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:37803017",
+         "description": "(2023) Genomic analysis of advanced breast cancer tumors from talazoparib-treated gBRCA12mut carriers in the ABRAZO study.",
+         "count": 4,
+         "p_value": 2.44e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:37864041",
+         "description": "(2023) TRIM21 mediates the synergistic effect of Olaparib and Sorafenib by degrading BRCA1 through ubiquitination in TNBC.",
+         "count": 4,
+         "p_value": 3.09e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:35091441",
+         "description": "(2022) Determinants of Response to Talazoparib in Patients with HER2-Negative, Germline BRCA12-Mutated Breast Cancer.",
+         "count": 4,
+         "p_value": 4.77e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:35398881",
+         "description": "(2022) The Genomic Landscape of Early-Stage Ovarian High-Grade Serous Carcinoma.",
+         "count": 4,
+         "p_value": 3.09e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:35534113",
+         "description": "(2022) Computational structural assessment of BReast CAncer type 1 susceptibility protein (BRCA1) and BRCA1-Associated Ring Domain protein 1 (BARD1) mutations on the protein-protein interface.",
+         "count": 3,
+         "p_value": 7.85e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:36077818",
+         "description": "(2022) DNA Damage Repair Classifier Defines Distinct Groups in Hepatocellular Carcinoma.",
+         "count": 4,
+         "p_value": 7.05e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:33127389",
+         "description": "(2021) Challenges of the current precision medicine approach for pancreatic cancer: A single institution experience between 2013 and 2017.",
+         "count": 4,
+         "p_value": 8.46e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34084283",
+         "description": "(2021) Ex vivo analysis of DNA repair targeting in extreme rare cutaneous apocrine sweat gland carcinoma.",
+         "count": 4,
+         "p_value": 8.46e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34301763",
+         "description": "(2021) ATRATM-Mediated Phosphorylation of BRCA1 T1394 Promotes Homologous Recombinational Repair and G2-M Checkpoint Maintenance.",
+         "count": 4,
+         "p_value": 2.44e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34433815",
+         "description": "(2021) Current gene panels account for nearly all homologous recombination repair-associated multiple-case breast cancer families.",
+         "count": 4,
+         "p_value": 8.46e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34439131",
+         "description": "(2021) USP19 and RPL23 as Candidate Prognostic Markers for Advanced-Stage High-Grade Serous Ovarian Carcinoma.",
+         "count": 4,
+         "p_value": 5.83e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:34786213",
+         "description": "(2021) lncRNA DDGC participates in premature ovarian insufficiency through regulating RAD51 and WT1.",
+         "count": 4,
+         "p_value": 7.05e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:36860287",
+         "description": "(2021) BRCA1ATF1-Mediated Transactivation is Involved in Resistance to PARP Inhibitors and Cisplatin.",
+         "count": 4,
+         "p_value": 5.83e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:31986064",
+         "description": "(2020) Germline and Somatic Tumor Testing in Epithelial Ovarian Cancer: ASCO Guideline.",
+         "count": 4,
+         "p_value": 8.46e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:32080114",
+         "description": "(2020) Variants in the 8q24 region associated with risk of breast cancer: Systematic research synopsis and meta-analysis.",
+         "count": 3,
+         "p_value": 7.85e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:30775244",
+         "description": "(2019) Current progress and questions in germline genetics of prostate cancer.",
+         "count": 4,
+         "p_value": 3.86e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:30992324",
+         "description": "(2019) BRCA1-No Matter How You Splice It.",
+         "count": 4,
+         "p_value": 5.83e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:31144781",
+         "description": "(2019) Predicting pathogenicity of missense variants with weakly supervised regression.",
+         "count": 3,
+         "p_value": 7.85e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:29459887",
+         "description": "(2018) Role of BRCA Mutations in the Modulation of Response to Platinum Therapy.",
+         "count": 4,
+         "p_value": 4.77e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:29996917",
+         "description": "(2018) A new bioinformatics tool to help assess the significance of BRCA1 variants.",
+         "count": 4,
+         "p_value": 3.86e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:30104763",
+         "description": "(2018) Copy number signatures and mutational processes in ovarian carcinoma.",
+         "count": 4,
+         "p_value": 8.46e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:29168504",
+         "description": "(2017) Mechanism of tandem duplication formation in BRCA1-mutant cells.",
+         "count": 4,
+         "p_value": 2.44e-12,
+         "fdr": 7.47e-07
+        },
+        {
+         "category": "PMID",
+         "term": "PMID:27634905",
+         "description": "(2016) Association between 8q24 (rs13281615 and rs6983267) polymorphism and breast cancer susceptibility: a meta-analysis involving 117,355 subjects.",
+         "count": 3,
+         "p_value": 7.85e-12,
+         "fdr": 7.47e-07
+        }
+       ],
+       "network_stats": {
+        "interaction_count": 9,
+        "avg_score": 806.8888888888889,
+        "unique_proteins": 5,
+        "enrichment_terms": 50
+       },
+       "query": "Analyze the DNA repair mechanism of BRCA1 protein"
+      },
+      "execution_time": 1.431115
+     }
+    ],
+    "final_result": {
+     "proteins": [
+      "BRCA1",
+      "BRCA2",
+      "BARD1",
+      "MYC",
+      "TPX2"
+     ],
+     "interactions": [
+      {
+       "protein_a": "BARD1",
+       "protein_b": "TPX2",
+       "combined_score": 668,
+       "experimental_score": 0.066,
+       "database_score": 0.0,
+       "textmining_score": 0.612,
+       "coexpression_score": 0.158
+      },
+      {
+       "protein_a": "BARD1",
+       "protein_b": "BRCA2",
+       "combined_score": 999,
+       "experimental_score": 0.996,
+       "database_score": 0.9,
+       "textmining_score": 0.94,
+       "coexpression_score": 0.212
+      },
+      {
+       "protein_a": "BARD1",
+       "protein_b": "BRCA1",
+       "combined_score": 999,
+       "experimental_score": 0.999,
+       "database_score": 0.9,
+       "textmining_score": 0.882,
+       "coexpression_score": 0.235
+      },
+      {
+       "protein_a": "TPX2",
+       "protein_b": "MYC",
+       "combined_score": 458,
+       "experimental_score": 0.218,
+       "database_score": 0.0,
+       "textmining_score": 0.297,
+       "coexpression_score": 0.094
+      },
+      {
+       "protein_a": "TPX2",
+       "protein_b": "BRCA2",
+       "combined_score": 513,
+       "experimental_score": 0.0,
+       "database_score": 0.0,
+       "textmining_score": 0.43,
+       "coexpression_score": 0.181
+      },
+      {
+       "protein_a": "TPX2",
+       "protein_b": "BRCA1",
+       "combined_score": 970,
+       "experimental_score": 0.919,
+       "database_score": 0.0,
+       "textmining_score": 0.505,
+       "coexpression_score": 0.312
+      },
+      {
+       "protein_a": "BRCA2",
+       "protein_b": "MYC",
+       "combined_score": 657,
+       "experimental_score": 0.0,
+       "database_score": 0.0,
+       "textmining_score": 0.645,
+       "coexpression_score": 0.075
+      },
+      {
+       "protein_a": "BRCA2",
+       "protein_b": "BRCA1",
+       "combined_score": 999,
+       "experimental_score": 0.999,
+       "database_score": 0.9,
+       "textmining_score": 0.99,
+       "coexpression_score": 0.372
+      },
+      {
+       "protein_a": "BRCA1",
+       "protein_b": "MYC",
+       "combined_score": 999,
+       "experimental_score": 0.999,
+       "database_score": 0.0,
+       "textmining_score": 0.808,
+       "coexpression_score": 0.075
+      }
+     ],
+     "enrichment": [
+      {
+       "category": "PMID",
+       "term": "PMID:20386695",
+       "description": "(2010) Identification of candidate growth promoting genes in ovarian cancer through integrated copy number and expression analysis.",
+       "count": 5,
+       "p_value": 2.5e-16,
+       "fdr": 1.53e-09
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:31067289",
+       "description": "(2019) Reviewing the characteristics of BRCA and PALB2-related cancers in the precision medicine era.",
+       "count": 5,
+       "p_value": 4.81e-15,
+       "fdr": 1.46e-08
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:32231069",
+       "description": "(2020) Hyaluronan Mediated Motility Receptor (HMMR) Encodes an Evolutionarily Conserved Homeostasis, Mitosis, and Meiosis Regulator Rather than a Hyaluronan Receptor.",
+       "count": 5,
+       "p_value": 1.53e-14,
+       "fdr": 3.1e-08
+      },
+      {
+       "category": "DISEASES",
+       "term": "DOID:2394",
+       "description": "Ovarian cancer",
+       "count": 4,
+       "p_value": 1.63e-11,
+       "fdr": 4.03e-08
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:10195418",
+       "description": "(1999) The functions of breast cancer susceptibility gene 1 (BRCA1) product and its associated proteins.",
+       "count": 4,
+       "p_value": 2.79e-14,
+       "fdr": 4.25e-08
+      },
+      {
+       "category": "DISEASES",
+       "term": "DOID:1612",
+       "description": "Breast cancer",
+       "count": 4,
+       "p_value": 1.19e-10,
+       "fdr": 1.17e-07
+      },
+      {
+       "category": "DISEASES",
+       "term": "DOID:5093",
+       "description": "Thoracic cancer",
+       "count": 4,
+       "p_value": 1.42e-10,
+       "fdr": 1.17e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:28833843",
+       "description": "(2018) A novel model to characterize structure and function of BRCA1.",
+       "count": 4,
+       "p_value": 1e-13,
+       "fdr": 1.22e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:32708251",
+       "description": "(2020) The Effects of Genetic and Epigenetic Alterations of BARD1 on the Development of Non-Breast and Non-Gynecological Cancers.",
+       "count": 5,
+       "p_value": 1.41e-13,
+       "fdr": 1.43e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34898566",
+       "description": "(2021) BRCA12 Mutation Types Do Not Affect Prognosis in Ovarian Cancer Patients.",
+       "count": 4,
+       "p_value": 2.63e-13,
+       "fdr": 2.29e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:12698194",
+       "description": "(2003) A role for BRCA1 in sporadic breast cancer.",
+       "count": 4,
+       "p_value": 3.94e-13,
+       "fdr": 3e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:41254645",
+       "description": "(2025) HMMR in human cancers: regulatory mechanism and biological function.",
+       "count": 5,
+       "p_value": 1.04e-12,
+       "fdr": 5.1e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:37373225",
+       "description": "(2023) p53 Dysregulation in Breast Cancer: Insights on Mutations in the TP53 Network and p53 Isoform Expression.",
+       "count": 4,
+       "p_value": 1.09e-12,
+       "fdr": 5.1e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34277102",
+       "description": "(2021) A clinical case of diagnosis of breast cancer in patients with family history of BRCA mutations 1.",
+       "count": 4,
+       "p_value": 7.98e-13,
+       "fdr": 5.1e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:31865918",
+       "description": "(2019) UGM: a more stable procedure for large-scale multiple testing problems, new solutions to identify oncogene.",
+       "count": 4,
+       "p_value": 1.09e-12,
+       "fdr": 5.1e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:19706752",
+       "description": "(2009) Multimodal assessment of protein functional deficiency supports pathogenicity of BRCA1 p.V1688del.",
+       "count": 4,
+       "p_value": 1.09e-12,
+       "fdr": 5.1e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34071321",
+       "description": "(2021) Ubiquitin Proteasome Pathway Transcriptome in Epithelial Ovarian Cancer.",
+       "count": 5,
+       "p_value": 1.33e-12,
+       "fdr": 5.78e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:42801735",
+       "description": "(2027) Real-World Landscape of BRCA Deleterious Alterations in Advanced Prostate Cancer: Insights From a Nationwide Genomic Database.",
+       "count": 3,
+       "p_value": 7.85e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:41614928",
+       "description": "(2026) Hypoxia Signaling and Non-Coding RNAs: Regulatory Networks and Therapeutic Implications in Breast Cancer.",
+       "count": 5,
+       "p_value": 3.72e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:39778370",
+       "description": "(2025) Genomic characterization and molecular predictive biomarkers for chemotherapy in patients with metastatic triple-negative breast cancer treated in a real-world setting.",
+       "count": 4,
+       "p_value": 4.77e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:39937427",
+       "description": "(2025) Prospective observational study on the relationships between genetic alterations and survival in Japanese patients with metastatic castration-sensitive prostate cancer: the impact of IDC-P.",
+       "count": 4,
+       "p_value": 8.46e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:40611295",
+       "description": "(2025) Joint inference of mutational signatures from indels and single-nucleotide substitutions reveals prognostic impact of DNA repair deficiencies.",
+       "count": 4,
+       "p_value": 7.05e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:41052987",
+       "description": "(2025) Non canonical BRCA1 promotes cell survival via modulating PARP13-mediated SEC61G mRNA decay.",
+       "count": 4,
+       "p_value": 5.83e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:38869771",
+       "description": "(2024) Neoadjuvant talazoparib in patients with germline BRCA12 mutation-positive, early-stage triple-negative breast cancer: exploration of tumor BRCA mutational status.",
+       "count": 4,
+       "p_value": 4.77e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:39090304",
+       "description": "(2024) XRCC2 driven homologous recombination subtypes and therapeutic targeting in lung adenocarcinoma metastasis.",
+       "count": 4,
+       "p_value": 8.46e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:39582020",
+       "description": "(2024) Germline sequence variation in cancer genes in Rwandan breast and prostate cancer cases.",
+       "count": 4,
+       "p_value": 7.05e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:37370830",
+       "description": "(2023) Chasing Immune Checkpoint Inhibitors in Ovarian Cancer: Novel Combinations and Biomarker Discovery.",
+       "count": 4,
+       "p_value": 7.05e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:37803017",
+       "description": "(2023) Genomic analysis of advanced breast cancer tumors from talazoparib-treated gBRCA12mut carriers in the ABRAZO study.",
+       "count": 4,
+       "p_value": 2.44e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:37864041",
+       "description": "(2023) TRIM21 mediates the synergistic effect of Olaparib and Sorafenib by degrading BRCA1 through ubiquitination in TNBC.",
+       "count": 4,
+       "p_value": 3.09e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:35091441",
+       "description": "(2022) Determinants of Response to Talazoparib in Patients with HER2-Negative, Germline BRCA12-Mutated Breast Cancer.",
+       "count": 4,
+       "p_value": 4.77e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:35398881",
+       "description": "(2022) The Genomic Landscape of Early-Stage Ovarian High-Grade Serous Carcinoma.",
+       "count": 4,
+       "p_value": 3.09e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:35534113",
+       "description": "(2022) Computational structural assessment of BReast CAncer type 1 susceptibility protein (BRCA1) and BRCA1-Associated Ring Domain protein 1 (BARD1) mutations on the protein-protein interface.",
+       "count": 3,
+       "p_value": 7.85e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:36077818",
+       "description": "(2022) DNA Damage Repair Classifier Defines Distinct Groups in Hepatocellular Carcinoma.",
+       "count": 4,
+       "p_value": 7.05e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:33127389",
+       "description": "(2021) Challenges of the current precision medicine approach for pancreatic cancer: A single institution experience between 2013 and 2017.",
+       "count": 4,
+       "p_value": 8.46e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34084283",
+       "description": "(2021) Ex vivo analysis of DNA repair targeting in extreme rare cutaneous apocrine sweat gland carcinoma.",
+       "count": 4,
+       "p_value": 8.46e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34301763",
+       "description": "(2021) ATRATM-Mediated Phosphorylation of BRCA1 T1394 Promotes Homologous Recombinational Repair and G2-M Checkpoint Maintenance.",
+       "count": 4,
+       "p_value": 2.44e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34433815",
+       "description": "(2021) Current gene panels account for nearly all homologous recombination repair-associated multiple-case breast cancer families.",
+       "count": 4,
+       "p_value": 8.46e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34439131",
+       "description": "(2021) USP19 and RPL23 as Candidate Prognostic Markers for Advanced-Stage High-Grade Serous Ovarian Carcinoma.",
+       "count": 4,
+       "p_value": 5.83e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:34786213",
+       "description": "(2021) lncRNA DDGC participates in premature ovarian insufficiency through regulating RAD51 and WT1.",
+       "count": 4,
+       "p_value": 7.05e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:36860287",
+       "description": "(2021) BRCA1ATF1-Mediated Transactivation is Involved in Resistance to PARP Inhibitors and Cisplatin.",
+       "count": 4,
+       "p_value": 5.83e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:31986064",
+       "description": "(2020) Germline and Somatic Tumor Testing in Epithelial Ovarian Cancer: ASCO Guideline.",
+       "count": 4,
+       "p_value": 8.46e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:32080114",
+       "description": "(2020) Variants in the 8q24 region associated with risk of breast cancer: Systematic research synopsis and meta-analysis.",
+       "count": 3,
+       "p_value": 7.85e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:30775244",
+       "description": "(2019) Current progress and questions in germline genetics of prostate cancer.",
+       "count": 4,
+       "p_value": 3.86e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:30992324",
+       "description": "(2019) BRCA1-No Matter How You Splice It.",
+       "count": 4,
+       "p_value": 5.83e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:31144781",
+       "description": "(2019) Predicting pathogenicity of missense variants with weakly supervised regression.",
+       "count": 3,
+       "p_value": 7.85e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:29459887",
+       "description": "(2018) Role of BRCA Mutations in the Modulation of Response to Platinum Therapy.",
+       "count": 4,
+       "p_value": 4.77e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:29996917",
+       "description": "(2018) A new bioinformatics tool to help assess the significance of BRCA1 variants.",
+       "count": 4,
+       "p_value": 3.86e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:30104763",
+       "description": "(2018) Copy number signatures and mutational processes in ovarian carcinoma.",
+       "count": 4,
+       "p_value": 8.46e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:29168504",
+       "description": "(2017) Mechanism of tandem duplication formation in BRCA1-mutant cells.",
+       "count": 4,
+       "p_value": 2.44e-12,
+       "fdr": 7.47e-07
+      },
+      {
+       "category": "PMID",
+       "term": "PMID:27634905",
+       "description": "(2016) Association between 8q24 (rs13281615 and rs6983267) polymorphism and breast cancer susceptibility: a meta-analysis involving 117,355 subjects.",
+       "count": 3,
+       "p_value": 7.85e-12,
+       "fdr": 7.47e-07
+      }
+     ],
+     "network_stats": {
+      "interaction_count": 9,
+      "avg_score": 806.8888888888889,
+      "unique_proteins": 5,
+      "enrichment_terms": 50
+     },
+     "query": "Analyze the DNA repair mechanism of BRCA1 protein"
+    },
+    "synthesis": "## Integrated Conclusion: DNA Repair Mechanism of BRCA1 Protein\n\n**1. Key Conclusions:** BRCA1 protein plays a critical role in DNA repair, specifically in the repair of double-strand breaks (DSBs), and also participates in cell cycle control. It functions as an E3 ubiquitin-protein ligase, mediating the formation of ‘Lys-6’-linked polyubiquitin chains crucial for downstream DNA repair processes, and interacts with other key proteins like BARD1, BRCA2, RAD52, and RPA to facilitate efficient and accurate repair.\n\n**2. Key Findings:**\n\n*   BRCA1 is involved in both DNA repair and cell cycle regulation.\n*   BRCA1 functions as an E3 ubiquitin-protein ligase, specifically forming ‘Lys-6’-linked polyubiquitin chains.\n*   BRCA1 interacts with several proteins including BARD1 (strongest interaction score of 999), BRCA2 (interaction scores of 999 and 513 via TPX2), and RAD52/RPA complex involved in single-stranded DNA annealing.\n*   Research suggests potential roles for BRCA1 in ovarian cancer progression, linked to copy number variations and expression analysis.\n*   BRCA1 & BRCA2 methylation status may serve as a prognostic and predictive biomarker in cancer, potentially utilizable in liquid biopsy approaches.\n\n**3. Mechanism Summary:**\n\nBRCA1 participates in homologous recombination (HR), a high-fidelity DNA repair pathway for DSBs. Upon detection of a DSB, BRCA1, often functioning as part of the BARD1-BRCA1 complex, is recruited to the damage site. Its E3 ubiquitin ligase activity facilitates ubiquitination of histones and other proteins at the break, creating a platform for recruitment of downstream repair factors like RAD52 and RPA. The RAD52-RPA complex then assists in single-stranded DNA annealing, crucial for strand invasion and subsequent DNA synthesis during HR. BRCA1 also regulates cell cycle checkpoints to allow sufficient time for accurate repair before replication or cell division proceeds. Dysfunctional BRCA1 leads to genomic instability and increased cancer susceptibility. \n\n**4. Research Proposals:**\n\n*   **Investigate the precise role of BRCA1 ubiquitination in recruiting specific DNA repair proteins:** Detailed biochemical studies are needed to identify all substrates of BRCA1 ubiquitination at DSBs and how these modifications influence protein-protein interactions within the repair machinery.\n*   **Explore the clinical utility of BRCA1/BRCA2 methylation as a biomarker for PARP inhibitor (PARPi) response:** Further validation in larger cohorts is required to determine if methylation status can reliably predict sensitivity or resistance to PARPi therapy, particularly in liquid biopsy samples. \n*   **Elucidate the interplay between BRCA1 and other cancer-related pathways identified through copy number/expression analysis:** The connection between BRCA1 and genes like HMMR (identified in ovarian cancer studies) warrants further investigation to understand how these pathways converge to influence tumor development and progression.",
+    "execution_levels": [
+     [
+      "Literature_Agent"
+     ],
+     [
+      "Sequence_Agent"
+     ],
+     [
+      "Structure_Agent",
+      "Knowledge_Agent"
+     ]
+    ]
+   },
+   "reasoning": "Story MOL_03 finished: 4/4 steps succeeded",
+   "execution_time": 36.360964,
+   "metadata": {
+    "story_id": "MOL_03",
+    "workflow": [
+     "Literature_Agent",
+     "Sequence_Agent",
+     "Structure_Agent",
+     "Knowledge_Agent"
+    ],
+    "completed_steps": 4,
+    "execution_levels": [
+     [
+      "Literature_Agent"
+     ],
+     [
+      "Sequence_Agent"
+     ],
+     [
+      "Structure_Agent",
+      "Knowledge_Agent"
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "name": "LC-MS/MS Untargeted Metabolomics",
+    "category": "untargeted_analysis",
+    "description": "액체 크로마토그래피-탠덤 질량분석법을 이용한 비표적 대사체 프로파일링으로, 미지 대사체 발견과 전체 대사체 스냅샷 획득에 적합",
+    "application": "미생물 대사체 전체 프로파일링, 바이오마커 발굴, 대사 변화 스크리닝",
+    "platform": "LC-MS/MS (Q-TOF, Orbitrap)",
+    "key_metabolites": ["amino acids", "organic acids", "bile acids", "lipids", "nucleotides", "phenolic compounds"],
+    "advantages": ["높은 감도와 분해능", "광범위한 대사체 커버리지", "미지 대사체 발견 가능", "다양한 극성 대사체 분석"],
+    "limitations": ["높은 장비 비용", "복잡한 데이터 처리", "이온화 억제 효과", "동정율 30-50% 수준"]
+  },
+  {
+    "name": "GC-MS Volatile Metabolite Profiling",
+    "category": "untargeted_analysis",
+    "description": "기체 크로마토그래피-질량분석법을 이용한 휘발성 및 반휘발성 대사체 분석, 유도체화를 통한 비휘발성 대사체 분석 가능",
+    "application": "SCFA 분석, 휘발성 유기화합물(VOC) 프로파일링, 미생물 발효 산물 분석",
+    "platform": "GC-MS (Single Quad, TOF)",
+    "key_metabolites": ["short-chain fatty acids", "volatile organic compounds", "alcohols", "aldehydes", "organic acids"],
+    "advantages": ["높은 재현성", "우수한 피크 분리", "표준 EI 스펙트럼 라이브러리", "상대적으로 낮은 비용"],
+    "limitations": ["유도체화 필요 (비휘발성)", "열불안정 화합물 분석 제한", "극성 대사체 분석 어려움"]
+  },
+  {
+    "name": "1H-NMR Metabolomics",
+    "category": "NMR_spectroscopy",
+    "description": "양성자 핵자기공명 분광법을 이용한 비파괴적 대사체 정량 분석, 시료 전처리 최소화 가능",
+    "application": "대변 수용액, 혈청, 소변의 대사체 프로파일링, 발효 모니터링, 구조 확인",
+    "platform": "NMR (600-800 MHz)",
+    "key_metabolites": ["SCFA (acetate, propionate, butyrate)", "amino acids", "organic acids", "sugars", "amines"],
+    "advantages": ["비파괴적 분석", "높은 재현성", "최소 시료 전처리", "절대 정량 가능", "구조 정보 제공"],
+    "limitations": ["낮은 감도 (μM 수준)", "제한된 대사체 커버리지", "신호 중첩 문제", "고가 장비"]
+  },
+  {
+    "name": "Short-Chain Fatty Acid (SCFA) Analysis",
+    "category": "targeted_analysis",
+    "description": "장내 미생물 발효의 주요 산물인 단쇄지방산(아세트산, 프로피온산, 부티르산 등)의 표적 정량 분석",
+    "application": "장내 미생물 발효 활성 평가, 장건강 바이오마커, 식이섬유 대사 연구",
+    "platform": "GC-FID, GC-MS, LC-MS/MS",
+    "key_metabolites": ["acetate", "propionate", "butyrate", "isobutyrate", "valerate", "isovalerate", "caproate"],
+    "advantages": ["높은 정량 정확도", "임상 바이오마커 활용", "비교적 간단한 전처리", "GC-FID로 저비용 분석 가능"],
+    "limitations": ["휘발성으로 시료 취급 주의", "분변 매트릭스 효과", "branched-chain 분리 어려움"]
+  },
+  {
+    "name": "Bile Acid Profiling",
+    "category": "targeted_analysis",
+    "description": "1차 및 2차 담즙산의 포괄적 프로파일링, 미생물 담즙산 대사(탈결합, 7α-탈수산화) 평가",
+    "application": "장-간 축 연구, 미생물 담즙산 대사, FXR/TGR5 시그널링, 대사질환 바이오마커",
+    "platform": "LC-MS/MS (Triple Quad, MRM mode)",
+    "key_metabolites": ["cholic acid (CA)", "chenodeoxycholic acid (CDCA)", "deoxycholic acid (DCA)", "lithocholic acid (LCA)", "ursodeoxycholic acid (UDCA)", "glyco-/tauro-conjugates"],
+    "advantages": ["높은 특이성과 감도", "1차/2차 담즙산 구분", "결합/비결합 형태 분리", "임상적 의의 높음"],
+    "limitations": ["표준물질 비용 높음", "이성체 분리 어려움", "시료 매트릭스 효과"]
+  },
+  {
+    "name": "Tryptophan Metabolite Analysis",
+    "category": "targeted_analysis",
+    "description": "트립토판 대사 경로(키누레닌, 세로토닌, 인돌 경로)의 미생물 및 숙주 유래 대사체 분석",
+    "application": "장-뇌 축 연구, AhR 리간드 분석, 면역조절 대사체, 신경전달물질 전구체",
+    "platform": "LC-MS/MS (MRM mode)",
+    "key_metabolites": ["tryptophan", "kynurenine", "serotonin (5-HT)", "indole", "indole-3-acetic acid (IAA)", "indole-3-propionic acid (IPA)", "indole-3-aldehyde", "tryptamine"],
+    "advantages": ["장-뇌 축 연구에 핵심", "AhR 활성 평가 가능", "면역-대사 상호작용 연구"],
+    "limitations": ["빛/온도 민감성", "세로토닌 불안정", "다수 경로의 동시 분석 필요"]
+  },
+  {
+    "name": "HILIC Chromatography",
+    "category": "sample_preparation",
+    "description": "친수성 상호작용 크로마토그래피(HILIC)를 이용한 극성 대사체 분리, 아미노산/당/유기산 등의 분석에 최적",
+    "application": "극성 대사체 분리, 아미노산 분석, 당 분석, 수용성 비타민 분석",
+    "platform": "LC-MS (HILIC column)",
+    "key_metabolites": ["amino acids", "sugars", "organic acids", "nucleotides", "water-soluble vitamins", "polyamines"],
+    "advantages": ["극성 대사체 우수한 분리", "역상과 상보적 커버리지", "수계 시료와 호환", "ESI 감도 향상"],
+    "limitations": ["컬럼 평형 시간 길음", "재현성 이슈 가능", "비극성 대사체 분리 불가"]
+  },
+  {
+    "name": "Reverse-Phase Chromatography (C18)",
+    "category": "sample_preparation",
+    "description": "C18 역상 크로마토그래피를 이용한 중극성~비극성 대사체 분리, 가장 보편적인 LC-MS 분리 모드",
+    "application": "지질, 담즙산, 페놀류, 중극성 대사체의 범용 분리",
+    "platform": "LC-MS (C18 column)",
+    "key_metabolites": ["bile acids", "lipids", "phenolic compounds", "fatty acids", "acylcarnitines", "steroid metabolites"],
+    "advantages": ["높은 재현성", "광범위한 적용", "풍부한 방법론", "안정적인 컬럼 수명"],
+    "limitations": ["극성 대사체 초기 용출", "이온 페어 시약 필요할 수 있음"]
+  },
+  {
+    "name": "MetaboAnalyst Pipeline",
+    "category": "data_analysis",
+    "description": "웹 기반 대사체학 데이터 분석 플랫폼으로, 통계 분석부터 경로 분석까지 포괄적 파이프라인 제공",
+    "application": "대사체 데이터 정규화, 다변량 통계(PCA, PLS-DA), 경로 분석, 농축 분석",
+    "platform": "Web-based (R backend)",
+    "key_metabolites": [],
+    "advantages": ["무료 웹 기반", "직관적 인터페이스", "포괄적 통계 기능", "경로 분석 통합", "시각화 도구"],
+    "limitations": ["대용량 데이터 처리 제한", "커스텀 분석 제한적", "서버 의존성"]
+  },
+  {
+    "name": "XCMS Online",
+    "category": "data_analysis",
+    "description": "LC-MS/GC-MS 비표적 대사체학 데이터의 피크 검출, 정렬, 통계 분석을 위한 클라우드 기반 플랫폼",
+    "application": "피크 검출 및 정렬, 피처 추출, 그룹 비교 통계, 동위원소 패턴 분석",
+    "platform": "Web-based / R package (xcms)",
+    "key_metabolites": [],
+    "advantages": ["강력한 피크 검출 알고리즘", "pairwise/multigroup 비교", "METLIN DB 연동", "오픈소스"],
+    "limitations": ["파라미터 최적화 필요", "대용량 파일 업로드 제한", "학습 곡선"]
+  },
+  {
+    "name": "MZmine Data Processing",
+    "category": "data_analysis",
+    "description": "오픈소스 LC-MS 데이터 처리 소프트웨어로, 피크 검출부터 통계 분석까지 모듈식 파이프라인 제공",
+    "application": "raw 데이터 전처리, 피크 검출/정렬/필터링, 갭 필링, 피처 리스트 생성",
+    "platform": "Desktop (Java, cross-platform)",
+    "key_metabolites": [],
+    "advantages": ["무료 오픈소스", "모듈식 유연한 파이프라인", "시각적 데이터 탐색", "배치 처리", "GNPS 연동"],
+    "limitations": ["대용량 데이터 메모리 이슈", "파라미터 튜닝 필요", "자동화 제한적"]
+  },
+  {
+    "name": "GNPS Molecular Networking",
+    "category": "data_analysis",
+    "description": "MS/MS 스펙트럼 유사도 기반 분자 네트워킹으로, 미지 대사체의 구조 유사체 추론 및 화학적 분류 가능",
+    "application": "미지 대사체 동정, 화학적 유사체 탐색, 대사체 분류, 자연물 화학",
+    "platform": "Web-based (GNPS platform)",
+    "key_metabolites": ["natural products", "secondary metabolites", "microbial metabolites", "peptides"],
+    "advantages": ["MS/MS 기반 구조 추론", "대규모 스펙트럼 라이브러리", "미지 대사체 그룹화", "시각적 네트워크"],
+    "limitations": ["MS/MS 데이터 필수", "스펙트럼 품질 의존", "정량 불가", "라이브러리 커버리지 제한"]
+  },
+  {
+    "name": "Mummichog Pathway Analysis",
+    "category": "pathway_analysis",
+    "description": "m/z 값에서 직접 경로 수준 통계를 수행하는 알고리즘으로, 대사체 동정 없이 경로 활성 변화를 평가",
+    "application": "비표적 대사체학의 경로 수준 해석, 기능적 변화 스크리닝, 가설 생성",
+    "platform": "Python package / MetaboAnalyst 통합",
+    "key_metabolites": [],
+    "advantages": ["대사체 동정 불필요", "m/z에서 직접 경로 분석", "빠른 기능 해석", "거짓 양성 감소"],
+    "limitations": ["정확한 m/z 필수", "이성체 구분 불가", "경로 커버리지에 의존", "정량적 해석 제한"]
+  },
+  {
+    "name": "Targeted SCFA Quantification (GC-FID)",
+    "category": "targeted_analysis",
+    "description": "GC-FID를 이용한 분변 및 배양액 내 SCFA의 절대 정량, 간단한 산성화 전처리 후 직접 주입 분석",
+    "application": "장내 발효 활성 평가, 프로바이오틱스/프리바이오틱스 효과 평가, 식이섬유 대사 연구",
+    "platform": "GC-FID",
+    "key_metabolites": ["acetate", "propionate", "butyrate", "isobutyrate", "valerate", "isovalerate"],
+    "advantages": ["간단한 전처리", "저비용 분석", "높은 정량 정확도", "높은 처리량", "검증된 방법론"],
+    "limitations": ["SCFA 이외 대사체 불가", "동정 능력 제한 (FID)", "휘발성 시료 취급 주의"]
+  },
+  {
+    "name": "Lipidomics (LC-MS/MS)",
+    "category": "mass_spectrometry",
+    "description": "LC-MS/MS 기반 포괄적 지질체학 분석, 미생물 유래 지질 및 숙주 지질 대사 변화 프로파일링",
+    "application": "미생물 세포막 지질 분석, 숙주 지질 대사 변화, 지질 매개체 프로파일링, 장벽 무결성 평가",
+    "platform": "LC-MS/MS (C18/C30 column, ESI+/ESI-)",
+    "key_metabolites": ["phospholipids", "sphingolipids", "ceramides", "lysophosphatidylcholines", "fatty acids", "eicosanoids", "endocannabinoids"],
+    "advantages": ["포괄적 지질 커버리지", "지질 종 수준 분석", "양/음이온 모드 상보적", "임상 바이오마커 활용"],
+    "limitations": ["복잡한 전처리 (Bligh-Dyer/Folch)", "이성체 분리 어려움", "표준물질 비용", "데이터 복잡성"]
+  }
+]

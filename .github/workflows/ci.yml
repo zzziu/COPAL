@@ -1,0 +1,94 @@
+# push·PR 마다 두 가지를 본다.
+#   1. leak-check — 공개 저장소에 들어가면 안 되는 것(사설 IP, 홈 경로, 토큰, .env, 큰 파일)
+#   2. tests      — LLM·외부 네트워크·Redis 없이 도는 회귀 테스트
+# 실제 LLM 과 외부 DB 가 필요한 테스트(test_builder_*, test_coding_*, test_api_calls,
+# test_db_connections, test_cancel_flow 등)는 여기서 돌리지 않는다 — 설치한 서버에서 돌린다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  leak-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No private addresses, home paths, secrets or large files
+        run: |
+          set -u
+          fail=0
+          # 사설 IP. 예시용 10.0.0.x / 10.0.100.x 는 허용한다.
+          if git grep -n -I -E '\b(192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]+\.[0-9]+|\b10\.[0-9]+\.[0-9]+\.[0-9]+' \
+               | grep -v -E '\b10\.0\.(0|100)\.[0-9]+'; then
+            echo "::error::private IP address in tracked files"; fail=1
+          fi
+          # 특정 사용자의 홈 경로. 예시 /home/you 는 허용한다.
+          if git grep -n -I -E '/home/[a-z][a-z0-9_-]*' | grep -v '/home/you'; then
+            echo "::error::home directory path in tracked files"; fail=1
+          fi
+          # 토큰·키 꼴
+          if git grep -n -I -E 'ntn_[A-Za-z0-9]{20}|secret_[A-Za-z0-9]{30}|gh[pousr]_[A-Za-z0-9]{30}|sk-[A-Za-z0-9]{30}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY'; then
+            echo "::error::token-like string in tracked files"; fail=1
+          fi
+          if git grep -n -E '^(PUBMED_API_KEY|NCBI_API_KEY|NOTION_TOKEN|REDIS_PASSWORD)=.+' -- .env.example; then
+            echo "::error::.env.example must not carry key values"; fail=1
+          fi
+          if git ls-files | grep -E '(^|/)\.env$'; then
+            echo "::error::.env is tracked"; fail=1
+          fi
+          big=$(git ls-files -z | xargs -0 stat -c '%s %n' | awk '$1 > 20000000')
+          if [ -n "$big" ]; then
+            echo "$big"; echo "::error::file over 20MB — attach it to a Release instead"; fail=1
+          fi
+          exit $fail
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # CI 러너에는 GPU 가 없다. CUDA 판 torch(수 GB)를 받으면 디스크가 찬다.
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt psutil python-docx
+      - name: Regression tests (offline)
+        # 이 단계에서만 네트워크·LLM·Redis 를 막는다. 테스트가 외부에 닿으면 실패해야 맞다.
+        # (작업 전체에 걸면 코드 받기·패키지 설치까지 막힌다.)
+        env:
+          OLLAMA_HOST: http://127.0.0.1:9
+          REDIS_URL: redis://127.0.0.1:9
+          HTTP_PROXY: http://127.0.0.1:9
+          HTTPS_PROXY: http://127.0.0.1:9
+          # 데이터 분석: 분석 환경(./aenv)·참조 데이터가 없으므로 입력 판정·실행기·화면 문구만 돈다.
+          # 커널에 Landlock 이 없으면 격리 테스트는 스스로 건너뛴다.
+        run: |
+          set -u
+          failed=()
+          for t in \
+            test_phase2 test_phase3 test_phase4 test_phase6 test_phase7 test_phase8 \
+            test_phase10 test_phase11 test_phase12 test_phase13 test_phase14 test_phase15 \
+            test_phase21 test_capacity_gate test_feedback test_feedback_dialog \
+            test_protein_facts test_organism_facts test_molecule_facts test_measured_facts \
+            test_citation_facts test_groundless_scores test_kegg_ids test_hinge_length \
+            test_quantum_circuit_diagrams test_response_lang test_external_service_errors test_entity_extraction \
+            test_sandbox_isolation test_insight_upload_limits test_analysis_p0 test_analysis_rna test_analysis_protein \
+            test_analysis_vcf test_analysis_p4
+          do
+            echo "::group::$t"
+            if ! python "tests/$t.py"; then failed+=("$t"); fi
+            echo "::endgroup::"
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            echo "::error::failed: ${failed[*]}"; exit 1
+          fi

@@ -1,0 +1,98 @@
+# COPAL Requirements
+# Python 3.11+
+
+# === Core Framework ===
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.9.0,<2.12
+pydantic-settings>=2.5.0
+python-multipart>=0.0.6  # COPAL Insight 파일 업로드 (multipart/form-data)
+
+# === Async & Concurrency ===
+httpx>=0.27.0
+aiohttp>=3.10.0
+# NOTE: PyPI의 `asyncio`는 Python 3.4용 백포트라 설치 시 stdlib asyncio를 가림.
+# Python 3.11에서는 stdlib으로 충분하므로 제거. (2026-08-11 포팅)
+# asyncio>=3.4.3
+
+# === LLM & AI ===
+ollama>=0.4.0
+langchain>=0.3.0
+langchain-community>=0.3.0
+sentence-transformers>=3.0.0
+
+# === Vector Database ===
+chromadb>=0.5.0
+
+# === Message Queue & Cache ===
+redis>=5.0.0
+# NOTE: aioredis는 코드에서 미사용(gateway/{state,pubsub}.py는 redis.asyncio 사용).
+# 또한 aioredis 2.0.x는 Python 3.11에서 import 시 TypeError로 깨짐. 제거. (2026-08-11 포팅)
+# aioredis>=2.0.0
+
+# === Frontend ===
+streamlit>=1.39.0
+streamlit-mermaid>=0.2.0
+
+# === Data Processing ===
+pandas>=2.2.0
+numpy>=1.26.0
+pyyaml>=6.0.0
+openpyxl>=3.1.0  # COPAL Insight Excel(.xlsx) 업로드 (pandas.read_excel 엔진)
+
+# === Bioinformatics APIs ===
+biopython>=1.84
+requests>=2.32.0
+
+# === WebSocket ===
+websockets>=13.0
+python-socketio>=5.11.0
+
+# === Utilities ===
+python-dotenv>=1.0.0
+loguru>=0.7.0
+tenacity>=9.0.0
+typer>=0.12.0
+rich>=13.8.0
+
+# === Testing ===
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+pytest-cov>=5.0.0
+
+# === Type Checking ===
+mypy>=1.11.0
+
+# === PDF Report ===
+fpdf2>=2.7.0
+
+# === arXiv paper generation (docx + editable charts) ===
+python-docx>=1.1.0
+python-pptx>=1.0.0
+matplotlib>=3.8.0
+
+# === COPAL Builder / Insight 샌드박스 ===
+# agents/core/coding_agent.py 의 "Python packages installed" 목록과
+# gateway/code_executor.py 의 대안 안내 메시지가 이 패키지들을 "설치됨"으로
+# LLM 에게 알려준다. 여기 없으면 새 머신에서 생성 코드가 _check_imports 에
+# "서버에 설치되지 않았습니다" 로 반려되고, 반려 메시지가 권하는 대안도
+# 같이 없어서 재생성 루프에 빠진다. 두 목록과 항상 함께 갱신할 것.
+seaborn>=0.13.0
+plotly>=5.20.0
+statsmodels>=0.14.0
+scikit-learn>=1.4.0
+lifelines>=0.29.0
+scanpy>=1.10.0
+anndata>=0.10.0
+pydeseq2>=0.4.0
+
+# === Code Quality ===
+ruff>=0.6.0
+black>=24.8.0
+
+# Drug Discovery Analytics (Phase 21)
+rdkit>=2024.03.1
+scipy>=1.11
+# 양자 (선택적 — 미설치 시 classical 폴백)
+pennylane>=0.38
+pennylane-lightning>=0.38

@@ -1,0 +1,527 @@
+[
+  {
+    "cell_type": "CD4+ Helper T cell",
+    "category": "T cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD3", "CD4", "TCRαβ", "CD28"],
+      "negative": ["CD8", "CD14", "CD19"]
+    },
+    "activation_markers": ["CD25", "CD69", "CD44", "HLA-DR", "ICOS"],
+    "effector_molecules": ["IL-2", "CD40L"],
+    "differentiation_stages": [
+      "Naive (CD45RA+CCR7+CD62L+)",
+      "Central Memory (CD45RO+CCR7+CD62L+)",
+      "Effector Memory (CD45RO+CCR7-CD62L-)",
+      "TEMRA (CD45RA+CCR7-)"
+    ],
+    "typical_frequency_percent": "25-60% of T cells",
+    "clinical_significance": "Orchestrates adaptive immune responses; CD4 depletion in HIV/AIDS; key target in autoimmune diseases"
+  },
+  {
+    "cell_type": "CD8+ Cytotoxic T cell",
+    "category": "T cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD3", "CD8", "TCRαβ", "CD28"],
+      "negative": ["CD4", "CD14", "CD19"]
+    },
+    "activation_markers": ["CD25", "CD69", "HLA-DR", "PD-1", "CD38", "Tim-3"],
+    "effector_molecules": ["Granzyme B", "Perforin", "IFN-γ", "TNF-α", "FasL"],
+    "differentiation_stages": [
+      "Naive (CD45RA+CCR7+CD27+CD28+)",
+      "Stem Cell Memory (CD45RA+CCR7+CD95+)",
+      "Central Memory (CD45RO+CCR7+CD27+)",
+      "Effector Memory (CD45RO+CCR7-CD27-)",
+      "Terminally Differentiated (CD45RA+CCR7-CD57+)"
+    ],
+    "typical_frequency_percent": "15-25% of T cells",
+    "clinical_significance": "Primary anti-tumor effector in cancer immunotherapy; critical for viral clearance; exhaustion phenotype in chronic infection and cancer"
+  },
+  {
+    "cell_type": "Th1 cell",
+    "category": "T cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD3", "CD4", "CXCR3", "CCR5", "CD183"],
+      "negative": ["CD8", "CCR4", "CRTH2"]
+    },
+    "activation_markers": ["CD25", "CD69", "T-bet (intracellular)"],
+    "effector_molecules": ["IFN-γ", "TNF-α", "IL-2", "Lymphotoxin-α"],
+    "differentiation_stages": [
+      "Naive CD4+ → Th1 (IL-12/IFN-γ driven, T-bet+ STAT4+)",
+      "Effector Th1 (CXCR3hi IFN-γhi)",
+      "Memory Th1 (CD45RO+ CXCR3+)"
+    ],
+    "typical_frequency_percent": "10-30% of CD4+ T cells (infection-dependent)",
+    "clinical_significance": "Essential for intracellular pathogen defense; drives cell-mediated immunity; implicated in autoimmune inflammation (Type 1 diabetes, MS)"
+  },
+  {
+    "cell_type": "Th2 cell",
+    "category": "T cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD3", "CD4", "CCR4", "CRTH2", "CCR3"],
+      "negative": ["CD8", "CXCR3"]
+    },
+    "activation_markers": ["CD25", "CD69", "GATA-3 (intracellular)"],
+    "effector_molecules": ["IL-4", "IL-5", "IL-13", "IL-10", "IL-9"],
+    "differentiation_stages": [
+      "Naive CD4+ → Th2 (IL-4 driven, GATA-3+ STAT6+)",
+      "Effector Th2 (CRTH2hi IL-4hi)",
+      "Memory Th2 (CD45RO+ CCR4+)"
+    ],
+    "typical_frequency_percent": "5-20% of CD4+ T cells",
+    "clinical_significance": "Drives humoral immunity and anti-helminth responses; pathogenic in allergic diseases (asthma, atopic dermatitis); IgE class switching"
+  },
+  {
+    "cell_type": "Th17 cell",
+    "category": "T cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD3", "CD4", "CCR6", "CD161", "IL-23R"],
+      "negative": ["CD8", "CXCR3", "CRTH2"]
+    },
+    "activation_markers": ["CD25", "CD69", "RORγt (intracellular)"],
+    "effector_molecules": ["IL-17A", "IL-17F", "IL-22", "IL-21", "GM-CSF"],
+    "differentiation_stages": [
+      "Naive CD4+ → Th17 (IL-6/TGF-β driven, RORγt+ STAT3+)",
+      "Pathogenic Th17 (IL-23-dependent, GM-CSF+)",
+      "Non-pathogenic Th17 (IL-10+)"
+    ],
+    "typical_frequency_percent": "1-5% of CD4+ T cells in blood",
+    "clinical_significance": "Mucosal barrier immunity; pathogenic in autoimmune diseases (rheumatoid arthritis, psoriasis, IBD); anti-fungal defense"
+  },
+  {
+    "cell_type": "Regulatory T cell (Treg)",
+    "category": "T cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD3", "CD4", "CD25hi", "FOXP3 (intracellular)", "CD127lo", "CTLA-4", "GITR"],
+      "negative": ["CD8", "CD127hi"]
+    },
+    "activation_markers": ["CTLA-4", "ICOS", "CD39", "CD73", "LAG-3", "Neuropilin-1"],
+    "effector_molecules": ["IL-10", "TGF-β", "IL-35", "Granzyme B (contact-dependent suppression)"],
+    "differentiation_stages": [
+      "Thymic Treg (tTreg, CD25+FOXP3+ from thymus)",
+      "Peripheral Treg (pTreg, induced from naive CD4+)",
+      "Effector Treg (CD45RA-FOXP3hi, highly suppressive)"
+    ],
+    "typical_frequency_percent": "5-10% of CD4+ T cells",
+    "clinical_significance": "Immune tolerance maintenance; deficiency causes IPEX syndrome; tumor immune evasion; therapeutic target in cancer (depletion) and autoimmunity (expansion)"
+  },
+  {
+    "cell_type": "T follicular helper cell (Tfh)",
+    "category": "T cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD3", "CD4", "CXCR5", "PD-1hi", "ICOS", "CD278"],
+      "negative": ["CD8", "CCR7"]
+    },
+    "activation_markers": ["Bcl-6 (intracellular)", "SAP", "CD40L"],
+    "effector_molecules": ["IL-21", "IL-4", "CXCL13"],
+    "differentiation_stages": [
+      "Pre-Tfh (CXCR5+ Bcl-6lo, T-B border)",
+      "GC-Tfh (CXCR5hi PD-1hi Bcl-6hi, germinal center)",
+      "Circulating Tfh (cTfh, CXCR5+ in blood)"
+    ],
+    "typical_frequency_percent": "10-25% of CD4+ T cells in germinal centers; 1-5% cTfh in blood",
+    "clinical_significance": "Essential for germinal center reactions and high-affinity antibody production; dysregulated in autoimmune diseases (SLE); critical for vaccine responses"
+  },
+  {
+    "cell_type": "γδ T cell",
+    "category": "T cell",
+    "lineage": "Innate-like lymphocyte",
+    "surface_markers": {
+      "positive": ["CD3", "TCRγδ", "CD56 (subset)"],
+      "negative": ["TCRαβ", "CD4 (mostly)", "CD8 (mostly)"]
+    },
+    "activation_markers": ["CD69", "NKG2D", "CD25", "CD107a"],
+    "effector_molecules": ["IFN-γ", "TNF-α", "Perforin", "Granzyme B", "IL-17 (Vδ1 subset)"],
+    "differentiation_stages": [
+      "Vγ9Vδ2 (major blood subset, phosphoantigen-reactive)",
+      "Vδ1 (tissue-resident, epithelial surveillance)",
+      "Vδ3 (liver-enriched)"
+    ],
+    "typical_frequency_percent": "1-10% of peripheral T cells; up to 50% in gut epithelium",
+    "clinical_significance": "MHC-unrestricted cytotoxicity; tumor immunosurveillance; mucosal immunity; emerging target for γδ T cell therapy in cancer"
+  },
+  {
+    "cell_type": "NKT cell (invariant)",
+    "category": "T cell",
+    "lineage": "Innate-like lymphocyte",
+    "surface_markers": {
+      "positive": ["CD3", "Vα24-Jα18 TCR (human)", "CD1d-tetramer+", "CD161", "CD56 (subset)"],
+      "negative": ["CD19"]
+    },
+    "activation_markers": ["CD25", "CD69", "CD107a"],
+    "effector_molecules": ["IFN-γ", "IL-4", "IL-17", "TNF-α", "Perforin", "Granzyme B"],
+    "differentiation_stages": [
+      "iNKT1 (T-bet+, IFN-γ producing)",
+      "iNKT2 (GATA-3+, IL-4 producing)",
+      "iNKT17 (RORγt+, IL-17 producing)"
+    ],
+    "typical_frequency_percent": "0.01-1% of peripheral T cells",
+    "clinical_significance": "Lipid antigen recognition via CD1d; rapid cytokine burst bridges innate and adaptive immunity; anti-tumor potential; α-GalCer-based therapy"
+  },
+  {
+    "cell_type": "MAIT cell",
+    "category": "T cell",
+    "lineage": "Innate-like lymphocyte",
+    "surface_markers": {
+      "positive": ["CD3", "Vα7.2 (TRAV1-2)", "CD161hi", "MR1-tetramer+", "CD8α (majority)", "IL-18Rα"],
+      "negative": ["CD4 (mostly)"]
+    },
+    "activation_markers": ["CD25", "CD69", "Granzyme B", "CD107a"],
+    "effector_molecules": ["IFN-γ", "TNF-α", "IL-17", "Granzyme B", "Perforin"],
+    "differentiation_stages": [
+      "MAIT1 (T-bet+, IFN-γ dominant)",
+      "MAIT17 (RORγt+, IL-17 dominant)"
+    ],
+    "typical_frequency_percent": "1-10% of T cells in blood; up to 45% in liver",
+    "clinical_significance": "Microbial metabolite (riboflavin pathway) recognition via MR1; rapid anti-bacterial response; depleted in HIV and type 2 diabetes"
+  },
+  {
+    "cell_type": "Naive B cell",
+    "category": "B cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD19", "CD20", "IgM", "IgD", "CD23", "CD38lo", "CD24int"],
+      "negative": ["CD27", "CD138", "CD5 (mostly)"]
+    },
+    "activation_markers": ["CD69", "CD86", "CD25", "CD71"],
+    "effector_molecules": ["IgM (upon activation)"],
+    "differentiation_stages": [
+      "Transitional B (CD24hi CD38hi, recent bone marrow emigrant)",
+      "Mature Naive B (IgM+IgD+CD27-)",
+      "Activated B (CD69+ CD86+)"
+    ],
+    "typical_frequency_percent": "60-70% of peripheral B cells",
+    "clinical_significance": "Precursor to memory B and plasma cells; target of B cell depletion therapy (anti-CD20 rituximab); reduced in aging and immunodeficiency"
+  },
+  {
+    "cell_type": "Memory B cell",
+    "category": "B cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD19", "CD20", "CD27", "CD80", "class-switched Ig (IgG/IgA/IgE)"],
+      "negative": ["CD138", "IgD (class-switched)", "CD38hi"]
+    },
+    "activation_markers": ["CD86", "CD95", "TACI"],
+    "effector_molecules": ["Rapid class-switched antibody production upon reactivation"],
+    "differentiation_stages": [
+      "IgM Memory (CD27+IgM+IgD+, marginal zone-like)",
+      "Classical Memory (CD27+IgG+ or IgA+, class-switched)",
+      "Double-negative Memory (CD27-IgD-IgG+, age-associated)"
+    ],
+    "typical_frequency_percent": "15-25% of peripheral B cells",
+    "clinical_significance": "Long-term humoral immunity; rapid secondary response; vaccine-induced protection correlate; depleted by anti-CD20 therapy"
+  },
+  {
+    "cell_type": "Plasma cell",
+    "category": "B cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD138 (Syndecan-1)", "CD38hi", "CD27hi", "BCMA", "CD319 (SLAMF7)"],
+      "negative": ["CD19 (dim/negative)", "CD20", "HLA-DR (dim)"]
+    },
+    "activation_markers": ["Blimp-1 (intracellular)", "XBP1", "IRF4"],
+    "effector_molecules": ["High-rate immunoglobulin secretion (IgG, IgA, IgM, IgE)"],
+    "differentiation_stages": [
+      "Plasmablast (short-lived, proliferating, CD20-CD38hi)",
+      "Short-lived Plasma Cell (extrafollicular, days-weeks)",
+      "Long-lived Plasma Cell (bone marrow niche, years-decades)"
+    ],
+    "typical_frequency_percent": "0.1-1% of peripheral blood lymphocytes; enriched in bone marrow",
+    "clinical_significance": "Antibody factory; pathogenic in multiple myeloma (CD138+ malignancy); target of anti-BCMA CAR-T; long-lived PCs maintain serological memory"
+  },
+  {
+    "cell_type": "Regulatory B cell (Breg)",
+    "category": "B cell",
+    "lineage": "Adaptive immunity",
+    "surface_markers": {
+      "positive": ["CD19", "CD24hi", "CD38hi", "CD1dhi (subset)", "CD5 (subset)"],
+      "negative": ["CD27 (most subsets)"]
+    },
+    "activation_markers": ["CD25", "Tim-1", "PD-L1"],
+    "effector_molecules": ["IL-10", "IL-35", "TGF-β"],
+    "differentiation_stages": [
+      "Transitional Breg (CD24hiCD38hi, IL-10 producing)",
+      "B10 cell (CD1dhiCD5+, IL-10 competent)",
+      "Plasmablast Breg (CD27intCD38hi, IL-10+)"
+    ],
+    "typical_frequency_percent": "1-5% of B cells (varies by disease context)",
+    "clinical_significance": "Immune suppression via IL-10; protective in autoimmunity and transplant tolerance; reduced in SLE and rheumatoid arthritis"
+  },
+  {
+    "cell_type": "CD56bright NK cell",
+    "category": "NK cell",
+    "lineage": "Innate immunity",
+    "surface_markers": {
+      "positive": ["CD56bright", "CD16-/dim", "NKG2A", "CD94", "CD117 (c-Kit)", "CD62L", "CCR7"],
+      "negative": ["CD3", "CD16 (mostly)", "KIR (mostly)"]
+    },
+    "activation_markers": ["CD25", "CD69", "NKp44", "HLA-DR"],
+    "effector_molecules": ["IFN-γ", "TNF-α", "GM-CSF", "IL-10"],
+    "differentiation_stages": [
+      "Immature CD56bright (CD117+ CD94+, cytokine-producing)",
+      "Activated CD56bright (NKp44+ CD25+)",
+      "Transition to CD56dim (maturation continuum)"
+    ],
+    "typical_frequency_percent": "5-10% of peripheral NK cells; dominant in lymph nodes and decidua",
+    "clinical_significance": "Immunoregulatory via cytokine secretion; expanded in chronic inflammation; uterine NK cells (CD56superbright) essential for placentation"
+  },
+  {
+    "cell_type": "CD56dim NK cell",
+    "category": "NK cell",
+    "lineage": "Innate immunity",
+    "surface_markers": {
+      "positive": ["CD56dim", "CD16 (FcγRIIIA)", "KIR", "NKG2D", "CD57 (mature subset)", "Perforin"],
+      "negative": ["CD3", "CD117"]
+    },
+    "activation_markers": ["CD69", "CD107a (degranulation)", "NKp30", "NKp46", "DNAM-1"],
+    "effector_molecules": ["Perforin", "Granzyme A", "Granzyme B", "IFN-γ", "TNF-α", "ADCC (via CD16)"],
+    "differentiation_stages": [
+      "CD56dim CD57- (less mature, higher proliferation)",
+      "CD56dim CD57+ (terminally differentiated, potent cytotoxicity)",
+      "Adaptive NK (NKG2C+ CD57+, CMV-driven memory-like)"
+    ],
+    "typical_frequency_percent": "90-95% of peripheral NK cells",
+    "clinical_significance": "Primary cytotoxic NK subset; ADCC mediator for therapeutic antibodies (rituximab, trastuzumab); memory-like NK cells for immunotherapy"
+  },
+  {
+    "cell_type": "Classical Monocyte",
+    "category": "Monocyte",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD14++", "CD16-", "CCR2", "CD64", "CD62L", "HLA-DR"],
+      "negative": ["CD16", "CX3CR1 (low)"]
+    },
+    "activation_markers": ["CD86", "CD80", "TNF-α production", "HLA-DR upregulation"],
+    "effector_molecules": ["TNF-α", "IL-6", "IL-1β", "CCL2", "ROS"],
+    "differentiation_stages": [
+      "Bone marrow monocyte precursor (cMoP)",
+      "Classical Monocyte (CD14++CD16-, blood patrol)",
+      "Differentiation to macrophage or DC in tissue"
+    ],
+    "typical_frequency_percent": "80-90% of peripheral monocytes",
+    "clinical_significance": "Phagocytosis and inflammatory cytokine production; recruited to infection sites; elevated in sepsis; precursor to tissue macrophages"
+  },
+  {
+    "cell_type": "Non-classical Monocyte",
+    "category": "Monocyte",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD14dim", "CD16++", "CX3CR1hi", "HLA-DR", "Siglec-10"],
+      "negative": ["CCR2", "CD62L"]
+    },
+    "activation_markers": ["TNF-α", "IL-1β", "CD86"],
+    "effector_molecules": ["TNF-α", "IL-1β", "Patrolling endothelial surveillance"],
+    "differentiation_stages": [
+      "Classical → Intermediate (CD14++CD16+) → Non-classical (CD14dimCD16++)",
+      "Patrolling behavior along endothelium (CX3CR1-dependent)"
+    ],
+    "typical_frequency_percent": "5-10% of peripheral monocytes",
+    "clinical_significance": "Vascular patrolling and endothelial homeostasis; expanded in atherosclerosis and chronic inflammation; anti-tumor surveillance"
+  },
+  {
+    "cell_type": "M1 Macrophage (classically activated)",
+    "category": "Macrophage",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD68", "CD80", "CD86", "HLA-DRhi", "CD64", "iNOS", "CD40"],
+      "negative": ["CD206", "CD163"]
+    },
+    "activation_markers": ["CD80", "CD86", "MHCII upregulation", "iNOS (intracellular)"],
+    "effector_molecules": ["TNF-α", "IL-1β", "IL-6", "IL-12", "IL-23", "ROS", "NO (via iNOS)", "CXCL9", "CXCL10"],
+    "differentiation_stages": [
+      "Monocyte → M1 (IFN-γ + LPS stimulation)",
+      "Tissue-resident → M1 polarization",
+      "M1 plasticity (can repolarize to M2)"
+    ],
+    "typical_frequency_percent": "Variable (tissue and context-dependent)",
+    "clinical_significance": "Pro-inflammatory anti-microbial and anti-tumor activity; promotes Th1 responses; excessive activation in autoimmune tissue damage"
+  },
+  {
+    "cell_type": "M2 Macrophage (alternatively activated)",
+    "category": "Macrophage",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD68", "CD206 (Mannose receptor)", "CD163", "CD301", "Arginase-1"],
+      "negative": ["CD80 (low)", "iNOS"]
+    },
+    "activation_markers": ["CD206", "CD163", "CD301", "Fizz1", "Ym1"],
+    "effector_molecules": ["IL-10", "TGF-β", "CCL17", "CCL22", "VEGF", "EGF", "Arginase-1"],
+    "differentiation_stages": [
+      "M2a (IL-4/IL-13, anti-parasitic, allergy)",
+      "M2b (immune complexes + LPS, immunoregulatory)",
+      "M2c (IL-10/TGF-β/glucocorticoids, tissue remodeling)",
+      "M2d/TAM (tumor-associated, pro-tumorigenic)"
+    ],
+    "typical_frequency_percent": "Variable (dominant in tumor microenvironment and wound healing)",
+    "clinical_significance": "Tissue repair and fibrosis; anti-inflammatory; tumor-associated macrophages (TAMs) promote tumor progression; therapeutic repolarization target"
+  },
+  {
+    "cell_type": "cDC1 (conventional dendritic cell type 1)",
+    "category": "Dendritic cell",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD141 (BDCA-3/Thrombomodulin)", "CLEC9A", "XCR1", "CD11c", "HLA-DR", "DNGR-1"],
+      "negative": ["CD14", "CD1c", "CD123"]
+    },
+    "activation_markers": ["CD80", "CD86", "CD83", "CD40", "CCR7"],
+    "effector_molecules": ["IL-12", "IFN-λ", "CXCL9", "CXCL10"],
+    "differentiation_stages": [
+      "Pre-DC (bone marrow, IRF8-dependent)",
+      "Immature cDC1 (tissue-resident, antigen capture)",
+      "Mature cDC1 (lymph node, cross-presentation to CD8+ T cells)"
+    ],
+    "typical_frequency_percent": "0.01-0.05% of PBMCs",
+    "clinical_significance": "Superior cross-presentation to CD8+ T cells; critical for anti-tumor and anti-viral CTL responses; Batf3/IRF8 dependent; DC vaccine strategies"
+  },
+  {
+    "cell_type": "cDC2 (conventional dendritic cell type 2)",
+    "category": "Dendritic cell",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD1c (BDCA-1)", "CD11c", "CD172a (SIRPα)", "HLA-DR", "CLEC10A"],
+      "negative": ["CD141", "CD123", "CD14"]
+    },
+    "activation_markers": ["CD80", "CD86", "CD83", "CD40", "CCR7"],
+    "effector_molecules": ["IL-12", "IL-23", "IL-6", "TNF-α"],
+    "differentiation_stages": [
+      "Pre-DC (bone marrow, IRF4-dependent)",
+      "Immature cDC2 (tissue-resident)",
+      "Mature cDC2 (lymph node, CD4+ T cell priming)"
+    ],
+    "typical_frequency_percent": "0.3-0.5% of PBMCs",
+    "clinical_significance": "Efficient MHC-II presentation to CD4+ T cells; drives Th1/Th2/Th17 polarization; important in mucosal immunity and vaccination"
+  },
+  {
+    "cell_type": "pDC (plasmacytoid dendritic cell)",
+    "category": "Dendritic cell",
+    "lineage": "Innate immunity (Myeloid/Lymphoid)",
+    "surface_markers": {
+      "positive": ["CD123 (IL-3Rα)", "CD303 (BDCA-2)", "CD304 (BDCA-4/Neuropilin-1)", "HLA-DR", "CD45RA"],
+      "negative": ["CD11c", "CD14", "CD1c", "CD141"]
+    },
+    "activation_markers": ["CD80", "CD86", "CD83", "CD40"],
+    "effector_molecules": ["IFN-α", "IFN-β", "IFN-λ", "IL-6", "TNF-α", "CXCL10"],
+    "differentiation_stages": [
+      "Pre-pDC (bone marrow, E2-2/TCF4 dependent)",
+      "Resting pDC (blood and lymph node, TLR7/9 sensing)",
+      "Activated pDC (massive type I IFN production)"
+    ],
+    "typical_frequency_percent": "0.1-0.5% of PBMCs",
+    "clinical_significance": "Major type I interferon producer; critical in anti-viral defense; pathogenic in SLE (chronic IFN-α); used in DC-based immunotherapy"
+  },
+  {
+    "cell_type": "Neutrophil",
+    "category": "Granulocyte",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD66b", "CD15", "CD16", "CD11b", "CD10 (mature)", "MPO (intracellular)"],
+      "negative": ["CD14", "HLA-DR", "CD56"]
+    },
+    "activation_markers": ["CD11b upregulation", "CD62L shedding", "CD64", "CD63", "CD66b upregulation"],
+    "effector_molecules": ["Neutrophil Elastase", "MPO", "ROS", "NETs (Neutrophil Extracellular Traps)", "IL-8", "MMP-9", "Defensins"],
+    "differentiation_stages": [
+      "Promyelocyte → Myelocyte → Band → Mature Neutrophil",
+      "N1 (anti-tumor, IFN-β stimulated)",
+      "N2 (pro-tumor, TGF-β stimulated)",
+      "Low-density Neutrophil (LDN, immunosuppressive)"
+    ],
+    "typical_frequency_percent": "50-70% of peripheral leukocytes",
+    "clinical_significance": "First responder in bacterial infection; NETosis in sepsis and thrombosis; tumor-associated neutrophils (TANs) in cancer; neutrophil-to-lymphocyte ratio as prognostic marker"
+  },
+  {
+    "cell_type": "ILC1 (Group 1 innate lymphoid cell)",
+    "category": "Innate lymphoid cell",
+    "lineage": "Innate immunity",
+    "surface_markers": {
+      "positive": ["CD127 (IL-7Rα)", "CD161", "NKp44 (subset)", "CRTH2-", "T-bet"],
+      "negative": ["CD3", "CD19", "CD14", "CD16", "CD94", "Eomes"]
+    },
+    "activation_markers": ["CD69", "NKp44", "ICOS"],
+    "effector_molecules": ["IFN-γ", "TNF-α"],
+    "differentiation_stages": [
+      "Common ILC progenitor (CILCP) → ILC1 precursor",
+      "Tissue-resident ILC1 (liver, gut, salivary gland)",
+      "Intraepithelial ILC1 (CD49a+ CD103+)"
+    ],
+    "typical_frequency_percent": "Rare in blood; enriched in liver and gut mucosa",
+    "clinical_significance": "Tissue-resident defense against intracellular pathogens; contribute to IBD pathology; distinct from NK cells by Eomes negativity"
+  },
+  {
+    "cell_type": "ILC2 (Group 2 innate lymphoid cell)",
+    "category": "Innate lymphoid cell",
+    "lineage": "Innate immunity",
+    "surface_markers": {
+      "positive": ["CD127 (IL-7Rα)", "CD161", "CRTH2", "ST2 (IL-33R)", "KLRG1", "CD25"],
+      "negative": ["CD3", "CD19", "CD14", "CD16"]
+    },
+    "activation_markers": ["ICOS", "KLRG1 upregulation", "CD25 upregulation"],
+    "effector_molecules": ["IL-5", "IL-13", "IL-4", "IL-9", "Amphiregulin (tissue repair)"],
+    "differentiation_stages": [
+      "ILC2 progenitor (bone marrow, GATA-3+)",
+      "Natural ILC2 (nILC2, IL-33/IL-25 responsive)",
+      "Inflammatory ILC2 (iILC2, IL-25 driven, transient)"
+    ],
+    "typical_frequency_percent": "Rare in blood; enriched in lung, gut, skin, adipose tissue",
+    "clinical_significance": "Type 2 innate immunity; drives allergic inflammation (asthma, AD); anti-helminth defense; tissue repair via amphiregulin; metabolic homeostasis in adipose"
+  },
+  {
+    "cell_type": "ILC3 (Group 3 innate lymphoid cell)",
+    "category": "Innate lymphoid cell",
+    "lineage": "Innate immunity",
+    "surface_markers": {
+      "positive": ["CD127 (IL-7Rα)", "CD161", "NKp44 (NCR+ subset)", "IL-23R", "CCR6 (LTi-like)"],
+      "negative": ["CD3", "CD19", "CD14", "CRTH2"]
+    },
+    "activation_markers": ["NKp44", "CD25", "HLA-DR (subset)"],
+    "effector_molecules": ["IL-22", "IL-17A", "IL-17F", "GM-CSF", "Lymphotoxin-α1β2 (LTi subset)"],
+    "differentiation_stages": [
+      "NCR+ ILC3 (NKp44+, IL-22 dominant, intestinal)",
+      "NCR- ILC3 (IL-17A producing)",
+      "LTi-like ILC3 (CCR6+ lymphoid tissue inducer)"
+    ],
+    "typical_frequency_percent": "Rare in blood; enriched in gut lamina propria and tonsils",
+    "clinical_significance": "Mucosal barrier integrity via IL-22; anti-bacterial defense at mucosal surfaces; IBD pathogenesis (IL-17); lymphoid organogenesis (LTi); interaction with commensal microbiota"
+  },
+  {
+    "cell_type": "MDSC (Myeloid-Derived Suppressor Cell)",
+    "category": "Myeloid suppressor",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD11b", "CD33", "HLA-DR-/lo"],
+      "negative": ["HLA-DRhi", "Lineage markers (CD3, CD19, CD56)"]
+    },
+    "activation_markers": ["Arginase-1", "iNOS", "IDO", "PD-L1"],
+    "effector_molecules": ["Arginase-1 (arginine depletion)", "iNOS (NO production)", "ROS", "IL-10", "TGF-β", "PGE2", "IDO"],
+    "differentiation_stages": [
+      "PMN-MDSC (CD15+ CD66b+, granulocytic, LOX-1+)",
+      "M-MDSC (CD14+ CD15-, monocytic)",
+      "Early-stage MDSC (eMDSC, Lin- HLA-DR- CD33+)"
+    ],
+    "typical_frequency_percent": "Expanded in cancer (up to 10-30% of PBMCs); low in healthy donors",
+    "clinical_significance": "Major immunosuppressive population in tumor microenvironment; correlates with poor prognosis; T cell suppression; therapeutic target for immune checkpoint combination therapy"
+  },
+  {
+    "cell_type": "Mast cell",
+    "category": "Granulocyte",
+    "lineage": "Innate immunity (Myeloid)",
+    "surface_markers": {
+      "positive": ["CD117 (c-Kit)", "FcεRI", "CD203c", "CD45", "Tryptase (intracellular)"],
+      "negative": ["CD14", "CD16", "CD3"]
+    },
+    "activation_markers": ["CD63", "CD107a (degranulation)", "CD203c upregulation", "CD69"],
+    "effector_molecules": ["Histamine", "Tryptase", "Chymase", "Heparin", "TNF-α", "IL-4", "IL-5", "IL-6", "IL-13", "PGD2", "LTC4", "VEGF"],
+    "differentiation_stages": [
+      "Mast Cell Progenitor (bone marrow, CD34+ CD117+)",
+      "MCT (tryptase-only, mucosal, T cell-dependent)",
+      "MCTC (tryptase + chymase, connective tissue)"
+    ],
+    "typical_frequency_percent": "Tissue-resident; not normally in peripheral blood; enriched in skin, lung, gut mucosa",
+    "clinical_significance": "Central effector in IgE-mediated allergy and anaphylaxis; mast cell activation syndrome (MCAS); mastocytosis (c-Kit D816V mutation); anti-parasitic immunity; tumor microenvironment modulation"
+  }
+]

@@ -1,0 +1,152 @@
+[
+  {
+    "name": "16S rRNA V3-V4 Amplicon Sequencing",
+    "category": "16S_rRNA_sequencing",
+    "description": "16S rRNA 유전자의 V3-V4 가변 영역을 타겟으로 한 앰플리콘 시퀀싱으로, 세균 군집의 분류학적 조성을 분석하는 표준 방법",
+    "application": "세균/고세균 군집 구조 분석, 다양성 평가, 비교 마이크로바이옴 연구",
+    "platforms": ["Illumina MiSeq", "Illumina NovaSeq", "Ion Torrent PGM"],
+    "key_metrics": ["OTU/ASV abundance", "taxonomic assignment", "alpha/beta diversity"],
+    "advantages": ["비용 효율적", "표준화된 프로토콜", "대규모 참조 데이터베이스(SILVA, Greengenes2)", "낮은 시퀀싱 깊이 요구"],
+    "limitations": ["종 수준 분류 제한", "진균/바이러스 미포함", "PCR 증폭 바이어스", "기능 정보 부재"]
+  },
+  {
+    "name": "Whole Metagenome Shotgun Sequencing",
+    "category": "shotgun_metagenomics",
+    "description": "시료 내 전체 DNA를 비편향적으로 시퀀싱하여 군집 구성, 기능 유전자, 대사 경로를 종합적으로 분석하는 방법",
+    "application": "종 수준 분류, 기능 유전자 프로파일링, 항생제 내성 유전자(ARG) 탐색, 신규 미생물 발견",
+    "platforms": ["Illumina NovaSeq", "Illumina HiSeq", "PacBio HiFi", "Oxford Nanopore"],
+    "key_metrics": ["species-level abundance", "gene catalog", "metabolic pathway coverage", "genome bins (MAGs)"],
+    "advantages": ["종 수준 해상도", "기능 정보 포함", "PCR 바이어스 없음", "바이러스/진균 동시 분석"],
+    "limitations": ["높은 비용", "숙주 DNA 오염", "높은 시퀀싱 깊이 요구", "복잡한 분석 파이프라인"]
+  },
+  {
+    "name": "ITS Sequencing for Fungi",
+    "category": "amplicon_analysis",
+    "description": "Internal Transcribed Spacer (ITS1/ITS2) 영역을 타겟으로 한 진균 군집 분석 방법",
+    "application": "진균 다양성 평가, 마이코바이옴(mycobiome) 프로파일링, 진균 감염 진단",
+    "platforms": ["Illumina MiSeq", "PacBio"],
+    "key_metrics": ["fungal OTU/ASV abundance", "taxonomic composition", "ITS diversity indices"],
+    "advantages": ["진균 특이적 분석", "UNITE 데이터베이스 활용", "세균 16S와 병행 가능"],
+    "limitations": ["ITS 길이 변이로 인한 바이어스", "참조 데이터베이스 불완전", "PCR 프라이머 특이성 제한"]
+  },
+  {
+    "name": "Shannon Diversity Index",
+    "category": "diversity_analysis",
+    "description": "군집 내 종 풍부도(richness)와 균등도(evenness)를 동시에 반영하는 알파 다양성 지표",
+    "application": "군집 내 다양성 비교, 처리군 간 알파 다양성 차이 통계 검정",
+    "platforms": ["QIIME2", "R (vegan)", "mothur"],
+    "key_metrics": ["Shannon index (H')", "species richness", "evenness (Pielou's J)"],
+    "advantages": ["풍부도와 균등도 통합 반영", "직관적 해석", "광범위한 사용"],
+    "limitations": ["희귀종에 민감하지 않음", "시퀀싱 깊이 영향", "단일 지표로 군집 특성 완전 설명 불가"]
+  },
+  {
+    "name": "Bray-Curtis Dissimilarity",
+    "category": "diversity_analysis",
+    "description": "두 시료 간 군집 조성의 비유사도를 0(동일)~1(완전 다름)로 정량화하는 베타 다양성 지표",
+    "application": "시료 간 군집 구조 비교, PCoA/NMDS 시각화, PERMANOVA 통계 검정",
+    "platforms": ["QIIME2", "R (vegan)", "scikit-bio"],
+    "key_metrics": ["dissimilarity matrix", "PCoA ordination", "PERMANOVA R² and p-value"],
+    "advantages": ["풍부도 기반 정량적 비교", "희귀종과 우점종 모두 반영", "비모수적 분석 적합"],
+    "limitations": ["계통 정보 미반영", "시퀀싱 깊이 보정 필요(rarefaction)", "조성적 데이터 특성 미고려"]
+  },
+  {
+    "name": "UniFrac Distance",
+    "category": "diversity_analysis",
+    "description": "계통수(phylogenetic tree) 기반으로 두 군집 간 진화적 거리를 측정하는 베타 다양성 지표",
+    "application": "계통 관계를 반영한 군집 비교, 환경 요인에 따른 군집 분화 분석",
+    "platforms": ["QIIME2", "R (phyloseq)", "mothur"],
+    "key_metrics": ["weighted UniFrac (풍부도 가중)", "unweighted UniFrac (존재/부재)", "generalized UniFrac"],
+    "advantages": ["계통 정보 반영으로 생물학적 의미 강화", "weighted/unweighted 선택 가능", "미생물 진화 관계 고려"],
+    "limitations": ["16S 기반 계통수 필요", "계통수 정확도에 의존", "shotgun 데이터 직접 적용 어려움"]
+  },
+  {
+    "name": "LEfSe Analysis",
+    "category": "statistical_methods",
+    "description": "Linear Discriminant Analysis Effect Size를 이용하여 그룹 간 유의하게 다른 분류군(biomarker)을 식별하는 통계 방법",
+    "application": "질병군 vs 대조군 차별 분류군 탐색, 바이오마커 후보 발굴, 그룹 간 차이 시각화",
+    "platforms": ["Galaxy/Huttenhower Lab", "R (microbiomeMarker)", "Python (LEfSe)"],
+    "key_metrics": ["LDA score", "p-value (Kruskal-Wallis)", "effect size ranking"],
+    "advantages": ["비모수적 접근", "효과 크기와 통계적 유의성 동시 평가", "시각적 해석 용이(cladogram)"],
+    "limitations": ["조성적 데이터 특성 미고려", "다중 비교 보정 제한적", "ANCOM-BC2 등 최신 방법론 대비 한계"]
+  },
+  {
+    "name": "PICRUSt2 Functional Prediction",
+    "category": "functional_profiling",
+    "description": "16S rRNA 앰플리콘 데이터로부터 메타게놈 기능을 예측하는 계산 도구",
+    "application": "16S 기반 기능 예측, KEGG/MetaCyc 경로 추정, shotgun 시퀀싱 없이 기능 분석",
+    "platforms": ["PICRUSt2 (standalone)", "QIIME2 plugin"],
+    "key_metrics": ["predicted metagenome (KO abundance)", "pathway abundance (MetaCyc)", "NSTI score (prediction accuracy)"],
+    "advantages": ["16S 데이터만으로 기능 예측", "빠른 분석 속도", "shotgun 대비 저비용"],
+    "limitations": ["예측 정확도 한계 (NSTI 높을수록 불확실)", "참조 게놈 없는 미생물 예측 불가", "실제 발현과 차이"]
+  },
+  {
+    "name": "QIIME2 Pipeline",
+    "category": "amplicon_analysis",
+    "description": "마이크로바이옴 앰플리콘 데이터의 품질 관리부터 다양성 분석, 통계 검정까지 통합하는 표준 분석 파이프라인",
+    "application": "16S/ITS 앰플리콘 데이터 처리, ASV 생성, 다양성 분석, 분류학적 할당",
+    "platforms": ["QIIME2 (CLI/Python API)"],
+    "key_metrics": ["ASV table", "taxonomy assignment", "alpha/beta diversity", "differential abundance"],
+    "advantages": ["모듈식 플러그인 아키텍처", "재현 가능한 분석 (.qza provenance)", "활발한 커뮤니티", "다양한 시각화"],
+    "limitations": ["학습 곡선 존재", "shotgun 데이터 지원 제한적", "대규모 데이터 메모리 요구"]
+  },
+  {
+    "name": "MetaPhlAn4 Taxonomic Profiling",
+    "category": "composition_analysis",
+    "description": "Shotgun 메타게놈 데이터에서 마커 유전자 기반으로 종 수준 군집 조성을 정량하는 도구",
+    "application": "종 수준 군집 조성 분석, 상대 풍부도 프로파일링, 대규모 코호트 비교",
+    "platforms": ["MetaPhlAn4 (standalone)", "bioBakery suite"],
+    "key_metrics": ["species-level relative abundance", "strain-level profiling", "unknown fraction"],
+    "advantages": ["빠른 처리 속도", "종 수준 해상도", "대규모 마커 데이터베이스(SGB)", "낮은 메모리 요구"],
+    "limitations": ["데이터베이스에 없는 신규 종 미탐지", "절대 풍부도 제공 불가", "마커 유전자 의존적"]
+  },
+  {
+    "name": "HUMAnN3 Pathway Analysis",
+    "category": "functional_profiling",
+    "description": "Shotgun 메타게놈 데이터에서 미생물 대사 경로와 유전자 패밀리 풍부도를 정량하는 기능 프로파일링 도구",
+    "application": "대사 경로 풍부도 분석, 유전자 패밀리 정량, 기능적 잠재력 비교",
+    "platforms": ["HUMAnN3 (standalone)", "bioBakery suite"],
+    "key_metrics": ["pathway abundance (MetaCyc)", "pathway coverage", "gene family abundance (UniRef)", "species contribution"],
+    "advantages": ["정확한 기능 정량", "종별 기여도 추적", "MetaCyc/UniRef 통합", "종 수준 기능 분해"],
+    "limitations": ["높은 계산 자원 요구", "참조 데이터베이스 크기", "매핑되지 않는 리드 비율"]
+  },
+  {
+    "name": "DADA2 Denoising",
+    "category": "amplicon_analysis",
+    "description": "앰플리콘 시퀀싱 데이터에서 시퀀싱 에러를 모델링하여 정확한 Amplicon Sequence Variants(ASVs)를 생성하는 디노이징 알고리즘",
+    "application": "ASV 생성, OTU 클러스터링 대체, 단일 염기 수준 분해능 확보",
+    "platforms": ["R (dada2)", "QIIME2 (q2-dada2)"],
+    "key_metrics": ["ASV count", "chimera removal rate", "error model fit", "sequence length distribution"],
+    "advantages": ["단일 염기 분해능", "OTU 클러스터링 불필요", "키메라 자동 제거", "재현성 우수"],
+    "limitations": ["시퀀싱 런별 에러 모델 학습 필요", "저품질 데이터 민감", "긴 리드(PacBio) 별도 파라미터"]
+  },
+  {
+    "name": "Kraken2 Taxonomic Classification",
+    "category": "composition_analysis",
+    "description": "K-mer 기반 빠른 분류학적 할당 도구로, shotgun 메타게놈 리드를 참조 데이터베이스에 매핑하여 분류군 식별",
+    "application": "빠른 분류학적 분류, 실시간 시퀀싱 모니터링, 병원체 탐지",
+    "platforms": ["Kraken2 (standalone)", "Bracken (abundance re-estimation)"],
+    "key_metrics": ["classified reads percentage", "species abundance (Bracken)", "confidence score"],
+    "advantages": ["매우 빠른 처리 속도", "높은 민감도", "커스텀 데이터베이스 구축 가능", "실시간 분석 적합"],
+    "limitations": ["높은 메모리 요구(표준 DB ~100GB)", "false positive 가능", "데이터베이스 편향", "풍부도 추정 정확도"]
+  },
+  {
+    "name": "Alpha/Beta Diversity Analysis",
+    "category": "diversity_analysis",
+    "description": "군집 내 다양성(alpha)과 군집 간 다양성(beta)을 종합적으로 평가하는 생태학적 분석 프레임워크",
+    "application": "처리군 간 다양성 비교, 환경 요인과 군집 구조 상관 분석, 종단 연구 다양성 변화 추적",
+    "platforms": ["QIIME2", "R (phyloseq, vegan)", "mothur"],
+    "key_metrics": ["Observed features", "Shannon/Simpson index", "Faith's PD", "Bray-Curtis/UniFrac distances", "PERMANOVA"],
+    "advantages": ["표준화된 생태학적 프레임워크", "다양한 지표 조합 가능", "시각화 도구 풍부(PCoA, NMDS)"],
+    "limitations": ["시퀀싱 깊이 보정 필요", "rarefaction 논쟁", "조성적 데이터 해석 주의"]
+  },
+  {
+    "name": "Differential Abundance Analysis (DESeq2/ANCOM-BC2)",
+    "category": "statistical_methods",
+    "description": "조성적 마이크로바이옴 데이터에서 그룹 간 유의하게 다른 분류군을 식별하는 차등 풍부도 분석 방법론",
+    "application": "질병 연관 미생물 식별, 처리 효과 분석, 바이오마커 발굴",
+    "platforms": ["R (DESeq2, ANCOM-BC2, ALDEx2, MaAsLin2)", "QIIME2 (q2-composition)"],
+    "key_metrics": ["log2 fold change", "adjusted p-value (FDR)", "W statistic (ANCOM)", "bias-corrected abundance"],
+    "advantages": ["조성적 데이터 특성 고려(ANCOM-BC2)", "다중 비교 보정", "공변량 보정 가능(MaAsLin2)"],
+    "limitations": ["방법론별 결과 차이", "소규모 시료 검정력 한계", "영 과잉(zero-inflation) 문제", "생물학적 vs 통계적 유의성 구분 필요"]
+  }
+]

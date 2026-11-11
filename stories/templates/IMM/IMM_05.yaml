@@ -1,0 +1,78 @@
+# IMM_05: 유세포분석 기반 면역 프로파일링
+# Immunology & Cell Therapy Stream - Template 05
+# Version: 1.0.0
+
+id: "IMM_05"
+name: "유세포분석 기반 면역 프로파일링"
+name_en: "Flow Cytometry-Based Immune Profiling"
+version: "1.0.0"
+stream: "IMM"
+enabled: true
+
+description: |
+  유세포분석(Flow Cytometry) 중심의 면역 프로파일링 워크플로우입니다.
+  면역세포 특성화를 기반으로 최적 패널을 설계하고,
+  데이터 분석 및 추론을 통해 면역학적 인사이트를 도출합니다.
+
+description_en: "An immune profiling workflow centered on flow cytometry. Designs an optimal panel based on immune cell characterization and derives immunological insights through data analysis and inference."
+
+intents:
+  primary:
+    - flow_cytometry
+  secondary:
+    - immune_profiling
+    - cell_therapy
+
+entities:
+  required: []
+  optional:
+    - cell_types
+    - proteins
+    - diseases
+
+workflow:
+  - agent: Literature_Agent
+    description: "면역세포 유세포분석 관련 문헌 검색"
+    description_en: "Search literature on immune cell flow cytometry"
+    timeout: 60
+    optional: false
+    depends_on: []
+
+  - agent: Immune_Cell_Agent
+    description: "면역세포 특성화 및 마커 분석"
+    description_en: "Characterize immune cells and analyze markers"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Flow_Cytometry_Agent
+    description: "유세포분석 패널 설계 및 게이팅 전략"
+    description_en: "Design flow cytometry panel and gating strategy"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Immune_Cell_Agent
+
+  - agent: Inference_Agent
+    description: "유세포분석 데이터 패턴 분석 및 추론"
+    description_en: "Analyze and infer patterns from flow cytometry data"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Flow_Cytometry_Agent
+      - Literature_Agent
+
+  - agent: Recommendation_Agent
+    description: "후속 분석 및 연구 방향 제안"
+    description_en: "Propose follow-up analyses and research directions"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Inference_Agent
+
+tags:
+  - flow_cytometry
+  - facs
+  - immune_profiling
+  - gating_strategy

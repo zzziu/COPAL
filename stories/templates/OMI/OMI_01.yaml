@@ -1,0 +1,75 @@
+# OMI_01: DEG 분석 및 경로 해석
+# Omics Stream - Template 01
+# Version: 1.1.0
+
+id: "OMI_01"
+name: "DEG 분석 및 경로 해석"
+name_en: "DEG Analysis & Pathway Interpretation"
+version: "1.1.0"
+stream: "OMI"
+enabled: true
+
+description: |
+  차별 발현 유전자(Differentially Expressed Genes, DEG) 목록을 분석하고
+  관련 생물학적 경로를 해석합니다. 먼저 문헌에서 관련 유전자를 탐색한 후,
+  유전자 온톨로지(GO) 분석, KEGG 경로 분석, 단백질 상호작용 네트워크 분석을
+  통해 생물학적 의미를 도출합니다.
+
+description_en: "Analyzes a list of differentially expressed genes (DEG) and interprets the associated biological pathways. Relevant genes are first identified from the literature, then biological meaning is derived through Gene Ontology (GO) analysis, KEGG pathway analysis and protein interaction network analysis."
+
+intents:
+  primary:
+    - gene_expression
+    - pathway_analysis
+  secondary:
+    - protein_interaction
+    - biomarker_discovery
+
+entities:
+  required: []
+  optional:
+    - genes
+    - diseases
+    - cell_types
+    - tissues
+
+workflow:
+  - agent: Literature_Agent
+    description: "관련 연구 문헌 검색 및 핵심 유전자 탐색"
+    description_en: "Search relevant literature and identify key genes"
+    timeout: 60
+    optional: false
+    depends_on: []
+
+  - agent: Knowledge_Agent
+    description: "문헌에서 추출된 유전자의 기능 정보 및 경로 조회"
+    description_en: "Retrieve functional information and pathways for genes extracted from the literature"
+    timeout: 90
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Inference_Agent
+    description: "경로 분석 결과 해석 및 추론"
+    description_en: "Interpret and reason over pathway analysis results"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Knowledge_Agent
+      - Literature_Agent
+
+  - agent: Recommendation_Agent
+    description: "후속 분석 방향 제안"
+    description_en: "Propose follow-up analysis directions"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Inference_Agent
+
+tags:
+  - deg
+  - pathway
+  - enrichment
+  - go
+  - kegg
+  - gene_expression

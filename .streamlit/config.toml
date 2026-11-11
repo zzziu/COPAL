@@ -1,0 +1,10 @@
+# 정적 파일 서빙. web/static/ 이 /app/static/ 으로 열린다.
+#
+# 왜 필요한가: 앱이 Pretendard 원본 폰트(약 2MB)를 쓰는데, CSS 에
+# base64 로 박으면 더 커진 채로 rerun 마다 다시 실린다. 이 앱은
+# 분석 중 0.5~5초 간격으로 폴링하며 rerun 하므로 그 비용이 계속 쌓인다.
+# 파일로 서빙하면 브라우저가 한 번만 받는다.
+#
+# 노출 범위는 web/static/ 안(로고·국기·아이콘·폰트)뿐이고 전부 공개 자산이다.
+[server]
+enableStaticServing = true

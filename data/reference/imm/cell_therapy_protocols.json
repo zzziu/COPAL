@@ -1,0 +1,956 @@
+[
+  {
+    "protocol_name": "Autologous CAR-T Manufacturing (CD19-targeted)",
+    "cell_source": "Patient peripheral blood (leukapheresis)",
+    "cell_type": "T cells (CD3+)",
+    "therapy_type": "autologous",
+    "target_antigen": "CD19",
+    "indication": ["B-ALL", "DLBCL", "Follicular lymphoma", "Mantle cell lymphoma"],
+    "manufacturing_steps": [
+      "Leukapheresis collection (10-15L blood volume processed)",
+      "T cell isolation via CD3+ magnetic selection (CliniMACS)",
+      "T cell activation with anti-CD3/CD28 beads (Dynabeads) or TransAct",
+      "Lentiviral vector transduction (MOI 5-10, RetroNectin-coated plates)",
+      "Ex vivo expansion in complete media with IL-2 (100 IU/mL), 7-14 days",
+      "Bead removal (magnetic depletion) and cell harvest",
+      "Formulation in cryopreservation media (CryoStor CS10)",
+      "Quality control testing (sterility, viability, identity, potency)",
+      "Controlled-rate freezing (-1C/min to -80C, then LN2 storage)",
+      "Shipping on dry ice or vapor-phase LN2 dry shipper"
+    ],
+    "duration_days": "14-21",
+    "critical_qc": {
+      "viability": ">70%",
+      "transduction_efficiency": ">15% CAR+",
+      "sterility": "No growth at 14 days (BacT/ALERT)",
+      "endotoxin": "<3.5 EU/mL (LAL assay)",
+      "mycoplasma": "Negative (qPCR)",
+      "cell_count": ">1x10^8 CAR+ viable cells",
+      "identity": "CD3+ >95% (flow cytometry)",
+      "residual_beads": "<100 beads per 3x10^6 cells",
+      "vector_copy_number": "<5 copies/cell (qPCR)",
+      "RCL_testing": "Negative (replication-competent lentivirus)"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 (Grade C) clean room with Grade A biosafety cabinet",
+      "Closed manufacturing system preferred (CliniMACS Prodigy, Miltenyi)",
+      "Environmental monitoring (viable and non-viable particles)",
+      "Qualified personnel with aseptic technique training",
+      "Validated viral vector lot with Certificate of Analysis",
+      "Chain of identity throughout manufacturing"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "G-Rex bioreactor or WAVE bioreactor for large-scale",
+      "culture_media": "TexMACS or OpTmizer with human serum or serum replacement",
+      "maximum_culture_volume_L": 10
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 (10% DMSO, serum-free)",
+      "freezing_rate": "-1C/min controlled-rate freezer",
+      "storage_temperature": "Vapor-phase liquid nitrogen (<-150C)",
+      "thaw_protocol": "37C water bath, rapid thaw (<3 min), immediate dilution"
+    },
+    "estimated_cost_usd": "200000-500000",
+    "vein_to_vein_time_days": "21-28",
+    "approved_products": [
+      {"name": "Kymriah (tisagenlecleucel)", "company": "Novartis", "approval_year": 2017},
+      {"name": "Yescarta (axicabtagene ciloleucel)", "company": "Kite/Gilead", "approval_year": 2017},
+      {"name": "Tecartus (brexucabtagene autoleucel)", "company": "Kite/Gilead", "approval_year": 2020},
+      {"name": "Breyanzi (lisocabtagene maraleucel)", "company": "BMS/Juno", "approval_year": 2021}
+    ]
+  },
+  {
+    "protocol_name": "Autologous CAR-T Manufacturing (BCMA-targeted)",
+    "cell_source": "Patient peripheral blood (leukapheresis)",
+    "cell_type": "T cells (CD3+)",
+    "therapy_type": "autologous",
+    "target_antigen": "BCMA (B-cell maturation antigen)",
+    "indication": ["Relapsed/refractory multiple myeloma"],
+    "manufacturing_steps": [
+      "Leukapheresis collection (target: >2x10^9 CD3+ cells)",
+      "T cell enrichment via CD4+/CD8+ positive selection",
+      "Activation with anti-CD3/CD28 antibody-conjugated beads",
+      "Lentiviral or retroviral transduction with anti-BCMA CAR construct",
+      "Expansion in IL-2 supplemented media (7-10 days)",
+      "Harvest, wash, and formulation",
+      "In-process and release QC testing",
+      "Cryopreservation in DMSO-based medium"
+    ],
+    "duration_days": "10-14",
+    "critical_qc": {
+      "viability": ">70%",
+      "transduction_efficiency": ">20% CAR+",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "cell_count": ">5x10^7 CAR+ viable cells per target dose",
+      "identity": "CD3+ T cells >90%",
+      "CD4_CD8_ratio": "Monitored (not strict criterion)",
+      "potency": "Cytokine release assay (IFN-gamma) or cytotoxicity assay"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "Qualified GMP-grade lentiviral vector",
+      "Process validation with 3 consecutive successful runs",
+      "Deviation and CAPA management system"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Static culture flasks or G-Rex for higher cell yields",
+      "culture_media": "X-VIVO 15 or TexMACS with 5% human AB serum",
+      "maximum_culture_volume_L": 5
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 or 90% FBS + 10% DMSO",
+      "freezing_rate": "-1C/min to -80C, transfer to LN2 within 24h",
+      "storage_temperature": "<-150C (vapor-phase LN2)",
+      "thaw_protocol": "37C water bath, dilute immediately in warm saline + albumin"
+    },
+    "estimated_cost_usd": "300000-500000",
+    "vein_to_vein_time_days": "28-35",
+    "approved_products": [
+      {"name": "Abecma (idecabtagene vicleucel)", "company": "BMS/bluebird bio", "approval_year": 2021},
+      {"name": "Carvykti (ciltacabtagene autoleucel)", "company": "Janssen/Legend", "approval_year": 2022}
+    ]
+  },
+  {
+    "protocol_name": "Allogeneic CAR-T Manufacturing (Gene-edited, Off-the-shelf)",
+    "cell_source": "Healthy donor peripheral blood or cord blood",
+    "cell_type": "T cells (gene-edited, TCR-knockout)",
+    "therapy_type": "allogeneic",
+    "target_antigen": "CD19 or CD123 (programmable)",
+    "indication": ["B-ALL", "AML", "DLBCL"],
+    "manufacturing_steps": [
+      "Healthy donor leukapheresis or cord blood unit procurement",
+      "T cell isolation (CD3+ selection)",
+      "Activation with anti-CD3/CD28 reagent",
+      "Gene editing: TALEN or CRISPR-Cas9 knockout of TRAC (TCRalpha) and CD52",
+      "CAR transgene delivery via lentiviral vector or AAV",
+      "Anti-TCRalphabeta magnetic depletion to remove non-edited cells",
+      "Expansion in IL-2/IL-7/IL-15 cytokine cocktail (10-14 days)",
+      "Harvest, formulation, and fill-finish",
+      "Extensive QC including TCR-negative purity",
+      "Cryopreservation for inventory banking"
+    ],
+    "duration_days": "14-21",
+    "critical_qc": {
+      "viability": ">70%",
+      "CAR_expression": ">30% CAR+",
+      "TCR_negative_purity": ">99% TCRalphabeta-negative",
+      "CD52_knockout": ">90% CD52-negative",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "off_target_editing": "<1% at predicted off-target sites (GUIDE-seq)",
+      "karyotype": "Normal (G-banding or SKY)",
+      "translocation_screening": "ddPCR for known translocation sites"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room with Grade A laminar flow",
+      "Gene editing reagent GMP qualification",
+      "Off-target analysis validated assay",
+      "Donor eligibility and infectious disease testing (FDA 21 CFR 1271)",
+      "Large-scale banking and inventory management"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "WAVE bioreactor (Xuri) or Cocoon (Lonza) automated platform",
+      "culture_media": "CTS OpTmizer (Thermo Fisher) serum-free",
+      "batch_size": "100-500 doses per manufacturing lot",
+      "maximum_culture_volume_L": 25
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 (serum-free, defined composition)",
+      "freezing_rate": "Controlled-rate freezer, -1C/min",
+      "storage_temperature": "Vapor-phase LN2 (<-150C)",
+      "thaw_protocol": "37C water bath, rapid thaw, saline dilution"
+    },
+    "estimated_cost_usd": "50000-150000 per dose (amortized)",
+    "vein_to_vein_time_days": "1-5 (off-the-shelf, from inventory)",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "UCART19", "company": "Cellectis/Servier", "phase": "Phase I"},
+      {"name": "ALLO-501A", "company": "Allogene", "phase": "Phase I/II"},
+      {"name": "CTX110", "company": "CRISPR Therapeutics", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "Expanded NK Cell Therapy",
+    "cell_source": "Peripheral blood (autologous or allogeneic donor)",
+    "cell_type": "Natural Killer (NK) cells (CD56+CD3-)",
+    "therapy_type": "autologous or allogeneic",
+    "target_antigen": "Innate cytotoxicity receptors (NKG2D, NKp46, NKp30, CD16)",
+    "indication": ["AML", "MDS", "Solid tumors (ovarian, liver)", "Post-HSCT relapse prevention"],
+    "manufacturing_steps": [
+      "Leukapheresis or unstimulated blood collection",
+      "NK cell isolation via CD3 depletion + CD56 enrichment (CliniMACS)",
+      "Activation with irradiated feeder cells (K562-mbIL21-4-1BBL) or cytokine cocktail",
+      "Expansion in RPMI-1640 or SCGM + 10% human AB serum + IL-2 (500 IU/mL)",
+      "14-21 day expansion (expected 500-5000 fold)",
+      "Feeder cell depletion and harvest",
+      "Formulation in infusion-ready buffer (saline + 5% HSA)",
+      "Release testing (phenotype, cytotoxicity, sterility)",
+      "Fresh infusion (preferred) or cryopreservation"
+    ],
+    "duration_days": "14-21",
+    "critical_qc": {
+      "viability": ">80%",
+      "NK_purity": ">90% CD56+CD3- (flow cytometry)",
+      "T_cell_contamination": "<5% CD3+",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/kg body weight",
+      "mycoplasma": "Negative",
+      "cytotoxicity": ">30% killing of K562 at 10:1 E:T ratio",
+      "residual_feeder_cells": "<0.1% (irradiation verification)"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "Irradiated feeder cell master cell bank (validated irradiation dose)",
+      "Closed or functionally closed culture system",
+      "IL-2 GMP-grade cytokine"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "G-Rex 100M or WAVE bioreactor",
+      "culture_media": "NK MACS medium (Miltenyi) or CellGro SCGM",
+      "target_cell_number": ">1x10^9 NK cells per dose",
+      "maximum_culture_volume_L": 10
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 or 90% autologous plasma + 10% DMSO",
+      "freezing_rate": "-1C/min controlled-rate",
+      "storage_temperature": "Vapor-phase LN2",
+      "thaw_protocol": "37C water bath; note: cryopreservation reduces NK cytotoxicity by 20-40%"
+    },
+    "estimated_cost_usd": "50000-150000",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "FATE-NK100", "company": "Fate Therapeutics", "phase": "Phase I"},
+      {"name": "CYNK-001", "company": "Celularity", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "CAR-NK Cell Therapy",
+    "cell_source": "Cord blood-derived NK cells or NK-92 cell line",
+    "cell_type": "CAR-engineered Natural Killer cells",
+    "therapy_type": "allogeneic",
+    "target_antigen": "CD19, HER2, or other tumor-associated antigens",
+    "indication": ["B-cell lymphoma", "CLL", "HER2+ solid tumors"],
+    "manufacturing_steps": [
+      "Cord blood unit thaw and NK cell isolation (CD56+CD3- selection)",
+      "Pre-activation with IL-12/IL-15/IL-18 cytokine cocktail (16h)",
+      "Retroviral or non-viral (mRNA electroporation/sleeping beauty) CAR transduction",
+      "Expansion on irradiated K562-mbIL21 feeder cells + IL-2 (200 IU/mL)",
+      "14-day expansion culture with media exchange every 2-3 days",
+      "Harvest, wash in PBS, and formulation",
+      "Release QC testing",
+      "Fresh infusion preferred; cryopreservation optional"
+    ],
+    "duration_days": "14-17",
+    "critical_qc": {
+      "viability": ">80%",
+      "CAR_expression": ">60% CAR+ (for mRNA) or >30% (for viral)",
+      "NK_purity": ">90% CD56+CD3-",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/mL",
+      "mycoplasma": "Negative",
+      "cytotoxicity": ">50% specific lysis of target cells at 5:1 E:T",
+      "residual_feeder_cells": "Undetectable by flow cytometry"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "Qualified cord blood bank source",
+      "Validated retroviral or non-viral delivery system",
+      "GMP-grade cytokines and media"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "G-Rex or static flask culture",
+      "culture_media": "RPMI-1640 + 10% FBS or serum-free NK medium",
+      "target_cell_number": ">1x10^8 CAR-NK cells per dose",
+      "maximum_culture_volume_L": 5
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS5 or CS10",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; post-thaw rest 2h in IL-2 media recommended"
+    },
+    "estimated_cost_usd": "30000-100000",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "Anti-CD19 CAR-NK (MD Anderson)", "company": "MD Anderson/Takeda", "phase": "Phase I/II"},
+      {"name": "NKX101 (NKG2D CAR-NK)", "company": "Nkarta", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "TIL (Tumor-Infiltrating Lymphocyte) Therapy",
+    "cell_source": "Patient tumor resection specimen",
+    "cell_type": "Tumor-infiltrating lymphocytes (CD3+CD8+ enriched)",
+    "therapy_type": "autologous",
+    "target_antigen": "Tumor neoantigens (polyclonal, patient-specific)",
+    "indication": ["Metastatic melanoma", "NSCLC", "Cervical cancer", "Head and neck SCC"],
+    "manufacturing_steps": [
+      "Tumor resection and transport in cold media (<24h)",
+      "Tumor fragmentation into 1-3mm fragments (24-48 fragments)",
+      "Initial outgrowth culture: fragments in IL-2 (6000 IU/mL) for 2-4 weeks",
+      "TIL harvest from individual fragment cultures",
+      "Optional: tumor-reactivity screening (co-culture with autologous tumor)",
+      "Rapid Expansion Protocol (REP): anti-CD3 (OKT3) + irradiated allogeneic PBMC feeders + IL-2",
+      "14-day REP expansion (expected 1000-3000 fold)",
+      "Harvest (target >5x10^10 cells), wash, formulation",
+      "Release QC testing",
+      "Fresh infusion following lymphodepleting chemotherapy (Cy/Flu)"
+    ],
+    "duration_days": "28-42 (pre-REP) + 14 (REP) = 42-56 total",
+    "critical_qc": {
+      "viability": ">70%",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/mL",
+      "mycoplasma": "Negative",
+      "cell_count": ">1x10^10 viable cells (typical dose: 2-15x10^10)",
+      "identity": ">95% CD3+",
+      "CD8_enrichment": "Monitored (CD8+ >50% preferred)",
+      "tumor_reactivity": "IFN-gamma ELISPOT or 4-1BB upregulation (optional selection)",
+      "gram_stain": "No organisms (rapid release)"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room with Grade A BSC",
+      "Irradiated allogeneic PBMC feeder cell bank",
+      "Large-scale culture capacity (multiple T-175 flasks or WAVE bioreactor)",
+      "Lymphodepleting chemotherapy coordination with clinical team",
+      "Tumor procurement SOP with cold chain validation"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "G-Rex 100 or WAVE bioreactor for REP phase",
+      "culture_media": "RPMI-1640 + 10% human AB serum + IL-2 (3000-6000 IU/mL)",
+      "target_cell_number": ">5x10^10 viable cells",
+      "maximum_culture_volume_L": 20
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 or PlasmaLyte + 10% DMSO + 5% HSA",
+      "freezing_rate": "Controlled-rate freezer, -1C/min",
+      "storage_temperature": "Vapor-phase LN2",
+      "thaw_protocol": "37C rapid thaw; infuse within 30 minutes of thaw"
+    },
+    "estimated_cost_usd": "100000-200000",
+    "vein_to_vein_time_days": "35-56",
+    "approved_products": [
+      {"name": "Amtagvi (lifileucel)", "company": "Iovance Biotherapeutics", "approval_year": 2024}
+    ]
+  },
+  {
+    "protocol_name": "TCR-T Cell Therapy (TCR-engineered T cells)",
+    "cell_source": "Patient peripheral blood (leukapheresis)",
+    "cell_type": "TCR-engineered T cells",
+    "therapy_type": "autologous",
+    "target_antigen": "HLA-A*02:01 restricted peptide-MHC (e.g., NY-ESO-1, MAGE-A4, AFP)",
+    "indication": ["Synovial sarcoma", "Myxoid liposarcoma", "NSCLC", "Hepatocellular carcinoma"],
+    "manufacturing_steps": [
+      "Patient HLA typing (HLA-A*02:01 confirmation required)",
+      "Leukapheresis collection",
+      "T cell isolation and activation (anti-CD3/CD28)",
+      "Lentiviral transduction with optimized TCR construct (includes murine constant region swap)",
+      "Ex vivo expansion (7-10 days) in IL-2 or IL-7/IL-15",
+      "Optional: endogenous TCR knockout (CRISPR) to prevent mispairing",
+      "Harvest, formulation, and cryopreservation",
+      "Release QC testing including TCR expression and multimer binding"
+    ],
+    "duration_days": "10-14",
+    "critical_qc": {
+      "viability": ">70%",
+      "TCR_expression": ">30% tetramer/multimer+ (flow cytometry)",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "cell_count": ">1x10^9 transduced viable cells",
+      "identity": "CD3+ >95%, CD8+ monitored",
+      "vector_copy_number": "<5 copies/cell",
+      "potency": "IFN-gamma release upon peptide-pulsed target stimulation"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "Patient HLA typing as eligibility criterion",
+      "Validated TCR construct with minimized mispairing risk",
+      "Immunogenicity assessment for murine sequences"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Static flasks or G-Rex bioreactor",
+      "culture_media": "X-VIVO 15 + 5% human AB serum",
+      "maximum_culture_volume_L": 5
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C water bath, immediate saline dilution"
+    },
+    "estimated_cost_usd": "200000-400000",
+    "approved_products": [
+      {"name": "Tecelra (afamitresgene autoleucel)", "company": "Adaptimmune", "approval_year": 2024}
+    ],
+    "clinical_stage_examples": [
+      {"name": "ADP-A2M4 (MAGE-A4 TCR-T)", "company": "Adaptimmune", "phase": "Phase II"},
+      {"name": "KITE-439 (HPV16 E7 TCR-T)", "company": "Kite/Gilead", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "iPSC-derived Cell Therapy (iNK or iT)",
+    "cell_source": "Master iPSC cell bank (single donor-derived)",
+    "cell_type": "iPSC-derived NK cells (iNK) or iPSC-derived T cells (iT)",
+    "therapy_type": "allogeneic (off-the-shelf)",
+    "target_antigen": "Programmable (CAR or endogenous)",
+    "indication": ["AML", "B-cell malignancies", "Solid tumors"],
+    "manufacturing_steps": [
+      "iPSC master cell bank thaw and expansion on vitronectin-coated plates",
+      "Embryoid body (EB) formation or monolayer differentiation",
+      "Hematopoietic differentiation: mesoderm induction (BMP4, VEGF, bFGF)",
+      "Hemogenic endothelium specification (SCF, FLT3L, TPO)",
+      "Endothelial-to-hematopoietic transition (EHT)",
+      "NK or T cell lineage commitment (IL-7, IL-15, Notch ligand for T; IL-15, IL-3 for NK)",
+      "Optional: CAR transduction at iPSC stage or final effector stage",
+      "Expansion on feeder cells or feeder-free with cytokines (14-28 days)",
+      "Harvest, formulation, and cryopreservation",
+      "Extensive release testing including pluripotency residual, karyotype"
+    ],
+    "duration_days": "35-56 (from iPSC thaw to final product)",
+    "critical_qc": {
+      "viability": ">80%",
+      "cell_identity": ">90% CD56+CD3- (for iNK) or >80% CD3+ (for iT)",
+      "residual_iPSC": "Undetectable (<1 in 10^6 by Oct4/TRA-1-60 flow or qPCR)",
+      "karyotype": "Normal (G-banding, 20 metaphases)",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "tumorigenicity": "Soft agar colony formation assay (negative)",
+      "cytotoxicity": ">40% killing of target cells at 5:1 E:T"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room with dedicated iPSC suite",
+      "Validated iPSC master cell bank (fully characterized, SNP array, WGS)",
+      "Feeder-free, xeno-free culture system",
+      "Tumorigenicity testing protocol (in vivo and in vitro)",
+      "Extended karyotype stability data"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Stirred-tank bioreactor (Ambr 250, DASbox) for iPSC, G-Rex for effector",
+      "culture_media": "StemFlex/mTeSR Plus (iPSC), StemSpan (hematopoietic), NK MACS (final)",
+      "batch_size": ">1000 doses per differentiation lot",
+      "maximum_culture_volume_L": 50
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 (effector cells) or mFreSR (iPSC bank)",
+      "freezing_rate": "-1C/min controlled-rate",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw, immediate dilution in pre-warmed media"
+    },
+    "estimated_cost_usd": "20000-80000 per dose (amortized at scale)",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "FT516 (iPSC-NK + hnCD16)", "company": "Fate Therapeutics", "phase": "Phase I"},
+      {"name": "FT819 (iPSC-CAR-T)", "company": "Fate Therapeutics", "phase": "Phase I"},
+      {"name": "CNTY-101 (iPSC-CAR-NK)", "company": "Century Therapeutics", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "MSC (Mesenchymal Stem/Stromal Cell) Therapy",
+    "cell_source": "Bone marrow aspirate, adipose tissue, or umbilical cord (Wharton's jelly)",
+    "cell_type": "Mesenchymal stem/stromal cells (MSCs)",
+    "therapy_type": "Autologous or allogeneic",
+    "target_antigen": "N/A (immunomodulatory, paracrine mechanism)",
+    "indication": ["Graft-versus-host disease (GvHD)", "Crohn's disease (perianal fistula)", "Osteoarthritis", "Acute respiratory distress syndrome", "Spinal cord injury"],
+    "manufacturing_steps": [
+      "Tissue procurement (bone marrow aspiration or adipose liposuction or cord tissue)",
+      "Cell isolation: density gradient centrifugation (Ficoll) or enzymatic digestion (collagenase for adipose/cord)",
+      "Plastic adherence selection in standard culture flasks",
+      "Expansion in DMEM/F12 or alpha-MEM + 10% FBS or platelet lysate (PLT)",
+      "Passage 2-5 expansion (doubling time ~24-48h)",
+      "Harvest at passage 3-5 (before senescence, PDL <20)",
+      "Formulation in saline + 5% HSA or Ringer's lactate",
+      "Release QC testing (identity, potency, sterility, karyotype)",
+      "Cryopreservation or fresh infusion (within 24h)"
+    ],
+    "duration_days": "14-28 (culture expansion)",
+    "critical_qc": {
+      "viability": ">80% (fresh) or >70% (post-thaw)",
+      "identity_positive": "CD73+ >95%, CD90+ >95%, CD105+ >95%",
+      "identity_negative": "CD45- <2%, CD34- <2%, CD14- <2%, HLA-DR- <2%",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "karyotype": "Normal (every 5 passages)",
+      "potency": "IDO expression upon IFN-gamma stimulation or T cell suppression assay",
+      "tri_lineage_differentiation": "Adipogenic, osteogenic, chondrogenic differentiation confirmed"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "Serum-free or platelet lysate-based media preferred for regulatory",
+      "Population doubling tracking to ensure non-senescent cells",
+      "Donor eligibility screening (allogeneic)",
+      "ISCT minimal criteria compliance"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Multi-layer flasks (CellSTACK), microcarrier-based stirred tank bioreactor, or hollow fiber bioreactor (Quantum)",
+      "culture_media": "StemMACS MSC Expansion Media or PLTMax platelet lysate-supplemented",
+      "target_cell_number": "1-2x10^6 cells/kg body weight per dose",
+      "maximum_culture_volume_L": 20
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 or 90% FBS + 10% DMSO or serum-free alternatives",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; note: fresh MSCs may have better potency than thawed"
+    },
+    "estimated_cost_usd": "10000-50000",
+    "approved_products": [
+      {"name": "Alofisel/Darvadstrocel", "company": "Takeda/TiGenix", "approval_year": 2018},
+      {"name": "Temcell/Prochymal (remestemcel-L)", "company": "Mesoblast", "approval_year": 2015},
+      {"name": "Stemirac", "company": "Nipro", "approval_year": 2018}
+    ]
+  },
+  {
+    "protocol_name": "Dendritic Cell (DC) Vaccine Manufacturing",
+    "cell_source": "Patient peripheral blood (leukapheresis) - monocyte-derived",
+    "cell_type": "Monocyte-derived dendritic cells (moDC)",
+    "therapy_type": "autologous",
+    "target_antigen": "Tumor-associated antigens (loaded ex vivo)",
+    "indication": ["Metastatic castration-resistant prostate cancer", "Melanoma", "Glioblastoma", "Renal cell carcinoma"],
+    "manufacturing_steps": [
+      "Leukapheresis collection (target >2x10^9 monocytes)",
+      "Monocyte isolation via plastic adherence or CD14+ magnetic selection (CliniMACS)",
+      "Monocyte-to-DC differentiation: GM-CSF (800 IU/mL) + IL-4 (500 IU/mL), 5-7 days",
+      "Antigen loading: tumor lysate, peptide pulsing, mRNA electroporation, or tumor cell fusion",
+      "DC maturation: cytokine cocktail (TNF-alpha + IL-1beta + IL-6 + PGE2) or TLR agonists (poly I:C, R848)",
+      "24-48h maturation period",
+      "Harvest mature DCs, wash, and formulate",
+      "Release QC (maturation markers, antigen presentation, viability)",
+      "Fresh administration (intradermal/intranodal) or cryopreservation for multiple doses"
+    ],
+    "duration_days": "7-10 per manufacturing cycle",
+    "critical_qc": {
+      "viability": ">80%",
+      "DC_purity": ">80% CD11c+ HLA-DR+",
+      "maturation_markers": "CD80+ >70%, CD83+ >50%, CD86+ >70%, CCR7+ >50%",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/mL",
+      "mycoplasma": "Negative",
+      "IL12_production": ">500 pg/mL IL-12p70 upon CD40L stimulation",
+      "antigen_loading": "Confirmed by intracellular staining or functional T cell assay"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "GMP-grade cytokines (GM-CSF, IL-4, maturation cocktail)",
+      "Validated antigen preparation (GMP-grade peptides or tumor lysate)",
+      "Multiple dose manufacturing from single leukapheresis"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Cell factories, culture bags, or CliniMACS Prodigy automated",
+      "culture_media": "CellGro DC medium (CellGenix) serum-free",
+      "target_cell_number": "1-5x10^7 mature DCs per dose, 6-12 doses per patient",
+      "maximum_culture_volume_L": 2
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 or 10% DMSO in autologous plasma",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; administer within 1h; pre-thaw viability critical"
+    },
+    "estimated_cost_usd": "50000-100000 (full treatment course)",
+    "approved_products": [
+      {"name": "Sipuleucel-T (Provenge)", "company": "Dendreon", "approval_year": 2010}
+    ]
+  },
+  {
+    "protocol_name": "Regulatory T Cell (Treg) Therapy",
+    "cell_source": "Patient or donor peripheral blood (leukapheresis)",
+    "cell_type": "CD4+CD25+CD127low Regulatory T cells",
+    "therapy_type": "autologous or allogeneic",
+    "target_antigen": "N/A (immunosuppressive mechanism)",
+    "indication": ["GvHD prevention post-HSCT", "Type 1 diabetes", "Organ transplant tolerance", "Autoimmune diseases (SLE, RA)"],
+    "manufacturing_steps": [
+      "Leukapheresis collection",
+      "Treg isolation: CD4+ enrichment followed by CD25+ positive selection (CliniMACS)",
+      "Optional: CD127low sorting for higher purity (FACS, limited throughput)",
+      "Activation with anti-CD3/CD28 beads + rapamycin (100 nM) to maintain Treg phenotype",
+      "Expansion in IL-2 (high dose, 1000 IU/mL) for 14-21 days",
+      "Rapamycin withdrawal at day 9-12 for final expansion burst",
+      "Harvest, bead removal, formulation",
+      "Release QC (FOXP3 expression, suppression assay, purity)",
+      "Fresh infusion preferred or cryopreservation"
+    ],
+    "duration_days": "14-21",
+    "critical_qc": {
+      "viability": ">80%",
+      "Treg_purity": ">60% CD4+CD25+FOXP3+ (intracellular staining)",
+      "CD127_negative": ">70% CD127low/-",
+      "Tconv_contamination": "<20% FOXP3-negative CD4+ T cells",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "suppression_assay": ">50% suppression of responder T cell proliferation at 1:1 ratio",
+      "demethylation": "TSDR demethylation >50% (stable Treg lineage marker)"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "Rapamycin GMP-grade or compounding pharmacy preparation",
+      "Validated suppression assay as potency test",
+      "FACS sorting capability (if CD127low sort needed)",
+      "Treg stability monitoring (FOXP3-TSDR methylation)"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "G-Rex bioreactor or culture bags",
+      "culture_media": "TexMACS + 5% human AB serum + IL-2 + rapamycin",
+      "target_cell_number": "1-10x10^6 Tregs/kg body weight",
+      "maximum_culture_volume_L": 5
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; rest 2h in IL-2 media to recover suppressive function"
+    },
+    "estimated_cost_usd": "50000-150000",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "TR004 (polyclonal Tregs)", "company": "TRACT/UCSF", "phase": "Phase I/II"},
+      {"name": "Sangamo Treg (CAR-Treg)", "company": "Sangamo/Sanofi", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "Gamma-Delta T Cell Therapy",
+    "cell_source": "Peripheral blood (autologous or allogeneic)",
+    "cell_type": "Vgamma9Vdelta2 T cells",
+    "therapy_type": "autologous or allogeneic",
+    "target_antigen": "Phosphoantigens (isopentenyl pyrophosphate pathway), NKG2D ligands, BTN3A1",
+    "indication": ["AML", "Multiple myeloma", "Renal cell carcinoma", "Hepatocellular carcinoma"],
+    "manufacturing_steps": [
+      "Leukapheresis or peripheral blood collection (50-100 mL)",
+      "PBMC isolation by density gradient centrifugation",
+      "Selective expansion with zoledronic acid (5 muM) or phosphoantigen (HMBPP/BrHPP) + IL-2 (1000 IU/mL)",
+      "14-day culture with IL-2 supplementation every 2-3 days",
+      "Expected expansion: 100-1000 fold Vgamma9Vdelta2 enrichment",
+      "Harvest and wash (no further purification needed if >80% gammadelta)",
+      "Optional: alphabeta T cell depletion if purity insufficient",
+      "Formulation and release testing",
+      "Fresh infusion or cryopreservation"
+    ],
+    "duration_days": "14",
+    "critical_qc": {
+      "viability": ">80%",
+      "gammadelta_purity": ">80% Vgamma9Vdelta2+ (anti-Vdelta2 antibody, flow cytometry)",
+      "alphabeta_contamination": "<10% alphabetaTCR+CD3+ cells",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/mL",
+      "mycoplasma": "Negative",
+      "cytotoxicity": ">30% lysis of Daudi cells at 10:1 E:T ratio",
+      "cell_count": ">1x10^9 viable gammadelta T cells per dose"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "GMP-grade zoledronic acid (Zometa) or synthetic phosphoantigen",
+      "IL-2 GMP-grade",
+      "Simple manufacturing amenable to decentralized production"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Culture bags (VueLife, OriGen) or G-Rex",
+      "culture_media": "RPMI-1640 or OpTmizer + 10% FBS or human serum",
+      "target_cell_number": ">1x10^9 cells per dose",
+      "maximum_culture_volume_L": 10
+    },
+    "cryopreservation": {
+      "medium": "90% FBS + 10% DMSO or CryoStor CS10",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; functional recovery better than conventional T cells post-thaw"
+    },
+    "estimated_cost_usd": "30000-80000",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "INB-100 (haploidentical gammadelta T)", "company": "Incysus/IN8bio", "phase": "Phase I"},
+      {"name": "ADI-001 (allogeneic gammadelta CAR-T)", "company": "Adicet Bio/Regeneron", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "CAR-Macrophage (CAR-M) Therapy",
+    "cell_source": "Patient peripheral blood monocytes (leukapheresis) or iPSC-derived macrophages",
+    "cell_type": "CAR-engineered macrophages",
+    "therapy_type": "autologous",
+    "target_antigen": "HER2, mesothelin, or other solid tumor antigens",
+    "indication": ["HER2+ solid tumors", "Ovarian cancer", "Mesothelioma", "Peritoneal carcinomatosis"],
+    "manufacturing_steps": [
+      "Leukapheresis collection",
+      "Monocyte isolation via elutriation or CD14+ magnetic selection",
+      "Monocyte-to-macrophage differentiation: M-CSF (50 ng/mL) for 5-7 days",
+      "Adenoviral vector (Ad5f35) transduction of CAR construct (chimeric antigen receptor with CD3zeta intracellular domain)",
+      "M1 polarization confirmation (pro-inflammatory phenotype)",
+      "24-48h post-transduction culture",
+      "Harvest, formulation in saline + 2% HSA",
+      "Release QC testing",
+      "Fresh intratumoral or intraperitoneal administration"
+    ],
+    "duration_days": "7-10",
+    "critical_qc": {
+      "viability": ">80%",
+      "CAR_expression": ">50% CAR+ (flow cytometry or anti-scFv staining)",
+      "macrophage_identity": ">90% CD14+CD68+",
+      "M1_polarization": "CD80+CD86+ >60%, iNOS+, IL-12 production confirmed",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/mL",
+      "mycoplasma": "Negative",
+      "phagocytosis_assay": ">40% phagocytosis of CAR-target+ tumor cells",
+      "adenoviral_clearance": "Replication-incompetent confirmed"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room (BSL-2 for adenoviral handling)",
+      "Adenoviral vector GMP lot (replication-deficient Ad5f35)",
+      "M1 macrophage polarization validation",
+      "Phagocytosis-based potency assay",
+      "Local administration capability (interventional radiology for IP delivery)"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Limited expansion (macrophages are terminally differentiated); focus on efficient monocyte harvest",
+      "culture_media": "X-VIVO 15 or RPMI + 10% FBS + M-CSF",
+      "target_cell_number": "5x10^8 to 1x10^9 CAR-M per dose",
+      "maximum_culture_volume_L": 5
+    },
+    "cryopreservation": {
+      "medium": "Not recommended; fresh administration preferred",
+      "freezing_rate": "N/A",
+      "storage_temperature": "2-8C for up to 24h transport",
+      "thaw_protocol": "N/A (fresh product)"
+    },
+    "estimated_cost_usd": "100000-300000",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "CT-0508 (anti-HER2 CAR-M)", "company": "Carisma Therapeutics", "phase": "Phase I"}
+    ]
+  },
+  {
+    "protocol_name": "Virus-Specific T Cells (VST)",
+    "cell_source": "Donor or patient peripheral blood (60-120 mL, no leukapheresis required)",
+    "cell_type": "Multi-virus-specific T cells (CMV, EBV, Adenovirus, BKV, HHV6)",
+    "therapy_type": "Autologous or third-party allogeneic (partially HLA-matched)",
+    "target_antigen": "Viral peptide epitopes (CMV-pp65, EBV-LMP1/2, EBNA1, Adeno-Hexon/Penton)",
+    "indication": ["Post-HSCT viral reactivation", "Post-SOT viral infection", "EBV-associated PTLD", "Progressive multifocal leukoencephalopathy (JC virus)"],
+    "manufacturing_steps": [
+      "Blood collection (60-120 mL) from seropositive donor or patient",
+      "PBMC isolation by density gradient",
+      "Peptide library stimulation: overlapping peptide pools (pepmixes) for target viruses",
+      "Culture in IL-4 (400 IU/mL) + IL-7 (10 ng/mL) for T cell expansion",
+      "Re-stimulation with peptide-pulsed autologous PBMCs on day 9-10",
+      "Culture for total 10-14 days",
+      "Harvest (no purification step needed)",
+      "Release QC testing (virus specificity by IFN-gamma ELISPOT, phenotype)",
+      "Fresh infusion or cryopreservation for third-party banking"
+    ],
+    "duration_days": "10-14",
+    "critical_qc": {
+      "viability": ">70%",
+      "virus_specificity": ">20 spots/2x10^5 cells per virus by IFN-gamma ELISPOT",
+      "CD3_purity": ">80% CD3+",
+      "alloreactivity": "<10% killing of recipient PHA blasts (for allogeneic, optional)",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/mL",
+      "mycoplasma": "Negative",
+      "cell_count": ">5x10^6 virus-specific T cells per dose (2x10^7 cells/m2)"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "GMP-grade peptide libraries (JPT PepMix or custom synthesis)",
+      "Third-party donor bank with HLA-typed inventory",
+      "Minimal infrastructure needed (simple culture, no vector or gene editing)"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "24-well plates or G-Rex 10",
+      "culture_media": "RPMI-1640 + 10% FBS + cytokines (minimal reagent cost)",
+      "target_cell_number": "2x10^7 cells/m2 body surface area",
+      "maximum_culture_volume_L": 1
+    },
+    "cryopreservation": {
+      "medium": "90% FBS + 10% DMSO or CryoStor CS10",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; post-thaw viability >60% acceptable for VST"
+    },
+    "estimated_cost_usd": "10000-30000 per dose",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "Viralym-M (multi-VST)", "company": "AlloVir/Baylor", "phase": "Phase II"},
+      {"name": "Tabelecleucel (EBV-specific)", "company": "Atara Biotherapeutics", "phase": "Phase III"}
+    ]
+  },
+  {
+    "protocol_name": "Hematopoietic Stem Cell Gene Therapy (ex vivo)",
+    "cell_source": "Patient bone marrow or mobilized peripheral blood (G-CSF + plerixafor)",
+    "cell_type": "CD34+ hematopoietic stem/progenitor cells (HSPCs)",
+    "therapy_type": "autologous (gene-corrected)",
+    "target_antigen": "N/A (gene replacement therapy)",
+    "indication": ["Sickle cell disease", "Beta-thalassemia", "Severe combined immunodeficiency (SCID)", "Adrenoleukodystrophy (ALD)", "Metachromatic leukodystrophy (MLD)"],
+    "manufacturing_steps": [
+      "Patient HSPC mobilization: G-CSF (10 ug/kg x 4 days) + plerixafor (0.24 mg/kg day 4)",
+      "Leukapheresis collection (target >5x10^6 CD34+ cells/kg)",
+      "CD34+ positive selection via CliniMACS",
+      "Pre-stimulation in StemSpan SFEM + SCF + TPO + FLT3L + IL-3 (24-48h)",
+      "Lentiviral transduction at MOI 50-100 (RetroNectin or spinoculation) or CRISPR editing",
+      "Post-transduction culture (12-24h)",
+      "Harvest, wash, formulate in infusion buffer",
+      "In-process QC (CD34+, VCN, colony-forming assay)",
+      "Fresh infusion following myeloablative conditioning (busulfan or treosulfan)",
+      "Optional: cryopreservation of backup portion"
+    ],
+    "duration_days": "3-5 (cell processing) + conditioning",
+    "critical_qc": {
+      "viability": ">70%",
+      "CD34_purity": ">50% CD34+ (typical 70-95%)",
+      "vector_copy_number": "0.3-3 copies/cell (target range for safety and efficacy)",
+      "colony_forming_assay": ">50% of untransduced control CFU",
+      "sterility": "No growth at 14 days (concurrent release may be used)",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "RCL_testing": "Negative (replication-competent lentivirus, may be retrospective)",
+      "cell_dose": ">2x10^6 CD34+ cells/kg body weight",
+      "insertion_site_analysis": "LAMS or nrLAM-PCR (lot release or post-treatment follow-up)"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room with BSL-2 containment",
+      "GMP-grade lentiviral vector (self-inactivating, SIN design)",
+      "Myeloablative conditioning regimen coordination",
+      "Long-term follow-up protocol (15 years, FDA requirement for gene therapy)",
+      "Integration site analysis capability"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Standard culture plates/bags; no extensive expansion (preserve stemness)",
+      "culture_media": "StemSpan SFEM II + CC110 cytokine cocktail",
+      "target_cell_number": ">3x10^6 CD34+ cells/kg (minimum 2x10^6/kg)",
+      "maximum_culture_volume_L": 2
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS5 or 50% HSA + 10% DMSO in dextran saline",
+      "freezing_rate": "-1C/min or -2C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; infuse within 15 minutes (fragile HSPCs)"
+    },
+    "estimated_cost_usd": "500000-3000000",
+    "approved_products": [
+      {"name": "Casgevy (exagamglogene autotemcel)", "company": "Vertex/CRISPR Therapeutics", "approval_year": 2023},
+      {"name": "Lyfgenia (lovotibeglogene autotemcel)", "company": "bluebird bio", "approval_year": 2023},
+      {"name": "Zynteglo (betibeglogene autotemcel)", "company": "bluebird bio", "approval_year": 2022},
+      {"name": "Strimvelis (autologous CD34+ cells, gammaretroviral)", "company": "Orchard/GSK", "approval_year": 2016},
+      {"name": "Libmeldy (atidarsagene autotemcel)", "company": "Orchard", "approval_year": 2020},
+      {"name": "Skysona (elivaldogene autotemcel)", "company": "bluebird bio", "approval_year": 2022}
+    ]
+  },
+  {
+    "protocol_name": "NK Cells from Cord Blood",
+    "cell_source": "Cryopreserved cord blood unit (single unit, partial or whole)",
+    "cell_type": "Cord blood-derived NK cells (CB-NK, CD56+CD3-)",
+    "therapy_type": "allogeneic",
+    "target_antigen": "Innate cytotoxicity receptors + optional CAR",
+    "indication": ["AML", "MDS", "CLL", "Multiple myeloma", "COVID-19 (investigational)"],
+    "manufacturing_steps": [
+      "Cord blood unit thaw (validated thaw protocol, dextran-albumin wash)",
+      "Mononuclear cell isolation via Ficoll or direct CD56+/CD3- selection",
+      "NK cell enrichment: CD3 depletion followed by CD56 positive selection",
+      "Activation and expansion on irradiated K562-mbIL21 feeder cells (100 Gy irradiation)",
+      "Culture in RPMI-1640 + 10% FBS + IL-2 (200 IU/mL), 14-21 days",
+      "Re-stimulation with fresh feeders on day 7",
+      "Expected expansion: 1000-10000 fold",
+      "Harvest, feeder cell depletion verification, formulation",
+      "Release QC testing",
+      "Fresh infusion (optimal) or cryopreservation"
+    ],
+    "duration_days": "14-21",
+    "critical_qc": {
+      "viability": ">80%",
+      "NK_purity": ">90% CD56+CD3-",
+      "T_cell_contamination": "<1% CD3+ (critical for allogeneic safety)",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<5 EU/mL",
+      "mycoplasma": "Negative",
+      "cytotoxicity": ">50% lysis of K562 at 10:1 E:T ratio",
+      "residual_feeder_cells": "Undetectable (<0.01%)",
+      "cell_count": ">1x10^9 viable NK cells per dose"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room",
+      "Qualified cord blood bank (FACT/AABB accredited)",
+      "Validated K562-mbIL21 feeder cell bank (irradiation-verified)",
+      "HLA typing for donor-recipient matching (KIR-ligand mismatch preferred)"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "G-Rex 100M or WAVE bioreactor",
+      "culture_media": "RPMI-1640 + 10% FBS or serum-free NK expansion media",
+      "target_cell_number": ">1x10^9 NK cells per dose",
+      "maximum_culture_volume_L": 10
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 or 90% FBS + 10% DMSO",
+      "freezing_rate": "-1C/min",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw; NK cell function partially reduced after freeze-thaw (use fresh if possible)"
+    },
+    "estimated_cost_usd": "30000-80000",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "CB-NK (MD Anderson protocol)", "company": "MD Anderson Cancer Center", "phase": "Phase I/II"},
+      {"name": "CYNK-001 (cord blood NK)", "company": "Celularity", "phase": "Phase I/II"}
+    ]
+  },
+  {
+    "protocol_name": "CAR-NK from iPSC (iCAR-NK)",
+    "cell_source": "Master iPSC cell bank (clonal, gene-edited at iPSC stage)",
+    "cell_type": "iPSC-derived CAR-NK cells",
+    "therapy_type": "allogeneic (off-the-shelf)",
+    "target_antigen": "Programmable (anti-CD19, anti-CD38, anti-mesothelin, etc.)",
+    "indication": ["B-cell lymphoma", "AML", "Multiple myeloma", "Solid tumors"],
+    "manufacturing_steps": [
+      "iPSC master cell bank thaw and expansion (feeder-free, vitronectin/Matrigel)",
+      "Gene editing at iPSC stage: CAR knock-in + non-cleavable CD16 (hnCD16) + IL-15 receptor fusion",
+      "Clonal selection and expansion of edited iPSC line",
+      "Spin EB formation and mesoderm induction (BMP4, VEGF)",
+      "Hematopoietic specification (SCF, FLT3L, IL-3, IL-6)",
+      "NK lineage differentiation on stromal feeder (EL08-1D2 or OP9-DL1) or feeder-free with IL-15 + IL-7",
+      "NK maturation and expansion (IL-2/IL-15) for 21-28 days",
+      "Harvest, formulation, and fill-finish",
+      "Comprehensive release QC testing",
+      "Cryopreservation for inventory (multi-thousand dose batches)"
+    ],
+    "duration_days": "42-70 (iPSC thaw to final product)",
+    "critical_qc": {
+      "viability": ">80%",
+      "NK_identity": ">90% CD56+CD3-",
+      "CAR_expression": ">70% CAR+ (stable genomic integration)",
+      "hnCD16_expression": ">90% CD16+ (non-cleavable, enables ADCC)",
+      "residual_iPSC": "<1 in 10^6 (Oct4/SSEA4 negative by flow, qPCR below LOD)",
+      "karyotype": "Normal (G-banding, 20 metaphases; also SNP array)",
+      "sterility": "No growth at 14 days",
+      "endotoxin": "<3.5 EU/mL",
+      "mycoplasma": "Negative",
+      "tumorigenicity": "Soft agar assay negative; in vivo NSG mouse study (no tumor at 6 months)",
+      "cytotoxicity": ">60% specific lysis of target tumor cells at 3:1 E:T"
+    },
+    "gmp_requirements": [
+      "ISO Class 7 clean room with dedicated iPSC manufacturing suite",
+      "Fully characterized iPSC master cell bank (WGS, SNP array, STR, viral testing)",
+      "Gene editing validation (on-target integration, off-target analysis by GUIDE-seq/Digenome-seq)",
+      "Tumorigenicity testing program (in vitro + in vivo)",
+      "Comparability studies for process changes",
+      "Large-scale differentiation capability (stirred-tank bioreactors)"
+    ],
+    "scale_up_considerations": {
+      "expansion_system": "Stirred-tank bioreactor (iPSC expansion) + G-Rex (NK maturation) or fully suspension culture",
+      "culture_media": "StemFlex (iPSC), STEMdiff (differentiation), NK MACS (maturation)",
+      "batch_size": ">5000 doses per manufacturing lot (paradigm-shifting scale)",
+      "maximum_culture_volume_L": 50
+    },
+    "cryopreservation": {
+      "medium": "CryoStor CS10 (final product) or CryoStor CS5",
+      "freezing_rate": "-1C/min controlled-rate freezer",
+      "storage_temperature": "<-150C",
+      "thaw_protocol": "37C rapid thaw, dilute in NK MACS + IL-2 media, 2h recovery culture optional"
+    },
+    "estimated_cost_usd": "15000-50000 per dose (amortized at large scale)",
+    "approved_products": [],
+    "clinical_stage_examples": [
+      {"name": "FT576 (iPSC-CAR-NK, anti-BCMA)", "company": "Fate Therapeutics", "phase": "Phase I"},
+      {"name": "FT596 (iPSC-CAR-NK, anti-CD19 + hnCD16)", "company": "Fate Therapeutics", "phase": "Phase I"},
+      {"name": "CNTY-101 (iPSC-CAR-NK, anti-CD19)", "company": "Century Therapeutics", "phase": "Phase I"}
+    ]
+  }
+]

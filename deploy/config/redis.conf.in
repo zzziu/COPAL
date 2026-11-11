@@ -1,0 +1,21 @@
+# COPAL 전용 Redis — 사용자 권한 실행 (sudo 불필요)
+#
+# 공유 호스트이므로 루프백 바인드 + 비표준 포트를 쓴다.
+# 세션 상태/이벤트 저장소이므로 영속성은 가볍게 가져간다.
+
+bind 127.0.0.1
+port 6390
+protected-mode yes
+
+daemonize no
+pidfile @PROJECT_ROOT@/logs/redis.pid
+logfile @PROJECT_ROOT@/logs/redis.log
+dir @PROJECT_ROOT@/data
+
+# 세션 데이터는 재생성 가능하므로 AOF 없이 가벼운 스냅샷만.
+appendonly no
+save 300 100
+
+# 세션 TTL이 2시간이라 메모리는 소량. 상한을 두고 오래된 키부터 밀어낸다.
+maxmemory 512mb
+maxmemory-policy allkeys-lru

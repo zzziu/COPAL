@@ -1,0 +1,21 @@
+COPAL
+Copyright 2026 COPAL Team
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The license covers the COPAL source code in this repository. It does not cover:
+
+  - Language models that COPAL runs (for example Gemma 3 and Qwen3-Coder).
+    Each model is downloaded by the user and is governed by its own terms.
+    Gemma is provided under and subject to the Gemma Terms of Use found at
+    https://gemma.ai/resources/terms/
+  - Public databases that COPAL queries at run time. Each database keeps its
+    own terms of use.
+  - R, Bioconductor packages and command-line tools that the install script
+    downloads to the user's machine. Each keeps its own license.
+  - Content that users create with COPAL.
+
+Third-party files included in this repository keep their own licenses:
+
+  - Pretendard font (SIL Open Font License 1.1): web/static/fonts/LICENSE
+  - Tabler Icons (MIT License): web/static/icons/LICENSE

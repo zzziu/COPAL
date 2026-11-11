@@ -1,0 +1,152 @@
+[
+    {
+        "name": "Toggle Switch (Gardner et al.)",
+        "category": "toggle_switch",
+        "description": "두 개의 상호 억제 리프레서로 구성된 이중안정 유전자 스위치로, 외부 신호에 의해 두 안정 상태 간 전환 가능",
+        "application": "세포 기억 소자, 조건부 유전자 발현, 세포 분화 제어, 바이오컴퓨팅 메모리",
+        "platforms": ["E. coli", "S. cerevisiae", "mammalian cells"],
+        "key_metrics": ["bistability index", "switching threshold", "memory retention time", "leakage ratio"],
+        "advantages": ["단순한 토폴로지로 구현 용이", "안정적 기억 기능", "IPTG/aTc 등 소분자로 제어 가능"],
+        "limitations": ["전환 히스테리시스로 정밀 제어 어려움", "파라미터 밸런싱 필요", "숙주 성장률에 따른 안정성 변화"]
+    },
+    {
+        "name": "Repressilator",
+        "category": "oscillator",
+        "description": "세 개의 전사 리프레서가 순환적으로 억제하는 합성 유전자 오실레이터로, 주기적 발현 패턴 생성",
+        "application": "생체 시계 모델링, 주기적 약물 전달, 세포 동기화 연구, 시간 의존적 유전자 발현",
+        "platforms": ["E. coli", "S. cerevisiae", "cell-free systems"],
+        "key_metrics": ["oscillation period", "amplitude", "damping ratio", "phase coherence"],
+        "advantages": ["주기적 동작 검증 완료", "합성생물학 기초 회로", "수학적 모델링 풍부"],
+        "limitations": ["세포 간 동기화 어려움", "진폭 감쇠 경향", "세대 간 위상 드리프트"]
+    },
+    {
+        "name": "AND Logic Gate",
+        "category": "logic_gate",
+        "description": "두 개의 입력 신호가 모두 존재할 때만 출력을 생성하는 논리 게이트 회로",
+        "application": "다중 신호 통합, 조건부 치료 회로, 환경 센서 조합, 안전 스위치",
+        "platforms": ["E. coli", "S. cerevisiae", "mammalian cells", "cell-free systems"],
+        "key_metrics": ["ON/OFF ratio", "input threshold", "response time", "orthogonality"],
+        "advantages": ["명확한 Boolean 출력", "다른 게이트와 조합 가능", "다중 입력 통합"],
+        "limitations": ["아날로그 입력에 대한 디지털화 어려움", "게이트 간 신호 전달 손실", "입력 크로스토크"]
+    },
+    {
+        "name": "NOT Gate (Inverter)",
+        "category": "logic_gate",
+        "description": "입력 신호의 반전 출력을 생성하는 기본 논리 게이트로, 리프레서 기반 전사 억제 활용",
+        "application": "신호 반전, 복잡한 논리 회로의 기본 단위, 네거티브 피드백 루프 구성",
+        "platforms": ["E. coli", "B. subtilis", "S. cerevisiae", "mammalian cells"],
+        "key_metrics": ["transfer function slope", "input/output compatibility", "dynamic range", "switching threshold"],
+        "advantages": ["가장 단순한 논리 게이트", "풍부한 리프레서 라이브러리 활용", "직렬 연결 용이"],
+        "limitations": ["신호 감쇠 (fan-out 제한)", "비이상적 전달 함수", "온도/성장 조건 민감성"]
+    },
+    {
+        "name": "T7 RNAP-based Cascade",
+        "category": "cascade_circuit",
+        "description": "T7 RNA 중합효소 기반 전사 캐스케이드로, 직교적 전사 시스템을 이용한 다단계 신호 증폭",
+        "application": "신호 증폭, 다단계 유전자 발현 제어, 직교적 전사 시스템, 대사 경로 제어",
+        "platforms": ["E. coli", "cell-free systems", "S. cerevisiae"],
+        "key_metrics": ["amplification fold", "cascade delay", "signal-to-noise ratio", "orthogonality score"],
+        "advantages": ["높은 직교성 (숙주 전사 시스템과 독립)", "강력한 신호 증폭", "모듈화 용이"],
+        "limitations": ["T7 RNAP 독성 (고발현 시)", "자원 경쟁", "캐스케이드 단계 수 제한"]
+    },
+    {
+        "name": "CRISPRi-based Circuit",
+        "category": "crispr_circuit",
+        "description": "dCas9 기반 전사 억제(CRISPRi)를 활용한 프로그래밍 가능한 유전자 회로로, gRNA로 표적 유연하게 설정",
+        "application": "다중 유전자 동시 억제, 프로그래밍 가능한 논리 회로, 대사 경로 조절, 유전자 네트워크 재배선",
+        "platforms": ["E. coli", "S. cerevisiae", "mammalian cells", "B. subtilis"],
+        "key_metrics": ["repression fold", "gRNA orthogonality", "dCas9 loading capacity", "off-target rate"],
+        "advantages": ["gRNA만으로 표적 변경 가능", "다중 표적 동시 제어", "게놈 수준 조절 가능"],
+        "limitations": ["dCas9 발현 부담", "gRNA 간 크로스토크", "활성화(CRISPRa) 대비 낮은 동적 범위"]
+    },
+    {
+        "name": "Quorum Sensing Circuit",
+        "category": "cell_communication",
+        "description": "AHL 기반 세포 간 통신 회로로, 세포 밀도 의존적 유전자 발현 및 집단 행동 조절",
+        "application": "세포 밀도 센서, 세포 간 동기화, 패턴 형성, 집단 의사결정, 공동 배양 시스템",
+        "platforms": ["E. coli", "V. fischeri systems", "Pseudomonas", "multi-strain co-cultures"],
+        "key_metrics": ["AHL threshold concentration", "communication range", "response delay", "population synchrony"],
+        "advantages": ["비접촉 세포 간 통신", "밀도 의존적 자율 조절", "다중 직교 AHL 시스템 가용"],
+        "limitations": ["AHL 확산 속도 제한", "배양 조건 민감성", "AHL 분해 효소 간섭"]
+    },
+    {
+        "name": "Biosensor Circuit (Riboswitch)",
+        "category": "biosensor",
+        "description": "리보스위치 또는 전사인자 기반 바이오센서 회로로, 특정 소분자 감지 시 유전자 발현 변화",
+        "application": "환경 오염물 감지, 대사산물 모니터링, 약물 스크리닝, 진단용 바이오센서",
+        "platforms": ["E. coli", "S. cerevisiae", "cell-free systems", "paper-based diagnostics"],
+        "key_metrics": ["detection limit", "dynamic range", "response time", "specificity"],
+        "advantages": ["무세포 시스템에서도 동작", "저비용 현장 검사 가능", "다양한 표적 분자 감지"],
+        "limitations": ["자연 리보스위치 수 제한", "de novo 설계 난이도 높음", "복잡한 매트릭스에서 간섭"]
+    },
+    {
+        "name": "Feedback Controller",
+        "category": "feedback_control",
+        "description": "네거티브 피드백 또는 인테그랄 피드백을 이용한 유전자 발현 항상성 유지 회로",
+        "application": "유전자 발현 안정화, 대사 플럭스 제어, 외란 거부, 강건한 바이오프로세싱",
+        "platforms": ["E. coli", "S. cerevisiae", "mammalian cells"],
+        "key_metrics": ["settling time", "steady-state error", "disturbance rejection ratio", "bandwidth"],
+        "advantages": ["발현 수준 자동 조절", "외부 교란에 대한 강건성", "성장률 변화 보상"],
+        "limitations": ["인테그랄 피드백 구현 복잡", "시간 지연에 의한 불안정성", "피드백 루프 파라미터 튜닝 어려움"]
+    },
+    {
+        "name": "Toehold Switch",
+        "category": "rna_device",
+        "description": "RNA 이차 구조 기반 번역 조절 스위치로, 트리거 RNA에 의해 번역 개시 부위 노출",
+        "application": "RNA 기반 바이오센서, 진단 키트, 다중 신호 감지, 무세포 진단",
+        "platforms": ["E. coli", "cell-free systems", "paper-based diagnostics"],
+        "key_metrics": ["ON/OFF ratio", "trigger RNA specificity", "detection sensitivity", "response kinetics"],
+        "advantages": ["높은 ON/OFF 비율 (>100배)", "de novo 설계 가능", "무세포 시스템과 호환"],
+        "limitations": ["RNA 안정성 이슈", "생체 내 폴딩 예측 어려움", "번역 효율 변동"]
+    },
+    {
+        "name": "Anderson Promoter Library",
+        "category": "promoter_library",
+        "description": "표준화된 구성적 프로모터 라이브러리로, 다양한 강도의 유전자 발현 수준을 제공하는 부품 세트",
+        "application": "유전자 발현 수준 튜닝, 회로 파라미터 최적화, 대사 경로 밸런싱, 부품 특성화",
+        "platforms": ["E. coli", "iGEM Registry", "cell-free systems"],
+        "key_metrics": ["relative promoter unit (RPU)", "expression range", "growth-rate dependence", "context sensitivity"],
+        "advantages": ["넓은 발현 범위 커버", "표준화된 측정 단위(RPU)", "iGEM 부품 레지스트리에서 접근 가능"],
+        "limitations": ["숙주 특이적 강도 변화", "성장률 의존적 발현 변동", "5' UTR 문맥 효과"]
+    },
+    {
+        "name": "Bicistronic Design (BCD) RBS",
+        "category": "rbs_design",
+        "description": "이중 시스트론 설계를 이용한 RBS로, 선행 시스트론의 번역이 후행 시스트론의 mRNA 이차 구조를 해소",
+        "application": "번역 효율 정밀 제어, mRNA 이차 구조 영향 최소화, 유전자 발현 예측 가능성 향상",
+        "platforms": ["E. coli", "B. subtilis", "Pseudomonas"],
+        "key_metrics": ["translation initiation rate", "expression predictability", "context insensitivity", "dynamic range"],
+        "advantages": ["mRNA 접힘에 의한 변동 최소화", "높은 발현 예측 가능성", "RBS Calculator와 호환"],
+        "limitations": ["이중 시스트론 구조로 크기 증가", "원핵생물 전용", "극단적 고발현에는 제한"]
+    },
+    {
+        "name": "Split-Protein Assembly",
+        "category": "protein_circuit",
+        "description": "단백질을 두 개의 비활성 단편으로 분할하여, 조건부 조립에 의해 활성 복원하는 단백질 수준 논리 회로",
+        "application": "단백질 수준 AND 게이트, 단백질-단백질 상호작용 감지, 조건부 효소 활성, 세포치료 안전 스위치",
+        "platforms": ["E. coli", "mammalian cells", "S. cerevisiae", "T cells"],
+        "key_metrics": ["reconstitution efficiency", "background activity", "split site tolerance", "assembly kinetics"],
+        "advantages": ["전사 후 수준 제어로 빠른 응답", "단백질 상호작용 기반 논리 구현", "포유류 세포에서 효과적"],
+        "limitations": ["적절한 분할 부위 선정 어려움", "자발적 조립에 의한 배경 활성", "단백질별 최적화 필요"]
+    },
+    {
+        "name": "Genetic Oscillator (Dual Feedback)",
+        "category": "oscillator",
+        "description": "양성 및 음성 피드백 루프를 결합한 개선된 유전자 오실레이터로, 안정적이고 조절 가능한 진동 생성",
+        "application": "안정적 생체 리듬 생성, 주기적 약물 방출, 세포 분열 동기화, 동적 대사 조절",
+        "platforms": ["E. coli", "S. cerevisiae", "mammalian cells"],
+        "key_metrics": ["oscillation regularity", "tunable period range", "amplitude stability", "noise resistance"],
+        "advantages": ["이중 피드백으로 안정적 진동", "주기 및 진폭 독립 조절 가능", "단일 피드백 대비 강건성 향상"],
+        "limitations": ["회로 복잡성 증가", "파라미터 공간 내 진동 영역 좁음", "다세포 동기화에 추가 모듈 필요"]
+    },
+    {
+        "name": "Cell-Free Circuit Prototyping",
+        "category": "prototyping",
+        "description": "세포 무함유(cell-free) 전사-번역 시스템을 이용한 유전자 회로 빠른 프로토타이핑 및 최적화 플랫폼",
+        "application": "회로 설계 검증, 부품 특성화, 파라미터 스크리닝, 교육용 실험, 현장 진단",
+        "platforms": ["TXTL (E. coli extract)", "PURE system", "wheat germ extract", "Mycelium TXTL"],
+        "key_metrics": ["prototyping speed", "in vivo correlation", "protein yield", "reaction lifetime"],
+        "advantages": ["24시간 이내 회로 검증 가능", "독성 회로도 테스트 가능", "고처리량 스크리닝 적합"],
+        "limitations": ["in vivo 조건과 차이 존재", "반응 수명 제한 (6-12시간)", "세포 성장/분열 효과 미반영"]
+    }
+]

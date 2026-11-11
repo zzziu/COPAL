@@ -1,0 +1,152 @@
+[
+    {
+        "name": "Fragment-Based Screening Library",
+        "category": "fragment_library",
+        "description": "분자량 150-300 Da의 소분자 프래그먼트 컬렉션으로, Rule of Three를 준수하며 높은 리간드 효율(LE)을 가진 히트 발굴에 적합",
+        "application": "초기 히트 발굴, 리간드 효율 최적화, 새로운 scaffold 탐색, 난표적(undruggable target) 접근",
+        "platforms": ["X-ray crystallography", "SPR (Surface Plasmon Resonance)", "NMR screening", "thermal shift assay"],
+        "key_metrics": ["ligand efficiency (LE)", "binding affinity (Kd)", "hit rate (%)", "chemical tractability"],
+        "advantages": ["넓은 화학 공간 커버리지", "높은 리간드 효율", "fragment growing/merging/linking 전략 적용 가능"],
+        "limitations": ["약한 초기 결합력 (mM~uM)", "구조 정보 필수 (X-ray/NMR)", "fragment-to-lead 최적화 난이도 높음"]
+    },
+    {
+        "name": "Diversity-Oriented Screening Library",
+        "category": "diversity_library",
+        "description": "최대 구조적 다양성을 확보한 화합물 라이브러리로, 분자 지문(fingerprint) 기반 클러스터링으로 화학 공간을 균일하게 커버",
+        "application": "표적 비특이적 HTS, 새로운 chemotype 발굴, phenotypic screening, 신규 표적 탐색",
+        "platforms": ["HTS (384/1536-well)", "cell-based assay", "biochemical assay", "AlphaScreen"],
+        "key_metrics": ["chemical diversity index", "hit rate (%)", "drug-likeness score", "scaffold diversity"],
+        "advantages": ["넓은 화학 공간 커버리지", "다양한 표적에 적용 가능", "예상치 못한 scaffold 발견 가능"],
+        "limitations": ["대규모 라이브러리 필요 (10만~100만)", "높은 스크리닝 비용", "히트율이 낮을 수 있음"]
+    },
+    {
+        "name": "Focused/Targeted Library",
+        "category": "focused_library",
+        "description": "특정 표적 또는 표적 패밀리에 최적화된 화합물 컬렉션으로, 기존 SAR 지식 기반으로 설계",
+        "application": "표적 특이적 히트 발굴, SAR 확장, scaffold hopping, 유사 표적 패밀리 탐색",
+        "platforms": ["biochemical assay", "SPR", "FP (fluorescence polarization)", "TR-FRET"],
+        "key_metrics": ["hit rate (%)", "potency (IC50)", "selectivity ratio", "SAR tractability"],
+        "advantages": ["높은 히트율", "기존 SAR 지식 활용", "lead-like 물성 확보 용이"],
+        "limitations": ["제한된 화학 공간", "기존 scaffold에 편향", "새로운 작용 메커니즘 발견 제한"]
+    },
+    {
+        "name": "Natural Product Library",
+        "category": "natural_product",
+        "description": "천연물 및 천연물 유래 화합물 컬렉션으로, 진화적으로 최적화된 생물활성 scaffold를 포함",
+        "application": "항균/항진균제 발굴, 항암 천연물, 면역조절제, 신규 scaffold 발견",
+        "platforms": ["cell-based assay", "antimicrobial susceptibility test", "reporter assay", "phenotypic screening"],
+        "key_metrics": ["biological activity", "structural novelty", "synthetic accessibility", "natural product-likeness"],
+        "advantages": ["진화적으로 최적화된 scaffold", "높은 구조적 복잡성", "독특한 작용 메커니즘"],
+        "limitations": ["합성 접근성 낮음", "공급 확보 어려움", "구조 결정 복잡", "물성 최적화 어려움"]
+    },
+    {
+        "name": "Peptide/Peptidomimetic Library",
+        "category": "peptide_library",
+        "description": "펩타이드 및 펩타이드 유사체 라이브러리로, 단백질-단백질 상호작용(PPI) 억제 및 세포 내 표적에 적합",
+        "application": "PPI 억제제, 세포 투과 펩타이드, 수용체 작용제/길항제, 항균 펩타이드",
+        "platforms": ["phage display", "mRNA display", "SPOT synthesis", "peptide microarray"],
+        "key_metrics": ["binding affinity", "proteolytic stability", "cell permeability", "selectivity"],
+        "advantages": ["높은 표적 특이성", "PPI 접근 가능", "다양한 디스플레이 기술 활용"],
+        "limitations": ["낮은 경구 생체이용률", "프로테아제 분해 취약", "세포 투과성 제한", "제조 비용 높음"]
+    },
+    {
+        "name": "Macrocycle Library",
+        "category": "macrocycle",
+        "description": "12원 이상의 대환 화합물 라이브러리로, 소분자와 생물의약품 사이의 화학 공간을 커버하며 PPI 표적에 효과적",
+        "application": "PPI 억제제, 난표적 접근, 경구 대환 약물, 세포 내 표적",
+        "platforms": ["ring-closing metathesis", "macrolactonization", "click chemistry", "DNA-encoded library"],
+        "key_metrics": ["oral bioavailability", "cell permeability", "conformational rigidity", "target engagement"],
+        "advantages": ["PPI 표적 접근 가능", "높은 표적 선택성", "대사 안정성 우수", "소분자-바이오 중간 영역"],
+        "limitations": ["합성 난이도 높음", "제한적 ADMET 예측 모델", "확장성 문제", "물성 최적화 경험 부족"]
+    },
+    {
+        "name": "Covalent Warhead Library",
+        "category": "covalent_warhead",
+        "description": "표적 단백질의 특정 잔기(Cys, Lys, Ser 등)와 공유결합을 형성하는 반응성 워헤드를 포함한 화합물 컬렉션",
+        "application": "비가역적 억제제, KRAS G12C 억제제, BTK 억제제, 항바이러스제",
+        "platforms": ["mass spectrometry", "activity-based protein profiling (ABPP)", "competitive binding assay", "kinact/Ki measurement"],
+        "key_metrics": ["kinact/Ki", "selectivity profiling", "GSH reactivity", "target occupancy (%)"],
+        "advantages": ["완전한 표적 억제", "낮은 투여 용량", "내성 극복 가능성", "지속적 약효"],
+        "limitations": ["off-target 독성 위험", "반응성 조절 어려움", "면역원성 우려", "안전성 프로파일 주의 필요"]
+    },
+    {
+        "name": "DNA-Encoded Chemical Library (DEL)",
+        "category": "DNA_encoded_library",
+        "description": "DNA 바코드가 부착된 수십억 개의 화합물 라이브러리로, affinity selection 기반 초고속 스크리닝 가능",
+        "application": "대규모 화학 공간 탐색, 새로운 chemotype 발굴, 표적 기반 스크리닝, 히트 발굴 가속화",
+        "platforms": ["affinity selection", "next-generation sequencing", "on-DNA/off-DNA assay", "tripartite DEL"],
+        "key_metrics": ["enrichment fold", "signal-to-noise ratio", "hit confirmation rate", "chemical diversity"],
+        "advantages": ["수십억 화합물 동시 스크리닝", "소량 표적 단백질로 가능", "빠른 히트 발굴", "새로운 scaffold 발견"],
+        "limitations": ["DNA 호환 합성 반응 제한", "false positive 빈번", "off-DNA 재합성 필요", "물성 편향"]
+    },
+    {
+        "name": "PROTAC/Molecular Glue Library",
+        "category": "PROTAC_library",
+        "description": "표적 단백질 분해제(PROTAC, molecular glue) 라이브러리로, E3 리가아제를 활용한 표적 단백질 제거 전략",
+        "application": "undruggable 표적 분해, 전사인자 분해, 신약 내성 극복, 선택적 단백질 제거",
+        "platforms": ["ubiquitination assay", "degradation kinetics (Western blot)", "NanoBRET", "HiBiT assay"],
+        "key_metrics": ["DC50", "Dmax (%)", "degradation selectivity", "ternary complex formation"],
+        "advantages": ["촉매적 작용 메커니즘", "undruggable 표적 접근", "substoichiometric 효과", "내성 극복"],
+        "limitations": ["높은 분자량", "경구 생체이용률 제한", "hook effect", "E3 리가아제 의존성"]
+    },
+    {
+        "name": "Kinase Inhibitor Library",
+        "category": "kinase_inhibitor_library",
+        "description": "키나아제 표적 패밀리에 최적화된 화합물 라이브러리로, Type I/II/III/IV 억제제 scaffold를 포함",
+        "application": "항암 키나아제 억제제, 자가면역 치료제, 키나아제 선택성 프로파일링, 폴리파마콜로지",
+        "platforms": ["kinase activity assay", "KINOMEscan", "NanoBRET cellular assay", "thermal shift assay"],
+        "key_metrics": ["IC50/Ki", "kinase selectivity score (S-score)", "residence time", "cellular target engagement"],
+        "advantages": ["풍부한 SAR 데이터", "다양한 binding mode", "FDA 승인 약물 다수", "표적 검증 용이"],
+        "limitations": ["키나아제 간 선택성 확보 어려움", "내성 돌연변이 발생", "off-target 독성", "과밀한 경쟁 영역"]
+    },
+    {
+        "name": "GPCR-Targeted Library",
+        "category": "GPCR_library",
+        "description": "G단백질 결합 수용체(GPCR) 표적 라이브러리로, orthosteric/allosteric 리간드 및 biased agonist scaffold 포함",
+        "application": "GPCR 작용제/길항제, biased signaling 약물, allosteric modulator, 중추신경계 약물",
+        "platforms": ["cAMP/calcium flux assay", "beta-arrestin recruitment", "GTPgammaS binding", "BRET/FRET assay"],
+        "key_metrics": ["EC50/IC50", "Emax (%)", "bias factor", "receptor selectivity"],
+        "advantages": ["가장 큰 약물 표적 패밀리", "풍부한 약리학 데이터", "다양한 signaling modality", "FDA 승인 약물 최다"],
+        "limitations": ["수용체 subtype 선택성", "종간 차이", "receptor desensitization", "복잡한 신호전달 해석"]
+    },
+    {
+        "name": "PPI Inhibitor Library",
+        "category": "PPI_inhibitor",
+        "description": "단백질-단백질 상호작용(PPI) 억제에 최적화된 화합물 라이브러리로, hotspot 기반 설계 및 alpha-helix mimetic 포함",
+        "application": "PPI 억제제, 세포내 신호전달 조절, 암 표적 치료, 면역조절",
+        "platforms": ["ELISA", "AlphaLISA", "fluorescence polarization", "NMR (HSQC)", "cell-based PPI reporter"],
+        "key_metrics": ["IC50 (PPI disruption)", "binding stoichiometry", "cellular PPI inhibition", "selectivity"],
+        "advantages": ["새로운 약물 표적 영역 접근", "높은 특이성 가능", "alpha-helix mimetic 전략 검증", "synergy 가능"],
+        "limitations": ["넓고 평탄한 결합 표면", "높은 활성 화합물 확보 어려움", "세포 투과성 문제", "in vivo 번역 어려움"]
+    },
+    {
+        "name": "Allosteric Modulator Library",
+        "category": "allosteric_modulator",
+        "description": "표적 단백질의 allosteric site에 결합하는 양성/음성 allosteric modulator(PAM/NAM) 화합물 컬렉션",
+        "application": "GPCR allosteric modulation, 이온채널 조절, 효소 allosteric 억제, 신경과학 약물",
+        "platforms": ["functional assay (dose-response shift)", "radioligand binding", "HDX-MS", "cryo-EM"],
+        "key_metrics": ["cooperativity factor (alpha/beta)", "EC50 shift", "ceiling effect", "probe dependence"],
+        "advantages": ["높은 수용체 subtype 선택성", "ceiling effect로 안전역 확보", "내인성 리간드와 시너지", "새로운 약리학"],
+        "limitations": ["allosteric site 발견 어려움", "flat SAR 빈번", "probe dependence 문제", "in vivo 번역 복잡"]
+    },
+    {
+        "name": "Antibody/Nanobody Library",
+        "category": "antibody_library",
+        "description": "파지 디스플레이 또는 면역화 기반 항체/나노바디 라이브러리로, 고친화도 결합체 발굴에 최적화",
+        "application": "항체 치료제, ADC (항체-약물 접합체), bispecific 항체, 진단 항체",
+        "platforms": ["phage display", "yeast display", "hybridoma", "single B-cell sorting"],
+        "key_metrics": ["binding affinity (Kd)", "specificity", "developability", "expression yield"],
+        "advantages": ["높은 표적 특이성", "긴 반감기", "다양한 형식(IgG, Fab, scFv, VHH)", "면역 효과기 기능 활용"],
+        "limitations": ["높은 개발 비용", "경구 투여 불가", "면역원성 위험", "대규모 생산 복잡"]
+    },
+    {
+        "name": "AI-Generated Virtual Library",
+        "category": "AI_generated_library",
+        "description": "생성 AI 모델(VAE, GAN, Diffusion, Transformer)로 설계된 가상 화합물 라이브러리로, 표적 맞춤형 분자 생성",
+        "application": "de novo 분자 설계, multi-objective optimization, scaffold hopping, 합성 가능 분자 생성",
+        "platforms": ["REINVENT", "MolGPT", "DiffSBDD", "3D-SBDD", "molecular docking validation"],
+        "key_metrics": ["validity (%)", "uniqueness (%)", "novelty (%)", "predicted binding affinity", "synthetic accessibility"],
+        "advantages": ["무한한 화학 공간 탐색", "multi-property optimization", "빠른 반복 사이클", "합성 가능성 내장"],
+        "limitations": ["생성 분자 합성 검증 필요", "모델 편향(training data)", "in silico 예측 정확도 한계", "실험적 검증 필수"]
+    }
+]

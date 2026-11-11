@@ -1,0 +1,162 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Environments
+.env
+.env.*
+!.env.example
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Conda
+env/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Data files (chromadb, cache 등 제외, reference는 포함)
+data/*
+!data/reference/
+*.db
+*.sqlite
+
+# Logs
+logs/
+!logs/.gitkeep
+*.log
+
+# ChromaDB
+chroma/
+
+# Model files
+*.bin
+*.gguf
+*.safetensors
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/settings.local.json
+.agents/
+# symlink into .agents/ (plugin-installed skill)
+.claude/skills/web-design-guidelines
+
+# Cluster config (user-written) and auto-generated capacity file — machine-specific
+scripts/cluster.conf
+scripts/cluster_capacity.conf
+
+# Conda prefixes created by install.sh on hosts without root
+# (R/pandoc -> renv/, redis-server -> svc/). Multi-GB binary trees.
+renv/
+svc/
+aenv/
+
+# Runtime pid files
+.pids/
+
+# Word/Excel lock files
+~$*
+
+# Rendered from deploy/config/*.in by redis.sh / proxy.sh — machine-specific paths
+config/redis.conf
+config/nginx.conf
+
+# DOCX/PPTX 를 저장소 루트에 풀었을 때 생기는 폴더.
+/word/
+/ppt/
+/docProps/
+/customXml/
+/_rels/
+/\[Content_Types\].xml
+
+# 홍보·매뉴얼 동영상. 큰 파일은 커밋하지 않고 서버의 media/ 에서 따로 관리한다
+# (nginx 의 location /media/ 가 내보낸다 — deploy/config/nginx.conf.in).
+# 저장소에 없으므로 백업은 별도로 한다.
+media/
+
+# oh-my-claudecode 작업 상태
+.omc/
+
+# 주석 참조 데이터(ANALYSIS_REFDB 를 저장소 안으로 돌렸을 때)
+refdb/

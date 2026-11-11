@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Computer-Aided Design (CAD) for Biology",
+    "category": "design",
+    "description": "컴퓨터 기반 생물학적 시스템 설계 도구로, 유전자 회로 토폴로지, 프로모터 강도, RBS 세기 등을 in silico로 최적화하는 방법",
+    "application": "유전자 회로 설계, 대사 경로 최적화, 단백질 발현 카세트 설계, 규제 요소 배치",
+    "platforms": ["Benchling", "Teselagen", "j5 (JBEI)", "Geneious Prime", "SnapGene"],
+    "key_metrics": ["design space coverage", "predicted expression level", "circuit topology score", "part compatibility"],
+    "advantages": ["대규모 설계 공간 탐색 가능", "설계 오류 사전 감지", "표준 파츠 라이브러리 연동", "SBOL 호환 설계"],
+    "limitations": ["예측 정확도가 실험 검증 필요", "복잡한 상호작용 모델링 한계", "학습 곡선 존재", "종 특이적 파라미터 부족"]
+  },
+  {
+    "name": "Combinatorial Library Design",
+    "category": "design",
+    "description": "프로모터, RBS, CDS, 터미네이터 등 유전자 파츠를 조합하여 다양한 변이체 라이브러리를 체계적으로 설계하는 방법",
+    "application": "경로 최적화를 위한 발현 수준 탐색, 최적 유전자 구성 조합 발견, 규제 요소 강도 스크리닝",
+    "platforms": ["j5 (JBEI)", "Benchling", "Python/R scripting", "DoE software (JMP, Design-Expert)"],
+    "key_metrics": ["library size", "design coverage", "diversity index", "build success rate"],
+    "advantages": ["체계적 설계 공간 탐색", "DoE 기반 효율적 샘플링", "통계적 분석 가능", "ML 학습 데이터 생성"],
+    "limitations": ["대규모 라이브러리 구축 비용", "스크리닝 병목", "비선형 상호작용 예측 어려움", "파츠 호환성 검증 필요"]
+  },
+  {
+    "name": "Automated DNA Assembly (Opentrons/Hamilton)",
+    "category": "build",
+    "description": "로봇 액체 핸들링 시스템을 사용하여 Golden Gate, Gibson Assembly 등 DNA 조립 반응을 자동화하는 방법",
+    "application": "고속 DNA construct 조립, 조합 라이브러리 구축, 플라스미드 라이브러리 생산, 멀티파트 어셈블리",
+    "platforms": ["Opentrons OT-2/Flex", "Hamilton STAR", "Beckman Biomek", "Tecan Freedom EVO"],
+    "key_metrics": ["assembly success rate", "constructs per day", "pipetting accuracy", "cross-contamination rate"],
+    "advantages": ["높은 재현성", "처리량 10-100배 증가", "인적 오류 제거", "프로토콜 표준화 용이"],
+    "limitations": ["초기 장비 투자 비용", "프로토콜 최적화 시간", "복잡한 반응 조건 대응 한계", "소규모 실험에는 비효율"]
+  },
+  {
+    "name": "DNA Synthesis and Gene Assembly",
+    "category": "build",
+    "description": "올리고뉴클레오티드 합성부터 전체 유전자 합성까지, 화학적/효소적 방법으로 원하는 DNA 서열을 de novo 구축하는 방법",
+    "application": "코돈 최적화된 유전자 합성, 합성 게놈 구축, 신규 유전자 회로 제작, 자연계에 없는 서열 생성",
+    "platforms": ["Twist Bioscience", "IDT gBlocks", "GenScript", "Thermo Fisher GeneArt", "Codex DNA BioXp"],
+    "key_metrics": ["synthesis accuracy", "turnaround time", "maximum length", "cost per bp"],
+    "advantages": ["코돈 최적화 자유도", "서열 제한 없음", "빠른 턴어라운드", "GC content 최적화 가능"],
+    "limitations": ["긴 서열 합성 비용", "반복 서열/극단적 GC% 합성 어려움", "합성 오류율", "클로닝 검증 필요"]
+  },
+  {
+    "name": "Transformation/Electroporation Automation",
+    "category": "build",
+    "description": "자동화된 형질전환 및 전기천공 시스템을 사용하여 대규모 DNA construct를 숙주 세포에 도입하는 방법",
+    "application": "라이브러리 규모 형질전환, 고효율 전기천공, 다중 균주 형질전환, 콜로니 피킹 자동화",
+    "platforms": ["Hamilton STAR with electroporator", "Opentrons + BTX ECM 830", "Bio-Rad GenePulser", "SINGER ROTOR"],
+    "key_metrics": ["transformation efficiency (CFU/ug)", "throughput (transformations/day)", "viability rate", "library coverage"],
+    "advantages": ["대규모 형질전환 자동화", "일관된 효율", "다중 조건 병렬 처리", "콜로니 피킹 연동"],
+    "limitations": ["균주별 최적화 필요", "전기천공 조건 민감성", "장비 호환성 제한", "세포 생존율 변동"]
+  },
+  {
+    "name": "High-Throughput Colony Screening (FACS)",
+    "category": "test",
+    "description": "형광활성세포분류기(FACS)를 사용하여 형광 리포터 기반으로 수백만 개의 세포를 초고속으로 스크리닝하고 분류하는 방법",
+    "application": "형광 기반 발현 스크리닝, 바이오센서 기반 대사물 스크리닝, 세포 표면 디스플레이 스크리닝, 진화 라이브러리 선별",
+    "platforms": ["BD FACSAria III", "Sony SH800S", "Bio-Rad S3e", "Beckman CytoFLEX SRT"],
+    "key_metrics": ["screening throughput (events/sec)", "sorting purity", "recovery rate", "dynamic range"],
+    "advantages": ["초고속 스크리닝 (10^7/hr)", "단일 세포 분류 가능", "다중 형광 채널", "정량적 측정"],
+    "limitations": ["형광 리포터 필요", "세포외 대사물 측정 불가", "장비 비용", "세포 스트레스 유발 가능"]
+  },
+  {
+    "name": "Microplate Reader Assay",
+    "category": "test",
+    "description": "96/384/1536 웰 마이크로플레이트에서 흡광도, 형광, 발광 등을 측정하여 중간 규모의 고속 스크리닝을 수행하는 방법",
+    "application": "성장 곡선 측정, 형광 리포터 분석, 효소 활성 측정, 대사물 정량, 세포 독성 분석",
+    "platforms": ["BioTek Synergy", "Tecan Spark", "BMG CLARIOstar", "Molecular Devices SpectraMax"],
+    "key_metrics": ["throughput (samples/run)", "sensitivity", "dynamic range", "measurement modes"],
+    "advantages": ["다중 측정 모드", "자동화 연동 용이", "실시간 kinetic 측정", "비용 효율적"],
+    "limitations": ["FACS 대비 낮은 처리량", "벌크 측정 (단일 세포 해상도 없음)", "형광 간섭 가능성", "웰 간 증발 효과"]
+  },
+  {
+    "name": "Mass Spectrometry-based Metabolite Screening",
+    "category": "test",
+    "description": "LC-MS/MS 또는 MALDI-TOF를 사용하여 대사물을 직접 정량하는 중-고속 분석 방법으로, 형광 리포터 없이 타겟 화합물을 측정",
+    "application": "대사물 생산량 정량, 경로 중간체 모니터링, 비타겟 대사체 프로파일링, 세포외 산물 정량",
+    "platforms": ["Agilent 6500 series LC-MS", "Waters Xevo TQ-S", "Bruker MALDI Biotyper", "RapidFire MS"],
+    "key_metrics": ["detection limit", "mass accuracy", "throughput (samples/hr)", "metabolite coverage"],
+    "advantages": ["형광 리포터 불필요", "직접 대사물 정량", "다중 대사물 동시 분석", "높은 특이성"],
+    "limitations": ["장비 비용 및 유지보수", "시료 전처리 필요", "FACS 대비 낮은 처리량", "이온화 억제 효과"]
+  },
+  {
+    "name": "Droplet Microfluidics Screening",
+    "category": "test",
+    "description": "피코리터 규모의 액적(droplet)에 단일 세포를 캡슐화하여 초고속으로 대사물 생산성을 스크리닝하는 미세유체 기반 방법",
+    "application": "세포외 분비 대사물 스크리닝, 효소 활성 초고속 분석, 미생물 공동배양 분석, 희귀 변이체 발굴",
+    "platforms": ["10x Genomics Chromium", "Dolomite Microfluidics", "Droplet Genomics", "custom PDMS devices"],
+    "key_metrics": ["droplet generation rate", "encapsulation efficiency", "screening throughput", "assay sensitivity"],
+    "advantages": ["세포외 산물 스크리닝 가능", "초고속 (10^6/day)", "시약 소비량 최소화", "단일 세포 해상도"],
+    "limitations": ["전문 장비/기술 필요", "제한된 분석 유형", "false positive 비율", "droplet 안정성 관리"]
+  },
+  {
+    "name": "Bayesian Optimization for DBTL",
+    "category": "learn",
+    "description": "Bayesian optimization을 사용하여 제한된 실험 데이터로 최적 설계 조건을 효율적으로 탐색하는 머신러닝 기반 실험 최적화 방법",
+    "application": "배양 조건 최적화, 유전자 발현 수준 최적화, 배지 조성 최적화, 다목적 최적화",
+    "platforms": ["GPyOpt", "BoTorch (PyTorch)", "Ax Platform (Meta)", "scikit-optimize"],
+    "key_metrics": ["convergence speed", "regret bound", "acquisition function performance", "model uncertainty"],
+    "advantages": ["적은 실험으로 최적점 탐색", "불확실성 정량화", "다목적 최적화 지원", "사전 지식 통합 가능"],
+    "limitations": ["고차원 공간에서 효율 저하", "surrogate model 선택 민감", "계산 비용 증가", "초기 데이터 의존성"]
+  },
+  {
+    "name": "Machine Learning for Sequence-Function Mapping",
+    "category": "learn",
+    "description": "DNA/단백질 서열과 기능(발현량, 활성 등) 간의 관계를 학습하여 최적 서열을 예측하는 머신러닝 기반 방법",
+    "application": "프로모터 강도 예측, RBS 최적화, 단백질 활성 예측, 유전자 발현 수준 예측, 코돈 최적화",
+    "platforms": ["scikit-learn", "TensorFlow/PyTorch", "UniRep", "ESM-2", "ProGen"],
+    "key_metrics": ["R2 score", "Spearman correlation", "top-K enrichment", "extrapolation accuracy"],
+    "advantages": ["대규모 서열 공간 탐색", "비선형 관계 학습", "전이학습 활용 가능", "생성 모델로 신규 서열 설계"],
+    "limitations": ["대량 학습 데이터 필요", "분포 외 예측 불확실", "해석 가능성 제한", "과적합 위험"]
+  },
+  {
+    "name": "Active Learning for Experiment Prioritization",
+    "category": "learn",
+    "description": "모델 불확실성을 기반으로 가장 정보가 풍부한 실험을 우선 선택하여 DBTL 사이클 효율을 극대화하는 능동 학습 방법",
+    "application": "효율적 실험 설계, 라이브러리 서브셋 선택, 적응형 실험 계획, 탐색-활용 균형 최적화",
+    "platforms": ["modAL (Python)", "ALiPy", "custom implementations", "Ax Platform"],
+    "key_metrics": ["query efficiency", "model improvement rate", "exploration-exploitation balance", "sample complexity"],
+    "advantages": ["실험 횟수 50-80% 절감", "불확실성 기반 탐색", "반복 학습으로 정확도 향상", "DBTL 사이클과 자연스러운 통합"],
+    "limitations": ["초기 모델 품질 의존", "배치 실험 환경 적응 필요", "query strategy 선택 민감", "계산 오버헤드"]
+  },
+  {
+    "name": "ART (Automated Recommendation Tool)",
+    "category": "integrated_platform",
+    "description": "JBEI에서 개발한 DBTL 통합 플랫폼으로, 실험 데이터를 기반으로 다음 사이클의 최적 설계를 자동으로 추천하는 시스템",
+    "application": "대사 경로 최적화, 조합 라이브러리 반복 최적화, 다중 목적 최적화, 연구 가속화",
+    "platforms": ["ART web platform", "Python API", "ICE integration", "JBEI registry"],
+    "key_metrics": ["optimization convergence", "recommendation accuracy", "cycle reduction ratio", "multi-objective Pareto front"],
+    "advantages": ["end-to-end DBTL 자동화", "통계적 실험 설계 내장", "다중 목적 최적화", "시각적 결과 분석"],
+    "limitations": ["JBEI 생태계 의존", "커스터마이징 제한", "대규모 설계 공간에서 확장성", "외부 데이터 통합 어려움"]
+  },
+  {
+    "name": "iBioFAB (Integrated Bio-Foundry)",
+    "category": "integrated_platform",
+    "description": "일리노이대학에서 개발한 통합 바이오파운드리로, 설계-구축-테스트-학습의 전체 DBTL 사이클을 로봇 자동화로 수행하는 플랫폼",
+    "application": "완전 자동화 DBTL 사이클, 고속 균주 엔지니어링, 대사 경로 최적화, 바이오 제품 생산 최적화",
+    "platforms": ["iBioFAB robotic system", "Hamilton STAR", "Colony picker", "Plate reader/FACS"],
+    "key_metrics": ["full cycle time", "automation coverage", "constructs per cycle", "data integration level"],
+    "advantages": ["완전 자동화 DBTL", "사람 개입 최소화", "높은 재현성", "대규모 병렬 실험"],
+    "limitations": ["높은 인프라 투자", "전문 운영 인력 필요", "특정 실험 유형에 최적화", "유연성 제한"]
+  },
+  {
+    "name": "SBOL Data Standard",
+    "category": "data_standard",
+    "description": "Synthetic Biology Open Language(SBOL)는 합성생물학 설계 정보를 표준화하여 공유하고 재사용할 수 있도록 하는 데이터 교환 표준",
+    "application": "유전자 파츠 정보 표준화, 회로 설계 공유, 실험 데이터 메타데이터 관리, DBTL 데이터 추적",
+    "platforms": ["SynBioHub", "SBOL Designer", "pySBOL3", "SBOL Visual"],
+    "key_metrics": ["data interoperability", "design traceability", "part annotation completeness", "tool compatibility"],
+    "advantages": ["표준화된 데이터 교환", "설계 재현성 향상", "커뮤니티 파츠 공유", "DBTL 추적 가능"],
+    "limitations": ["학습 곡선 존재", "모든 도구와 호환되지 않음", "복잡한 실험 데이터 표현 한계", "표준 업데이트 지연"]
+  }
+]

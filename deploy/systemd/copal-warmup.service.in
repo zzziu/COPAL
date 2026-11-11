@@ -1,0 +1,18 @@
+[Unit]
+Description=COPAL Ollama 모델 워밍업
+After=copal-redis.service
+PartOf=copal.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=@PROJECT_ROOT@
+EnvironmentFile=@PROJECT_ROOT@/.env
+ExecStart=@PROJECT_ROOT@/scripts/warmup.sh
+# Ollama 가 안 떠 있어도 서비스 전체를 막지 않는다 (스크립트가 exit 0).
+TimeoutStartSec=180
+StandardOutput=append:@PROJECT_ROOT@/logs/warmup.log
+StandardError=append:@PROJECT_ROOT@/logs/warmup.log
+
+[Install]
+WantedBy=copal.target

@@ -1,0 +1,542 @@
+[
+    {
+        "type": "RT_PCR",
+        "name": "실시간 역전사 중합효소 연쇄반응",
+        "description": "RNA 바이러스의 역전사 및 실시간 정량 PCR을 통해 병원체 핵산을 고감도로 검출하는 gold standard 분자진단법",
+        "sensitivity_range": "95-99.9%",
+        "specificity_range": "99-99.9%",
+        "turnaround_time": "2-4시간",
+        "advantages": [
+            "최고 수준의 민감도/특이도",
+            "정량 분석 가능 (Ct value)",
+            "국제 표준화된 프로토콜",
+            "다양한 플랫폼 호환",
+            "변이 검출 가능 (프로브 설계)"
+        ],
+        "limitations": [
+            "고가 열순환 장비 필요",
+            "숙련된 기술 인력 필요",
+            "RNA 추출 전처리 단계 필수",
+            "현장 진단 부적합",
+            "위양성 (오염) 위험"
+        ],
+        "applications": [
+            "SARS-CoV-2 확진 검사",
+            "인플루엔자 A/B 감별 진단",
+            "HIV 바이러스 부하 정량",
+            "결핵균 (MTB) 검출",
+            "호흡기 바이러스 패널"
+        ],
+        "required_equipment": [
+            "실시간 PCR 장비 (QuantStudio, CFX96, LightCycler)",
+            "핵산 추출 장비 (QIAcube, MagNA Pure)",
+            "BSL-2 이상 실험실",
+            "피펫 세트 및 PCR 소모품",
+            "생물안전작업대 (BSC)"
+        ]
+    },
+    {
+        "type": "multiplex_PCR",
+        "name": "다중 중합효소 연쇄반응",
+        "description": "단일 반응에서 여러 병원체 또는 유전자 타겟을 동시에 검출하는 다중 프라이머/프로브 기반 분자진단법",
+        "sensitivity_range": "90-98%",
+        "specificity_range": "95-99%",
+        "turnaround_time": "1-3시간",
+        "advantages": [
+            "다중 병원체 동시 검출 (최대 20+개)",
+            "검체 절약 및 비용 효율적",
+            "신속한 감별 진단 가능",
+            "자동화 시스템 연동 용이",
+            "syndromic 패널 구성 가능"
+        ],
+        "limitations": [
+            "프라이머 간 간섭 (primer dimer) 위험",
+            "개별 타겟 민감도 단일 PCR 대비 저하 가능",
+            "프라이머/프로브 설계 복잡",
+            "비용이 단일 PCR 대비 높음",
+            "새로운 타겟 추가 시 재검증 필요"
+        ],
+        "applications": [
+            "호흡기 바이러스 패널 (RSV, Flu, PIV, AdV 등)",
+            "성매개감염 (STI) 패널",
+            "위장관 병원체 패널",
+            "패혈증 원인균 동정",
+            "수막염/뇌염 패널"
+        ],
+        "required_equipment": [
+            "다채널 실시간 PCR 장비",
+            "BioFire FilmArray 또는 Luminex 플랫폼",
+            "핵산 추출 장비",
+            "다중 프라이머/프로브 세트",
+            "분석 소프트웨어"
+        ]
+    },
+    {
+        "type": "LAMP",
+        "name": "루프 매개 등온 증폭법",
+        "description": "일정 온도(60-65도C)에서 DNA를 증폭하여 별도 열순환기 없이 병원체를 검출하는 등온 핵산 증폭 기술",
+        "sensitivity_range": "85-98%",
+        "specificity_range": "95-99%",
+        "turnaround_time": "30-60분",
+        "advantages": [
+            "등온 반응으로 열순환기 불필요",
+            "신속한 결과 (30-60분)",
+            "육안 판독 가능 (색변화/탁도)",
+            "현장 적용 용이 (POCT)",
+            "저비용 장비로 운영 가능"
+        ],
+        "limitations": [
+            "프라이머 설계 복잡 (4-6개 필요)",
+            "정량 분석 어려움",
+            "비특이 증폭 가능성",
+            "멀티플렉스 구현 제한적",
+            "위양성 판정 리스크"
+        ],
+        "applications": [
+            "말라리아 현장 검출",
+            "결핵균 신속 진단",
+            "SARS-CoV-2 현장 선별",
+            "자원 제한 환경 진단",
+            "식품/환경 미생물 검사"
+        ],
+        "required_equipment": [
+            "등온 히트블록 또는 수조",
+            "LAMP 프라이머 세트 (FIP, BIP, F3, B3, LF, LB)",
+            "탁도계 또는 UV 램프",
+            "검체 전처리 키트",
+            "양성/음성 대조 시약"
+        ]
+    },
+    {
+        "type": "CRISPR_based",
+        "name": "CRISPR 기반 핵산 검출",
+        "description": "CRISPR-Cas12/Cas13의 collateral cleavage 활성을 이용하여 표적 핵산을 초고감도로 검출하는 차세대 분자진단법",
+        "sensitivity_range": "90-99%",
+        "specificity_range": "98-100%",
+        "turnaround_time": "30-60분",
+        "advantages": [
+            "초고감도 (아토몰 수준 검출)",
+            "단일 염기 변이 구별 가능",
+            "등온 반응 조합 가능 (RPA+CRISPR)",
+            "현장검사 적용 가능",
+            "Lateral flow 연동 시각화 가능"
+        ],
+        "limitations": [
+            "PAM 서열 제약 (Cas12/Cas13)",
+            "crRNA/gRNA 설계 최적화 필요",
+            "상용화 초기 단계",
+            "규제 승인 경험 부족",
+            "전증폭 단계 별도 필요"
+        ],
+        "applications": [
+            "SARS-CoV-2 변이주 구별 검출",
+            "HPV 유전형 타이핑",
+            "지카/뎅기바이러스 감별",
+            "약제 내성 결핵균 SNP 검출",
+            "신종 병원체 긴급 검사법 개발"
+        ],
+        "required_equipment": [
+            "등온 증폭 장비 (RPA/LAMP 키트)",
+            "Cas12a 또는 Cas13a 효소",
+            "crRNA/gRNA 및 리포터",
+            "형광 리더기 또는 Lateral flow strip",
+            "핵산 추출 키트"
+        ]
+    },
+    {
+        "type": "ELISA",
+        "name": "효소면역측정법",
+        "description": "항원-항체 반응과 효소 표지를 이용하여 감염 관련 항원 또는 항체를 정량적으로 검출하는 면역화학적 진단법",
+        "sensitivity_range": "85-99%",
+        "specificity_range": "90-99%",
+        "turnaround_time": "3-5시간",
+        "advantages": [
+            "높은 처리량 (96/384 well)",
+            "정량 분석 가능",
+            "표준화 및 자동화 용이",
+            "비교적 저비용",
+            "다양한 검체 유형 적용 가능"
+        ],
+        "limitations": [
+            "3-5시간 소요",
+            "후크 효과 (hook effect) 가능",
+            "교차 반응 위험",
+            "콜드체인 시약 관리 필요",
+            "window period 동안 위음성"
+        ],
+        "applications": [
+            "HIV 항체 선별 검사",
+            "HBsAg/anti-HBs 검출",
+            "뎅기 NS1 항원 검출",
+            "백신 면역원성 평가",
+            "사이토카인 정량 (면역 반응 모니터링)"
+        ],
+        "required_equipment": [
+            "마이크로플레이트 리더기",
+            "자동 세척기",
+            "인큐베이터 (37도C)",
+            "마이크로플레이트 (코팅 완료)",
+            "표준 곡선용 calibrator 세트"
+        ]
+    },
+    {
+        "type": "lateral_flow",
+        "name": "측면 유동 면역분석 (신속항원검사)",
+        "description": "모세관 현상을 이용한 면역크로마토그래피 기반 신속 검출 스트립으로 현장에서 15-20분 내 결과 확인 가능",
+        "sensitivity_range": "60-95%",
+        "specificity_range": "95-99%",
+        "turnaround_time": "15-20분",
+        "advantages": [
+            "초신속 결과 (15-20분)",
+            "장비 불필요",
+            "상온 보관 가능",
+            "자가검사 가능",
+            "대규모 선별에 적합"
+        ],
+        "limitations": [
+            "PCR 대비 낮은 민감도",
+            "정량 불가 (정성/반정량만)",
+            "주관적 육안 판독",
+            "후크 효과",
+            "바이러스 부하 낮을 때 위음성"
+        ],
+        "applications": [
+            "COVID-19 자가진단 키트",
+            "말라리아 신속진단검사 (RDT)",
+            "인플루엔자 A/B 신속 검사",
+            "뎅기 NS1/IgM/IgG 검출",
+            "연쇄상구균 인두염 신속 진단"
+        ],
+        "required_equipment": [
+            "측면유동 스트립 카세트",
+            "검체 채취 도구 (면봉, 란셋 등)",
+            "추출 완충액",
+            "타이머",
+            "디지털 리더기 (선택사항, 정량화용)"
+        ]
+    },
+    {
+        "type": "CLIA",
+        "name": "화학발광면역측정법",
+        "description": "화학발광 표지를 이용한 고감도 자동화 면역 측정법으로 대량 검체의 고처리량 정밀 분석에 최적화",
+        "sensitivity_range": "95-99.9%",
+        "specificity_range": "98-99.9%",
+        "turnaround_time": "30분-2시간 (자동화)",
+        "advantages": [
+            "매우 높은 감도 (ELISA 대비 10-100배)",
+            "완전 자동화 대량 처리",
+            "넓은 동적 범위",
+            "높은 재현성",
+            "24시간 연속 운영 가능"
+        ],
+        "limitations": [
+            "고가 전용 장비 필요",
+            "전용 시약만 사용 가능",
+            "높은 유지보수 비용",
+            "현장검사 부적합",
+            "장비 초기 투자비용 높음"
+        ],
+        "applications": [
+            "감염병 선별검사 (HIV, HBV, HCV 동시)",
+            "프로칼시토닌 (PCT) 패혈증 마커",
+            "TORCH 패널 (임산부 감염 선별)",
+            "매독 (RPR/TPHA) 자동화 검사",
+            "코르티솔/갑상선 호르몬 (감염 합병증)"
+        ],
+        "required_equipment": [
+            "자동 화학발광 분석기 (Abbott Alinity, Roche cobas, Siemens Atellica)",
+            "전용 시약 카트리지",
+            "검체 자동 분주기",
+            "LIS (검사정보시스템) 연동",
+            "정도관리 물질"
+        ]
+    },
+    {
+        "type": "culture",
+        "name": "미생물 배양 및 동정",
+        "description": "혈액, 객담, 소변 등 임상 검체를 배양하여 원인 병원체를 분리하고 생화학적/질량분석으로 동정하는 전통적 gold standard",
+        "sensitivity_range": "70-95%",
+        "specificity_range": "99-100%",
+        "turnaround_time": "24-72시간",
+        "advantages": [
+            "살아있는 병원체 분리 (후속 검사 가능)",
+            "항생제 감수성 검사 (AST) 연계",
+            "gold standard 진단법",
+            "넓은 검출 범위 (알 수 없는 병원체)",
+            "역학 조사용 균주 보존 가능"
+        ],
+        "limitations": [
+            "긴 소요 시간 (24-72시간, 결핵은 수 주)",
+            "사전 항생제 투여 시 위음성",
+            "오염 위험",
+            "난배양 미생물 검출 불가",
+            "생물안전 시설 필요"
+        ],
+        "applications": [
+            "패혈증 원인균 동정 (혈액배양)",
+            "요로감염 원인균 배양",
+            "객담 배양 (폐렴, 결핵)",
+            "상처 감염 배양",
+            "뇌척수액 배양 (수막염)"
+        ],
+        "required_equipment": [
+            "자동 혈액배양 장비 (BacT/ALERT, BACTEC)",
+            "CO2 인큐베이터",
+            "배양 배지 (혈액한천, MacConkey 등)",
+            "MALDI-TOF 질량분석기 (동정용)",
+            "BSL-2/3 실험실"
+        ]
+    },
+    {
+        "type": "mass_spec",
+        "name": "MALDI-TOF 질량분석 동정",
+        "description": "매트릭스 보조 레이저 탈착 이온화 비행시간 질량분석법으로 배양된 미생물의 단백질 지문을 분석하여 신속 동정",
+        "sensitivity_range": "90-99%",
+        "specificity_range": "95-99.9%",
+        "turnaround_time": "수분 (배양 후)",
+        "advantages": [
+            "초신속 동정 (배양 후 수 분)",
+            "운영 비용 매우 저렴 (검체당)",
+            "광범위 미생물 DB (세균, 진균, 마이코박테리아)",
+            "최소한의 검체 요구량",
+            "높은 정확도"
+        ],
+        "limitations": [
+            "고가 장비 초기 투자",
+            "배양 단계 필수 (직접 검체 검출 제한적)",
+            "혼합 감염 분별 어려움",
+            "일부 희귀 균종 DB 부족",
+            "항생제 내성 정보 미제공"
+        ],
+        "applications": [
+            "배양 집락의 신속 균 동정",
+            "혈액배양 양성 검체 직접 동정",
+            "마이코박테리아 종 동정",
+            "진균 (효모/사상균) 동정",
+            "혐기성 세균 동정"
+        ],
+        "required_equipment": [
+            "MALDI-TOF MS (Bruker Biotyper, VITEK MS)",
+            "매트릭스 용액 (HCCA)",
+            "타겟 플레이트",
+            "미생물 DB 라이선스",
+            "보정용 표준균주 (BTS)"
+        ]
+    },
+    {
+        "type": "biosensor",
+        "name": "바이오센서 기반 검출",
+        "description": "생체 인식 요소(항체, 앱타머, 핵산)와 신호 변환기를 결합하여 병원체 또는 바이오마커를 실시간으로 검출하는 센서 기술",
+        "sensitivity_range": "80-99%",
+        "specificity_range": "85-98%",
+        "turnaround_time": "5-30분",
+        "advantages": [
+            "실시간 검출 가능",
+            "라벨프리 (label-free) 분석 가능",
+            "소형화/웨어러블 구현 가능",
+            "연속 모니터링 적합",
+            "최소 검체 전처리"
+        ],
+        "limitations": [
+            "비특이 결합 간섭",
+            "센서 표면 안정성 이슈",
+            "상용화 어려움",
+            "복잡한 검체 매트릭스 효과",
+            "재현성 검증 필요"
+        ],
+        "applications": [
+            "바이러스 실시간 현장 검출",
+            "독소/바이오마커 모니터링",
+            "환경 수질 병원체 감시",
+            "식품 안전 오염균 검사",
+            "항생제 잔류량 검출"
+        ],
+        "required_equipment": [
+            "SPR (표면 플라즈몬 공명) 장비 또는 전기화학 워크스테이션",
+            "센서 칩/전극",
+            "인식 요소 (항체, 앱타머, MIP 등)",
+            "신호 처리 소프트웨어",
+            "마이크로플루이딕 셀 (선택사항)"
+        ]
+    },
+    {
+        "type": "sequencing",
+        "name": "전장 유전체 시퀀싱 (WGS)",
+        "description": "병원체의 전체 유전체를 차세대 시퀀싱으로 해독하여 유전형, 계통, 내성 유전자, 독력 인자를 종합 분석",
+        "sensitivity_range": "95-99%",
+        "specificity_range": "99-100%",
+        "turnaround_time": "24-72시간 (라이브러리 준비+시퀀싱+분석)",
+        "advantages": [
+            "가장 포괄적인 유전 정보",
+            "역학 조사 및 계통 분석 (phylogenetics)",
+            "내성 유전자 전체 프로파일",
+            "신종/변이 병원체 특성 규명",
+            "전파 경로 추적 가능"
+        ],
+        "limitations": [
+            "고비용 (시약 + 장비)",
+            "생물정보학 전문 인력 필요",
+            "결과 해석 복잡",
+            "긴 소요 시간 (수일)",
+            "표준화된 분석 파이프라인 부족"
+        ],
+        "applications": [
+            "감염병 유행 역학 조사",
+            "내성 유전자 프로파일링 (AMR)",
+            "SARS-CoV-2 변이주 감시",
+            "결핵균 약제 내성 검사",
+            "식중독 원인 추적"
+        ],
+        "required_equipment": [
+            "NGS 장비 (Illumina MiSeq/NextSeq, Oxford Nanopore MinION)",
+            "라이브러리 준비 키트",
+            "고성능 서버/클라우드 (분석용)",
+            "생물정보학 파이프라인 (BWA, SPAdes, Kraken2 등)",
+            "핵산 추출 및 QC 장비 (Qubit, Bioanalyzer)"
+        ]
+    },
+    {
+        "type": "metagenomics",
+        "name": "메타게놈 차세대 시퀀싱 (mNGS)",
+        "description": "임상 검체에서 직접 모든 핵산을 비편향적으로 시퀀싱하여 가설 없이 알려지지 않은 병원체까지 검출하는 비표적 분자진단법",
+        "sensitivity_range": "70-95%",
+        "specificity_range": "85-98%",
+        "turnaround_time": "24-96시간",
+        "advantages": [
+            "비편향적 검출 (가설 불필요)",
+            "신종/희귀 병원체 발견 가능",
+            "공동 감염 동시 검출",
+            "숙주 면역 반응 동시 분석 가능",
+            "배양 불가능 미생물 검출"
+        ],
+        "limitations": [
+            "매우 높은 비용",
+            "인간 유래 서열 과다 (>99%)",
+            "복잡한 데이터 분석 파이프라인",
+            "오염 서열 구별 어려움",
+            "민감도가 표적 PCR 대비 낮음"
+        ],
+        "applications": [
+            "원인 불명 감염의 진단",
+            "뇌수막염/뇌염 원인 규명",
+            "면역저하 환자 기회감염 진단",
+            "신종 바이러스 발견 및 특성 규명",
+            "만성 감염 원인 탐색"
+        ],
+        "required_equipment": [
+            "NGS 장비 (Illumina NovaSeq, Oxford Nanopore)",
+            "숙주 서열 제거 키트 (NEBNext, MolYsis)",
+            "고성능 컴퓨팅 환경 (HPC/클라우드)",
+            "메타게놈 분석 파이프라인 (Kraken2, MetaPhlAn, CZID)",
+            "핵산 추출 및 라이브러리 준비 키트"
+        ]
+    },
+    {
+        "type": "serology",
+        "name": "혈청학적 항체 검사",
+        "description": "환자 혈청 내 병원체 특이 항체(IgM/IgG/IgA)를 검출하여 감염 이력, 면역 상태, 감염 시기를 판단하는 면역진단법",
+        "sensitivity_range": "80-98%",
+        "specificity_range": "90-99%",
+        "turnaround_time": "1-4시간",
+        "advantages": [
+            "감염 이력 및 면역 상태 확인",
+            "급성/만성 감염 시기 감별 (IgM vs IgG)",
+            "혈청역학 조사에 적합",
+            "백신 접종 후 면역 반응 평가",
+            "비교적 간편한 검사"
+        ],
+        "limitations": [
+            "항체 생성까지 window period 존재",
+            "교차 반응 (유사 병원체 간)",
+            "면역저하 환자에서 위음성",
+            "과거 감염과 현재 감염 구별 어려움",
+            "정량적 해석 기준 표준화 부족"
+        ],
+        "applications": [
+            "COVID-19 항체 검사 (anti-S, anti-N)",
+            "뎅기열 IgM/IgG 감별 (1차/2차 감염)",
+            "EBV (Epstein-Barr virus) 감염 시기 판단",
+            "매독 선별 (RPR) 및 확인 (FTA-ABS)",
+            "톡소플라즈마 감염 선별 (임산부)"
+        ],
+        "required_equipment": [
+            "ELISA 리더기 또는 자동 면역분석기",
+            "혈청 분리 장비 (원심분리기)",
+            "항원 코팅 플레이트/키트",
+            "접합체 (conjugate) 시약",
+            "양성/음성 대조 혈청"
+        ]
+    },
+    {
+        "type": "antimicrobial_susceptibility",
+        "name": "항균제 감수성 시험 (AST)",
+        "description": "분리된 병원체에 대한 항균제 감수성을 측정하여 적절한 치료 항균제를 선정하고 내성 패턴을 감시하는 필수 검사",
+        "sensitivity_range": "90-99% (표현형 기준)",
+        "specificity_range": "95-99%",
+        "turnaround_time": "16-24시간 (배양 후)",
+        "advantages": [
+            "최적 치료 항균제 선정 근거 제공",
+            "내성 패턴 역학 감시",
+            "CLSI/EUCAST 국제 표준 판정 기준",
+            "MIC 정량 측정 가능",
+            "자동화 시스템 연동"
+        ],
+        "limitations": [
+            "배양 분리 필수 (추가 1-2일)",
+            "느린 성장 미생물 어려움 (결핵 등)",
+            "이질 내성 (heteroresistance) 검출 제한",
+            "새로운 항균제 breakpoint 업데이트 지연",
+            "바이오필름 내성 반영 어려움"
+        ],
+        "applications": [
+            "MRSA (메티실린 내성 황색포도알균) 감수성",
+            "VRE (반코마이신 내성 장알균) 감수성",
+            "ESBL/카바페넴 내성 그람음성균 감수성",
+            "다제 내성 결핵균 (MDR-TB) 약제 감수성",
+            "진균 항진균제 감수성 (칸디다, 아스페르길루스)"
+        ],
+        "required_equipment": [
+            "자동 AST 장비 (VITEK 2, Phoenix M50, Sensititre)",
+            "디스크 확산법 자재 (Mueller-Hinton agar, 항균제 디스크)",
+            "MIC 판독 장비",
+            "McFarland 탁도계",
+            "CLSI/EUCAST breakpoint 테이블"
+        ]
+    },
+    {
+        "type": "microfluidic_POC",
+        "name": "미세유체 현장진단 플랫폼",
+        "description": "미세유체 기반 통합 진단 칩으로 검체 전처리, 핵산 추출, 증폭, 검출을 단일 카트리지에서 자동 수행하는 sample-to-answer 현장 분자진단",
+        "sensitivity_range": "92-99%",
+        "specificity_range": "97-99.9%",
+        "turnaround_time": "15분-2시간",
+        "advantages": [
+            "완전 통합 sample-to-answer",
+            "최소 검체량 및 시약 소모",
+            "현장 분자진단 (near-patient) 가능",
+            "교차 오염 최소화 (밀폐 카트리지)",
+            "숙련도 낮은 인력도 운영 가능"
+        ],
+        "limitations": [
+            "카트리지/소모품 비용 높음",
+            "기포/막힘 등 유체 제어 문제",
+            "대량 검체 처리에 부적합",
+            "카트리지 상온 보관 제한",
+            "멀티플렉스 타겟 수 제한"
+        ],
+        "applications": [
+            "응급실 감염병 신속 진단",
+            "결핵 및 리팜피신 내성 검출 (GeneXpert MTB/RIF)",
+            "HIV 바이러스 부하 현장 측정",
+            "인플루엔자/SARS-CoV-2 현장 감별",
+            "STI (성매개감염) 현장 진단"
+        ],
+        "required_equipment": [
+            "GeneXpert, Abbott ID NOW, cobas Liat 등 플랫폼",
+            "전용 카트리지/시약",
+            "검체 채취 도구",
+            "전원 공급 장치",
+            "결과 전송 네트워크 (LIS 연동)"
+        ]
+    }
+]

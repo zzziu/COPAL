@@ -1,0 +1,152 @@
+[
+  {
+    "name": "TLR-MAMPs Signaling",
+    "category": "immune_modulation",
+    "description": "Toll-like receptor recognition of microbe-associated molecular patterns (LPS, peptidoglycan, flagellin) activating NF-kB and MAPK signaling cascades for innate immune defense",
+    "host_component": "Epithelial cells, Dendritic cells, Macrophages",
+    "microbial_factor": "LPS, Peptidoglycan, Flagellin, CpG DNA, dsRNA",
+    "mechanism": "Pattern recognition receptor (PRR) engagement triggers MyD88/TRIF-dependent signaling, NF-kB activation, and pro-inflammatory cytokine production",
+    "key_molecules": ["TLR2", "TLR4", "TLR5", "TLR9", "MyD88", "TRIF", "NF-kB", "TNF-alpha", "IL-6", "IL-1beta"],
+    "experimental_approach": "Reporter cell assays (HEK-TLR), ELISA for cytokine profiling, NF-kB luciferase reporter, TLR knockout mice, flow cytometry for immune cell activation"
+  },
+  {
+    "name": "SCFA-Mediated Treg Induction",
+    "category": "immune_modulation",
+    "description": "Short-chain fatty acids (butyrate, propionate, acetate) produced by gut commensals promote regulatory T cell differentiation and suppress inflammation via HDAC inhibition and GPR43/GPR109A signaling",
+    "host_component": "Colonic Tregs, Dendritic cells, Epithelial cells",
+    "microbial_factor": "Butyrate, Propionate, Acetate (from Clostridia, Faecalibacterium, Roseburia)",
+    "mechanism": "SCFAs inhibit HDAC activity enhancing FOXP3 expression; GPR43/GPR109A activation on DCs promotes tolerogenic phenotype and IL-10 production",
+    "key_molecules": ["Butyrate", "GPR43 (FFAR2)", "GPR109A (HCAR2)", "HDAC", "FOXP3", "IL-10", "TGF-beta", "Treg"],
+    "experimental_approach": "SCFA supplementation in gnotobiotic mice, FOXP3+ Treg quantification by flow cytometry, HDAC activity assay, GPR43 knockout models, colonic lamina propria lymphocyte isolation"
+  },
+  {
+    "name": "IgA-Microbiome Feedback Loop",
+    "category": "immune_modulation",
+    "description": "Secretory IgA (sIgA) shapes gut microbiome composition through immune exclusion, while commensal bacteria stimulate IgA class switching in Peyer's patches and isolated lymphoid follicles",
+    "host_component": "Peyer's patches, Lamina propria plasma cells, M cells",
+    "microbial_factor": "Segmented filamentous bacteria (SFB), Bacteroides, Lactobacillus",
+    "mechanism": "T-dependent and T-independent IgA induction in gut-associated lymphoid tissue (GALT); sIgA binds commensal surface antigens for immune exclusion and biofilm promotion",
+    "key_molecules": ["sIgA", "pIgR", "APRIL", "BAFF", "AID", "J-chain", "TGF-beta", "TACI"],
+    "experimental_approach": "IgA-seq (IgA-coated bacteria sorting + 16S sequencing), ELISPOT for IgA-secreting cells, AID-knockout mice, fecal sIgA ELISA, Peyer's patch immunofluorescence"
+  },
+  {
+    "name": "Tight Junction Regulation by Microbiota",
+    "category": "barrier_function",
+    "description": "Commensal bacteria maintain epithelial barrier integrity through tight junction protein regulation, while dysbiosis and pathobionts increase intestinal permeability ('leaky gut')",
+    "host_component": "Intestinal epithelial cells, Tight junction complex",
+    "microbial_factor": "Lactobacillus rhamnosus, Akkermansia muciniphila (barrier protective); Clostridium perfringens, E. coli (barrier disrupting)",
+    "mechanism": "Beneficial microbes upregulate ZO-1, occludin, claudin expression via PKC and AMPK pathways; pathogens secrete toxins (e.g., zonulin inducers) disrupting TJ assembly",
+    "key_molecules": ["ZO-1", "Occludin", "Claudin-1", "Claudin-2", "Zonulin", "PKC", "AMPK", "MLCK", "E-cadherin"],
+    "experimental_approach": "Transepithelial electrical resistance (TEER) measurement, FITC-dextran permeability assay, immunofluorescence for TJ proteins, Ussing chamber, Caco-2/HT-29 cell co-culture with bacteria"
+  },
+  {
+    "name": "Bile Acid-FXR Signaling",
+    "category": "metabolic_crosstalk",
+    "description": "Gut microbiota deconjugate and transform primary bile acids into secondary bile acids (deoxycholic acid, lithocholic acid) that activate FXR and TGR5 receptors modulating host metabolism and immune tone",
+    "host_component": "Hepatocytes, Ileal enterocytes, Immune cells",
+    "microbial_factor": "Clostridium scindens, Bacteroides, Lactobacillus (bile salt hydrolase producers)",
+    "mechanism": "Microbial BSH deconjugates bile acids; 7alpha-dehydroxylation generates secondary BAs; FXR activation regulates BA synthesis (FGF19 feedback), lipid/glucose metabolism; TGR5 modulates macrophage inflammation",
+    "key_molecules": ["FXR", "TGR5", "FGF19", "BSH", "DCA", "LCA", "CDCA", "CYP7A1", "SHP"],
+    "experimental_approach": "Bile acid profiling by LC-MS/MS, BSH activity assay, FXR reporter assay, FXR/TGR5 knockout mice, germ-free colonization with BSH+/- strains, serum FGF19 ELISA"
+  },
+  {
+    "name": "Tryptophan-AhR Pathway",
+    "category": "metabolic_crosstalk",
+    "description": "Microbial metabolism of dietary tryptophan produces indole derivatives (indole-3-aldehyde, indole-3-propionic acid) that activate aryl hydrocarbon receptor (AhR) to maintain mucosal immunity and barrier function",
+    "host_component": "ILC3, Th17 cells, Intestinal epithelial cells, Intraepithelial lymphocytes",
+    "microbial_factor": "Lactobacillus reuteri, Peptostreptococcus, Clostridium sporogenes (tryptophan metabolizers)",
+    "mechanism": "Microbial tryptophanase and other enzymes convert tryptophan to indoles; AhR activation in ILC3 promotes IL-22 production for epithelial antimicrobial peptide expression and barrier repair",
+    "key_molecules": ["AhR", "IL-22", "Indole-3-aldehyde (IAld)", "Indole-3-propionic acid (IPA)", "Indole-3-acetic acid (IAA)", "RegIIIgamma", "CYP1A1", "IDO1", "Kynurenine"],
+    "experimental_approach": "AhR reporter assay, tryptophan metabolite profiling by LC-MS, AhR knockout mice, IL-22 ELISA, ILC3 flow cytometry, Lactobacillus reuteri mono-colonization in germ-free mice"
+  },
+  {
+    "name": "Gut-Brain Axis via Vagus Nerve",
+    "category": "neuroimmune_axis",
+    "description": "Gut microbiota communicate with the central nervous system through vagal afferent signaling, microbial metabolites (SCFAs, tryptophan metabolites), and enteric nervous system modulation affecting mood, cognition, and behavior",
+    "host_component": "Vagus nerve, Enteric nervous system, Enterochromaffin cells, Microglia",
+    "microbial_factor": "Lactobacillus, Bifidobacterium, Bacteroides (psychobiotics); SCFAs, Tryptophan metabolites, GABA",
+    "mechanism": "Enteroendocrine cells sense microbial metabolites and relay signals via vagal afferents; microbial-derived neurotransmitters (serotonin, GABA, dopamine) modulate ENS and CNS; SCFAs cross BBB affecting microglia and neuroinflammation",
+    "key_molecules": ["Serotonin (5-HT)", "GABA", "Dopamine", "BDNF", "Vagus nerve", "TPH1", "Enterochromaffin cells", "CRH", "Cortisol"],
+    "experimental_approach": "Vagotomy models, germ-free behavioral testing (elevated plus maze, forced swim test), fecal microbiota transplant, brain monoamine HPLC, gut hormone ELISA, EEG/fMRI, probiotic intervention trials"
+  },
+  {
+    "name": "Colonization Resistance",
+    "category": "colonization_resistance",
+    "description": "Commensal microbiota prevent pathogen colonization through nutrient competition, antimicrobial compound production, bile acid modification, and immune priming creating a protective ecosystem",
+    "host_component": "Intestinal epithelium, Innate immune cells, Mucus layer",
+    "microbial_factor": "Bacteroides thetaiotaomicron (nutrient competition), Clostridium scindens (secondary BA), Lactobacillus (bacteriocins)",
+    "mechanism": "Commensals deplete nutrients (glycans, iron) needed by pathogens; produce bacteriocins and secondary bile acids toxic to pathogens; train innate immunity via IL-22/RegIIIgamma axis; maintain mucus layer integrity",
+    "key_molecules": ["RegIIIgamma", "Defensins", "Bacteriocins", "Secondary bile acids", "IL-22", "Fucosylated glycans", "Siderophores", "Lipocalin-2"],
+    "experimental_approach": "Competitive colonization assays in gnotobiotic mice, antibiotic-induced dysbiosis + pathogen challenge (C. difficile, Salmonella), metagenomics, metabolomics, CFU enumeration, in vivo bioluminescence imaging"
+  },
+  {
+    "name": "Bacteriocin-Mediated Competition",
+    "category": "colonization_resistance",
+    "description": "Commensal bacteria produce antimicrobial peptides (bacteriocins) that selectively kill or inhibit growth of closely related species and pathogens, shaping community composition and providing colonization resistance",
+    "host_component": "Gut lumen, Mucosal niche",
+    "microbial_factor": "Lactobacillus (plantaricin, lactacin), Enterococcus (enterocin), E. coli (colicins, microcins)",
+    "mechanism": "Bacteriocins form pores in target cell membranes or inhibit cell wall synthesis; narrow-spectrum activity shapes niche competition; some bacteriocins modulate host immune responses",
+    "key_molecules": ["Nisin", "Plantaricin", "Colicin", "Microcin", "Thuricin CD", "Enterocin", "Lantibiotics", "Class II bacteriocins"],
+    "experimental_approach": "Bacteriocin activity assay (agar diffusion, MIC), bacteriocin gene cluster identification (BAGEL, antiSMASH), co-culture competition assays, heterologous expression, purification and structural characterization"
+  },
+  {
+    "name": "Quorum Sensing-Host Crosstalk",
+    "category": "colonization_resistance",
+    "description": "Bacterial quorum sensing (QS) molecules (AHLs, AI-2, AIP) are sensed by host cells, modulating immune responses, epithelial gene expression, and inter-kingdom communication in the gut ecosystem",
+    "host_component": "Intestinal epithelial cells, Macrophages, Neutrophils",
+    "microbial_factor": "Pseudomonas (3-oxo-C12-HSL), Vibrio (AI-2), Staphylococcus (AIP), gut commensals (AI-2)",
+    "mechanism": "AHL molecules activate host PPAR-gamma and NF-kB pathways; AI-2 modulates epithelial tight junctions and cytokine production; host lactonases and paraoxonases degrade QS signals for quorum quenching",
+    "key_molecules": ["AHL (N-acyl homoserine lactone)", "AI-2 (Autoinducer-2)", "AIP (Autoinducing peptide)", "PPAR-gamma", "Paraoxonase (PON)", "LuxS", "LasR", "NF-kB"],
+    "experimental_approach": "QS reporter strains (biosensors), LC-MS for AHL quantification, host cell stimulation with purified QS molecules, transcriptomics, PON activity assay, QS gene knockout mutants"
+  },
+  {
+    "name": "Mucosal Immune Training (Trained Immunity)",
+    "category": "immune_modulation",
+    "description": "Commensal microbiota induce long-lasting epigenetic reprogramming of innate immune cells (macrophages, monocytes) through trained immunity mechanisms, enhancing or modulating responses to subsequent infections",
+    "host_component": "Monocytes, Macrophages, Innate immune progenitors (bone marrow)",
+    "microbial_factor": "beta-glucan (fungal), Peptidoglycan, BCG, Commensal metabolites",
+    "mechanism": "Microbial ligands induce H3K4me3 and H3K27ac epigenetic modifications at inflammatory gene promoters via mTOR/HIF-1alpha pathway; metabolic shift to aerobic glycolysis; bone marrow progenitor reprogramming for systemic trained immunity",
+    "key_molecules": ["H3K4me3", "H3K27ac", "mTOR", "HIF-1alpha", "Dectin-1", "NOD2", "Mevalonate pathway", "Fumarate", "Itaconate"],
+    "experimental_approach": "In vitro trained immunity model (primary monocytes + beta-glucan/LPS restimulation), ChIP-seq for histone marks, ATAC-seq, Seahorse metabolic flux, bone marrow transplant in germ-free mice, cytokine restimulation assay"
+  },
+  {
+    "name": "Paneth Cell-Microbiome Interaction",
+    "category": "barrier_function",
+    "description": "Paneth cells at the crypt base sense microbial signals via NOD2/TLRs and secrete antimicrobial peptides (defensins, lysozyme) into the crypt lumen, shaping the spatial organization and composition of the small intestinal microbiome",
+    "host_component": "Paneth cells, Small intestinal crypts",
+    "microbial_factor": "Muramyl dipeptide (MDP), LPS, Small intestinal commensals",
+    "mechanism": "NOD2 recognition of MDP triggers alpha-defensin (HD5, HD6) secretion; TLR-MyD88 signaling activates lysozyme and REG3 family; Paneth cell dysfunction (NOD2 mutations) leads to dysbiosis and Crohn's susceptibility",
+    "key_molecules": ["HD5 (alpha-defensin 5)", "HD6", "Lysozyme", "REG3alpha", "REG3gamma", "NOD2", "Wnt signaling", "MMP7"],
+    "experimental_approach": "Paneth cell isolation and secretion assay, immunohistochemistry for defensins, NOD2 knockout mice, cryptdin expression by qPCR, organoid culture with bacterial stimulation, spatial transcriptomics"
+  },
+  {
+    "name": "Goblet Cell Mucin Secretion",
+    "category": "barrier_function",
+    "description": "Goblet cells produce and secrete mucins (MUC2) forming a protective mucus barrier that physically separates luminal bacteria from the epithelium; microbiota composition and metabolites regulate mucin glycosylation and secretion dynamics",
+    "host_component": "Goblet cells, Mucus layer (inner dense, outer loose)",
+    "microbial_factor": "Akkermansia muciniphila (mucin degrader/stimulator), Bacteroides (glycan forager), Ruminococcus (mucin degrader)",
+    "mechanism": "Inner mucus layer is sterile and dense (MUC2 polymerized); outer layer is colonized by commensals; microbial SCFAs and flagellin stimulate MUC2 transcription and secretion; Akkermansia paradoxically strengthens barrier by stimulating mucin turnover",
+    "key_molecules": ["MUC2", "MUC5AC", "Trefoil factors (TFF3)", "FCGBP", "CLCA1", "Meprin-beta", "Core glycosyltransferases", "Sialytransferases"],
+    "experimental_approach": "Alcian blue/PAS staining for mucus, MUC2 immunofluorescence, mucus thickness measurement (confocal, Carnoy's fixation), MUC2 knockout mice, ex vivo mucus penetration assay with fluorescent bacteria, goblet cell quantification"
+  },
+  {
+    "name": "Epithelial-Mesenchymal Crosstalk in Gut Repair",
+    "category": "barrier_function",
+    "description": "Microbiota-driven epithelial injury and repair involves crosstalk between intestinal stem cells, mesenchymal niche cells, and immune cells; microbial signals modulate Wnt/Notch/BMP pathways controlling epithelial regeneration and crypt homeostasis",
+    "host_component": "Intestinal stem cells (Lgr5+), Mesenchymal cells, Myofibroblasts",
+    "microbial_factor": "Commensal-derived metabolites (lactate, SCFAs), Pathogen-induced damage signals",
+    "mechanism": "Commensal lactate promotes Wnt-dependent ISC proliferation; mesenchymal cells provide niche signals (Wnt, R-spondin, BMP antagonists); dysbiosis disrupts stem cell homeostasis leading to impaired repair and potential carcinogenesis",
+    "key_molecules": ["Lgr5", "Wnt3a", "R-spondin", "BMP2/4", "Noggin", "Notch/Dll1", "Lactate", "GPR81", "EGF", "Prostaglandin E2"],
+    "experimental_approach": "Intestinal organoid culture (with/without bacterial lysates), Lgr5-reporter mice, ISC quantification by flow cytometry, Wnt reporter assay (TOPflash), BrdU incorporation, wound healing assay, single-cell RNA-seq of crypt-villus axis"
+  },
+  {
+    "name": "Type 3 Immunity and Microbiome",
+    "category": "immune_modulation",
+    "description": "The IL-17/IL-22 axis of type 3 immunity is critically shaped by gut microbiota, particularly segmented filamentous bacteria (SFB) for Th17 and commensals for ILC3, maintaining mucosal defense and homeostasis",
+    "host_component": "Th17 cells, ILC3, Dendritic cells, Intestinal epithelium",
+    "microbial_factor": "Segmented filamentous bacteria (SFB), Citrobacter rodentium, Candida albicans",
+    "mechanism": "SFB adhesion to ileal epithelium triggers SAA1/2 production, activating DCs for Th17 polarization via IL-6/IL-23; ILC3s respond to commensal signals via AhR and IL-23R producing IL-22 for epithelial antimicrobial defense",
+    "key_molecules": ["IL-17A", "IL-17F", "IL-22", "IL-23", "ROR-gamma-t", "SAA1", "SAA2", "AhR", "RegIIIgamma", "RegIIIbeta", "Lipocalin-2"],
+    "experimental_approach": "SFB mono-colonization in germ-free mice, Th17/ILC3 quantification by flow cytometry (RORgt intracellular), IL-17/IL-22 ELISA, RegIII expression by qPCR, Citrobacter rodentium infection model, anti-IL-23 antibody treatment"
+  }
+]

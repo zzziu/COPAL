@@ -1,0 +1,152 @@
+[
+    {
+        "name": "Kinase Inhibitor Target",
+        "category": "kinase",
+        "description": "단백질 인산화효소 억제 타겟으로, 세포 신호전달 경로의 핵심 조절자",
+        "application": "암, 자가면역질환, 염증성 질환의 표적 치료제 개발",
+        "platforms": ["small molecule", "covalent inhibitor", "allosteric inhibitor", "PROTAC"],
+        "key_metrics": ["IC50", "selectivity index", "kinome-wide profiling", "residence time"],
+        "advantages": ["well-validated target class", "extensive structural data", "established screening platforms", "multiple approved drugs"],
+        "limitations": ["selectivity challenges", "resistance mutations", "kinase redundancy", "off-target toxicity"]
+    },
+    {
+        "name": "GPCR Modulator Target",
+        "category": "GPCR",
+        "description": "G단백질 결합 수용체 조절 타겟으로, 약물 타겟의 약 34%를 차지하는 최대 타겟 군",
+        "application": "CNS 질환, 심혈관 질환, 대사 질환, 통증 치료제 개발",
+        "platforms": ["small molecule", "biased agonist", "allosteric modulator", "nanobody"],
+        "key_metrics": ["binding affinity (Ki)", "functional potency (EC50)", "biased signaling ratio", "receptor occupancy"],
+        "advantages": ["largest druggable target family", "rich pharmacology", "biased signaling opportunities", "structural revolution via cryo-EM"],
+        "limitations": ["ligand promiscuity", "desensitization", "constitutive activity", "complex signaling networks"]
+    },
+    {
+        "name": "Ion Channel Modulator Target",
+        "category": "ion_channel",
+        "description": "이온 채널 조절 타겟으로, 세포막 전기 신호 전달의 핵심 요소",
+        "application": "통증, 간질, 부정맥, 신경근육 질환 치료제 개발",
+        "platforms": ["small molecule", "peptide toxin", "monoclonal antibody", "antisense oligonucleotide"],
+        "key_metrics": ["patch-clamp IC50", "state-dependent block", "use-dependency", "subtype selectivity"],
+        "advantages": ["clear electrophysiology endpoints", "genetic validation", "state-dependent targeting", "natural product leads"],
+        "limitations": ["electrophysiology throughput", "subtype selectivity", "cardiac safety (hERG)", "CNS penetration requirements"]
+    },
+    {
+        "name": "Nuclear Receptor Target",
+        "category": "nuclear_receptor",
+        "description": "핵수용체 타겟으로, 유전자 전사를 직접 조절하는 리간드 의존성 전사인자",
+        "application": "대사 질환, 암, 염증, 내분비 질환 치료제 개발",
+        "platforms": ["small molecule agonist/antagonist", "SERM/SARM", "inverse agonist", "coregulator peptide"],
+        "key_metrics": ["transactivation EC50", "coregulator recruitment", "gene expression profiling", "tissue selectivity"],
+        "advantages": ["well-defined ligand binding domain", "crystal structure availability", "tissue-selective modulation", "biomarker-rich"],
+        "limitations": ["pleiotropic effects", "metabolic activation", "endocrine disruption risk", "slow onset of action"]
+    },
+    {
+        "name": "Protease Inhibitor Target",
+        "category": "protease",
+        "description": "단백질 분해효소 억제 타겟으로, 질병 관련 단백질 절단 과정을 차단",
+        "application": "바이러스 감염, 암, 심혈관 질환, 신경퇴행성 질환 치료제 개발",
+        "platforms": ["peptidomimetic", "small molecule", "mechanism-based inhibitor", "macrocyclic inhibitor"],
+        "key_metrics": ["Ki/IC50", "mechanism of inhibition", "protease selectivity", "metabolic stability"],
+        "advantages": ["clear enzymatic assays", "transition state design", "successful drug class (HIV, HCV)", "structural biology support"],
+        "limitations": ["substrate mimicry challenges", "broad protease selectivity", "peptidic nature of early leads", "resistance development"]
+    },
+    {
+        "name": "Epigenetic Target",
+        "category": "epigenetic_target",
+        "description": "후성유전학적 타겟으로, DNA 메틸화 및 히스톤 변형을 조절하여 유전자 발현 제어",
+        "application": "암, 신경퇴행성 질환, 자가면역질환 치료제 개발",
+        "platforms": ["small molecule", "PROTAC", "antisense oligonucleotide", "CRISPR epigenome editing"],
+        "key_metrics": ["enzymatic IC50", "cellular mark reduction", "gene reactivation", "chromatin accessibility"],
+        "advantages": ["reversible modifications", "combination therapy potential", "biomarker availability", "emerging structural data"],
+        "limitations": ["target selectivity within families", "genome-wide effects", "slow cellular readouts", "context-dependent function"]
+    },
+    {
+        "name": "Protein-Protein Interaction Target",
+        "category": "protein_protein_interaction",
+        "description": "단백질-단백질 상호작용(PPI) 타겟으로, 세포 내 단백질 복합체 형성을 조절",
+        "application": "암, 자가면역질환, 감염병 치료제 개발",
+        "platforms": ["stapled peptide", "macrocycle", "small molecule", "molecular glue", "bispecific antibody"],
+        "key_metrics": ["binding affinity (Kd)", "alpha-screen IC50", "cellular PPI disruption", "structural hot-spot coverage"],
+        "advantages": ["vast unexplored target space", "disease-relevant interfaces", "molecular glue opportunities", "combination potential"],
+        "limitations": ["flat/large binding interfaces", "low druggability scores", "cellular penetration for peptides", "assay development challenges"]
+    },
+    {
+        "name": "Immune Checkpoint Target",
+        "category": "immune_checkpoint",
+        "description": "면역 체크포인트 타겟으로, T세포 활성화/억제 균형을 조절하여 항종양 면역 유도",
+        "application": "암 면역치료, 자가면역질환 치료제 개발",
+        "platforms": ["monoclonal antibody", "bispecific antibody", "small molecule", "fusion protein"],
+        "key_metrics": ["receptor occupancy", "T cell activation", "tumor PD-L1 expression", "TMB/MSI status"],
+        "advantages": ["durable responses", "biomarker-guided therapy", "combination strategies", "expanding indications"],
+        "limitations": ["immune-related adverse events", "primary/acquired resistance", "biomarker complexity", "high cost of therapy"]
+    },
+    {
+        "name": "Receptor Tyrosine Kinase Target",
+        "category": "receptor_tyrosine_kinase",
+        "description": "수용체 타이로신 키나제 타겟으로, 세포 성장, 분화, 생존 신호를 매개",
+        "application": "암 (EGFR, HER2, VEGFR, MET 등), 섬유화 질환 치료제 개발",
+        "platforms": ["small molecule TKI", "monoclonal antibody", "ADC", "bispecific antibody"],
+        "key_metrics": ["kinase IC50", "autophosphorylation inhibition", "downstream pathway modulation", "mutation coverage"],
+        "advantages": ["genetic driver validation", "companion diagnostics", "multiple modality options", "extensive clinical experience"],
+        "limitations": ["gatekeeper mutations", "bypass pathway activation", "heterogeneity", "skin/GI toxicity"]
+    },
+    {
+        "name": "Phosphatase Target",
+        "category": "phosphatase",
+        "description": "인산가수분해효소 타겟으로, 인산화/탈인산화 균형을 통한 신호전달 조절",
+        "application": "암, 당뇨병, 자가면역질환 치료제 개발",
+        "platforms": ["small molecule", "allosteric inhibitor", "PROTAC", "substrate mimetic"],
+        "key_metrics": ["enzymatic IC50", "selectivity over related phosphatases", "cellular substrate dephosphorylation", "PK/PD relationship"],
+        "advantages": ["validated biology (SHP2, PTP1B)", "allosteric opportunities", "combination with kinase inhibitors", "emerging structural insights"],
+        "limitations": ["highly conserved active sites", "charged inhibitor pharmacokinetics", "redox sensitivity", "historically undruggable"]
+    },
+    {
+        "name": "E3 Ubiquitin Ligase / Degrader Target",
+        "category": "ubiquitin_ligase",
+        "description": "E3 유비퀴틴 리가제 및 표적 단백질 분해 타겟으로, 프로테아좀 경로를 이용한 선택적 단백질 제거",
+        "application": "암, 신경퇴행성 질환, 자가면역질환 치료제 개발 (PROTAC, molecular glue)",
+        "platforms": ["PROTAC", "molecular glue", "LYTAC", "AUTAC", "small molecule E3 modulator"],
+        "key_metrics": ["degradation DC50/Dmax", "ubiquitination rate", "E3 ligase engagement", "neosubstrate selectivity"],
+        "advantages": ["catalytic MOA", "overcomes resistance", "targets undruggable proteins", "event-driven pharmacology"],
+        "limitations": ["hook effect at high doses", "E3 tissue expression", "oral bioavailability of PROTACs", "neosubstrate toxicity risk"]
+    },
+    {
+        "name": "Transporter Target",
+        "category": "transporter",
+        "description": "막 수송체 타겟으로, 이온, 영양소, 약물의 세포막 통과를 조절",
+        "application": "CNS 질환, 당뇨병, 암, 감염병 치료제 개발",
+        "platforms": ["small molecule inhibitor", "small molecule substrate mimic", "monoclonal antibody", "peptide"],
+        "key_metrics": ["transport IC50", "substrate selectivity", "membrane expression level", "efflux ratio"],
+        "advantages": ["druggable with small molecules", "clear functional assays", "tissue-specific expression", "validated targets (SGLT2, SLC)"],
+        "limitations": ["transporter redundancy", "substrate promiscuity", "species differences", "complex regulation"]
+    },
+    {
+        "name": "RNA Target",
+        "category": "RNA_target",
+        "description": "RNA 타겟으로, mRNA, miRNA, lncRNA 등 비코딩 RNA를 직접 표적",
+        "application": "유전자 질환, 암, 감염병, 신경근육 질환 치료제 개발",
+        "platforms": ["antisense oligonucleotide (ASO)", "siRNA", "small molecule RNA binder", "RIBOTAC", "splice-switching oligonucleotide"],
+        "key_metrics": ["target RNA knockdown %", "splice switching efficiency", "RNA binding affinity", "tissue distribution"],
+        "advantages": ["expands druggable genome", "sequence-guided design", "rapid target validation", "genetic disease applicability"],
+        "limitations": ["delivery challenges", "off-target hybridization", "nuclease stability", "immunogenicity"]
+    },
+    {
+        "name": "Allosteric Site Target",
+        "category": "allosteric_site",
+        "description": "알로스테릭 부위 타겟으로, 활성 부위가 아닌 원위 부위 결합을 통한 기능 조절",
+        "application": "기존 orthosteric 약물 내성 극복, 선택성 향상, 새로운 약리 프로파일 개발",
+        "platforms": ["small molecule PAM/NAM", "covalent allosteric modulator", "fragment-based allosteric hit", "computationally designed allosteric modulator"],
+        "key_metrics": ["allosteric Kd", "cooperativity factor (alpha)", "functional modulation EC50", "probe dependence"],
+        "advantages": ["enhanced selectivity", "saturating modulation", "novel pharmacology", "resistance mutation bypass"],
+        "limitations": ["allosteric site identification", "probe-dependent effects", "weak allosteric coupling", "species variability"]
+    },
+    {
+        "name": "Targeted Protein Degradation Target",
+        "category": "degrader_target",
+        "description": "표적 단백질 분해(TPD) 타겟으로, PROTAC, 분자 접착제 등을 통한 선택적 단백질 제거",
+        "application": "undruggable 타겟 (전사인자, scaffolding 단백질) 약물화, 내성 극복",
+        "platforms": ["PROTAC", "molecular glue degrader", "LYTAC", "AUTAC", "bioPROTAC"],
+        "key_metrics": ["DC50 (degradation concentration)", "Dmax (max degradation)", "degradation kinetics", "ternary complex stability"],
+        "advantages": ["sub-stoichiometric catalytic action", "addresses undruggable targets", "overcomes binding site mutations", "prolonged PD effect"],
+        "limitations": ["molecular weight/physicochemistry", "E3 ligase dependency", "hook effect", "species-specific neo-interactions"]
+    }
+]

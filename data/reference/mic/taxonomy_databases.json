@@ -1,0 +1,152 @@
+[
+  {
+    "name": "SILVA rRNA Database",
+    "category": "reference_database",
+    "description": "고품질 리보솜 RNA (16S/18S/23S/28S) 서열 데이터베이스로, 정렬된 서열과 분류 체계를 제공",
+    "application": "16S/18S rRNA 앰플리콘 시퀀싱 기반 미생물 분류, 계통 분석용 참조 데이터베이스",
+    "database_type": "curated sequence database",
+    "coverage": "16S/18S/23S/28S rRNA 전체, Bacteria/Archaea/Eukarya",
+    "key_features": ["정렬된 서열 제공", "계층적 분류 체계", "정기적 업데이트 (6개월)", "QIIME2/mothur 호환", "품질 관리된 서열"],
+    "url_or_reference": "https://www.arb-silva.de/"
+  },
+  {
+    "name": "Greengenes2",
+    "category": "reference_database",
+    "description": "전장 유전체 기반 계통수에 16S rRNA 서열을 배치한 통합 분류 데이터베이스",
+    "application": "16S rRNA 앰플리콘 분류, WGS와 앰플리콘 데이터 통합 분석",
+    "database_type": "phylogenetically-informed taxonomy",
+    "coverage": "Bacteria, Archaea — 전장 유전체 계통수 기반",
+    "key_features": ["GTDB 및 NCBI 분류 통합", "전장 유전체 계통수 기반 배치", "QIIME2 기본 데이터베이스", "웹 기반 검색 인터페이스", "균일한 분류 기준"],
+    "url_or_reference": "https://greengenes2.ucsd.edu/"
+  },
+  {
+    "name": "NCBI Taxonomy",
+    "category": "reference_database",
+    "description": "NCBI에서 관리하는 공식 생물 분류 체계로, GenBank 서열의 계통 분류 기준",
+    "application": "서열 데이터의 공식 분류명 할당, BLAST 검색 결과 해석, 계통 정보 조회",
+    "database_type": "hierarchical taxonomy database",
+    "coverage": "전체 생물 — Bacteria, Archaea, Eukarya, Virus 포함",
+    "key_features": ["공식 분류명 관리", "TaxID 기반 계층 구조", "GenBank/RefSeq 연동", "API 제공 (Entrez)", "지속적 큐레이션"],
+    "url_or_reference": "https://www.ncbi.nlm.nih.gov/taxonomy"
+  },
+  {
+    "name": "GTDB (Genome Taxonomy Database)",
+    "category": "reference_database",
+    "description": "전장 유전체 계통분석 기반 표준화된 미생물 분류 체계를 제공하는 데이터베이스",
+    "application": "메타유전체 분석 시 MAG/SAG 분류, 유전체 기반 종 수준 동정, 분류 체계 표준화",
+    "database_type": "genome-based taxonomy",
+    "coverage": "Bacteria, Archaea — 40만+ 유전체 기반",
+    "key_features": ["ANI/RED 기반 표준 분류", "GTDB-Tk 분류 도구 제공", "정기적 릴리스 (R220+)", "상대진화거리(RED) 기준 적용", "MAG 포함 포괄적 커버리지"],
+    "url_or_reference": "https://gtdb.ecogenomic.org/"
+  },
+  {
+    "name": "RDP Classifier",
+    "category": "classification_tool",
+    "description": "나이브 베이즈 분류기 기반 16S/18S/28S/ITS rRNA 서열의 빠른 분류학적 할당 도구",
+    "application": "앰플리콘 시퀀싱 데이터의 빠른 분류학적 할당, 대규모 서열 분류",
+    "database_type": "classifier tool + training set",
+    "coverage": "Bacteria, Archaea, Fungi — 16S/18S/28S/ITS",
+    "key_features": ["나이브 베이즈 알고리즘", "부트스트랩 신뢰도 점수", "사용자 정의 학습 세트 지원", "빠른 처리 속도", "QIIME2 플러그인 지원"],
+    "url_or_reference": "https://rdp.cme.msu.edu/"
+  },
+  {
+    "name": "UNITE (Fungal ITS Database)",
+    "category": "reference_database",
+    "description": "진균류 ITS(Internal Transcribed Spacer) 영역에 특화된 분류학적 참조 데이터베이스",
+    "application": "진균 다양성 연구, ITS 앰플리콘 시퀀싱 기반 진균 분류 및 동정",
+    "database_type": "curated fungal ITS database",
+    "coverage": "Fungi 전체 — ITS1/ITS2 영역, Species Hypothesis 기반",
+    "key_features": ["Species Hypothesis (SH) 개념 도입", "동적 종 경계 설정", "PlutoF 플랫폼 연동", "QIIME2 호환 포맷", "Third-party annotations 지원"],
+    "url_or_reference": "https://unite.ut.ee/"
+  },
+  {
+    "name": "EzBioCloud",
+    "category": "reference_database",
+    "description": "16S rRNA 기반 미생물 동정 및 유전체 비교 분석을 위한 통합 데이터베이스",
+    "application": "미생물 종 수준 동정, 신종 기술 시 가장 가까운 분류군 검색, 유전체 비교",
+    "database_type": "identification + genome database",
+    "coverage": "Bacteria, Archaea — 타입 균주 중심, 80,000+ 종",
+    "key_features": ["타입 균주 중심 큐레이션", "유사도 기반 종 동정", "유전체 비교 분석", "웹 기반 BLAST", "OrthoANI 계산 지원"],
+    "url_or_reference": "https://www.ezbiocloud.net/"
+  },
+  {
+    "name": "Kraken2/Bracken",
+    "category": "classification_tool",
+    "description": "k-mer 기반 초고속 분류학적 할당 도구(Kraken2)와 풍부도 재추정 도구(Bracken)",
+    "application": "메타유전체 shotgun 시퀀싱 데이터의 초고속 분류, 실시간 분류 필요 시",
+    "database_type": "k-mer classification tool",
+    "coverage": "Bacteria, Archaea, Virus, Fungi, Protozoa — RefSeq 기반",
+    "key_features": ["초고속 처리 (수백만 reads/분)", "사용자 정의 DB 구축 가능", "Bracken으로 풍부도 재추정", "메모리 효율적 해시 테이블", "신뢰도 점수 제공"],
+    "url_or_reference": "https://ccb.jhu.edu/software/kraken2/"
+  },
+  {
+    "name": "MetaPhlAn Marker Genes",
+    "category": "classification_tool",
+    "description": "종 특이적 마커 유전자 기반 메타유전체 분류 및 풍부도 추정 도구",
+    "application": "메타유전체 shotgun 데이터의 종 수준 프로파일링, 균종 풍부도 정량",
+    "database_type": "marker gene profiler",
+    "coverage": "Bacteria, Archaea, Eukarya, Virus — ~15,000 종",
+    "key_features": ["종 특이적 마커 유전자 사용", "상대 풍부도 정량", "strain 수준 분석 (StrainPhlAn)", "낮은 false positive", "bioBakery 워크플로우 통합"],
+    "url_or_reference": "https://huttenhower.sph.harvard.edu/metaphlan/"
+  },
+  {
+    "name": "PhyloFlash",
+    "category": "classification_tool",
+    "description": "메타유전체 데이터에서 SSU(16S/18S) rRNA를 재구성하여 분류학적 조성을 빠르게 스크리닝하는 도구",
+    "application": "메타유전체 데이터의 빠른 분류학적 스크리닝, 16S rRNA 재구성, 시료 품질 확인",
+    "database_type": "SSU rRNA reconstruction tool",
+    "coverage": "Bacteria, Archaea, Eukarya — SILVA 기반",
+    "key_features": ["메타유전체에서 SSU rRNA 재구성", "빠른 커뮤니티 스크리닝", "SILVA 참조 DB 활용", "SPAdes 어셈블리 통합", "시각화 리포트 생성"],
+    "url_or_reference": "https://github.com/HRGV/phyloFlash"
+  },
+  {
+    "name": "FastTree",
+    "category": "phylogenetic_method",
+    "description": "대규모 정렬 데이터에서 근사적 최대우도(ML) 계통수를 빠르게 추정하는 도구",
+    "application": "대규모 마커 유전자 정렬 데이터의 빠른 계통수 구축, 예비 계통 분석",
+    "database_type": "approximate ML phylogenetics",
+    "coverage": "DNA/단백질 서열 정렬 — 수십만 서열 처리 가능",
+    "key_features": ["CAT 모델 (site-rate heterogeneity)", "Shimodaira-Hasegawa 검정", "수십만 서열 처리 가능", "GTR/WAG/JTT 모델 지원", "빠른 실행 속도 (RAxML 대비 100배)"],
+    "url_or_reference": "http://www.microbesonline.org/fasttree/"
+  },
+  {
+    "name": "IQ-TREE",
+    "category": "phylogenetic_method",
+    "description": "모델 선택과 최대우도(ML) 계통수 추정을 통합한 고성능 계통분석 소프트웨어",
+    "application": "정밀한 계통수 구축, 모델 테스트, 부트스트랩 분석, 분자 진화 연구",
+    "database_type": "maximum likelihood phylogenetics",
+    "coverage": "DNA/단백질/코돈 서열 — 표준~대규모 데이터셋",
+    "key_features": ["ModelFinder 내장 (모델 자동 선택)", "UltraFast Bootstrap (UFBoot2)", "다양한 진화 모델 지원 (300+)", "파티션 분석 지원", "Concordance Factor 계산"],
+    "url_or_reference": "http://www.iqtree.org/"
+  },
+  {
+    "name": "MrBayes (Bayesian Phylogenetics)",
+    "category": "phylogenetic_method",
+    "description": "베이지안 추론(MCMC)을 이용한 계통수 추정 소프트웨어로, 사후확률 기반 신뢰도 평가 제공",
+    "application": "베이지안 계통수 구축, 사후확률 기반 계통 관계 추정, 진화 모델 비교",
+    "database_type": "Bayesian inference phylogenetics",
+    "coverage": "DNA/단백질/형태 데이터 — 중소규모 데이터셋에 적합",
+    "key_features": ["MCMC 기반 베이지안 추론", "사후확률 (Posterior Probability) 제공", "혼합 모델 분석 지원", "수렴 진단 내장", "다중 유전자 파티션 지원"],
+    "url_or_reference": "https://nbisweden.github.io/MrBayes/"
+  },
+  {
+    "name": "ANI (Average Nucleotide Identity)",
+    "category": "naming_convention",
+    "description": "두 유전체 간 평균 뉴클레오타이드 동일성을 계산하여 종 수준 경계를 설정하는 기준",
+    "application": "유전체 기반 종 동정, 신종 기술 시 종 경계 판단 (95-96% ANI 기준), 분류학적 할당",
+    "database_type": "species delineation metric",
+    "coverage": "전체 원핵생물 유전체 — 종 경계 기준 95-96% ANI",
+    "key_features": ["종 경계 기준: ANI ≥95-96%", "OrthoANI/FastANI 빠른 계산", "전장 유전체 비교", "AAI (Amino Acid Identity) 보완", "dDDH (digital DNA-DNA hybridization) 병용"],
+    "url_or_reference": "https://github.com/ParBLiSS/FastANI"
+  },
+  {
+    "name": "MEGA (Molecular Evolutionary Genetics Analysis)",
+    "category": "phylogenetic_method",
+    "description": "분자 진화 분석 및 계통수 구축을 위한 GUI 기반 통합 소프트웨어",
+    "application": "서열 정렬, 계통수 구축 (NJ/ML/MP), 분자 진화 분석, 분기 시간 추정",
+    "database_type": "integrated phylogenetic analysis suite",
+    "coverage": "DNA/단백질 서열 — GUI 기반 소규모~중규모 분석",
+    "key_features": ["GUI 기반 사용 편의성", "NJ/ML/Parsimony 계통수", "분자시계 분석", "서열 정렬 (MUSCLE/ClustalW 내장)", "교육/연구용 표준 도구"],
+    "url_or_reference": "https://www.megasoftware.net/"
+  }
+]
