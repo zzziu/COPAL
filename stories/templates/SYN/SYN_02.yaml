@@ -1,0 +1,51 @@
+id: "SYN_02"
+name: "대사공학 기반 세포공장 최적화"
+name_en: "Metabolic Engineering Cell Factory Optimization"
+version: "1.0.0"
+stream: "SYN"
+enabled: true
+description: |
+  대사 경로 설계부터 숙주 균주 엔지니어링, 유속 분석, DBTL 사이클 기반
+  최적화까지 대사공학 연구의 전체 워크플로우를 제공합니다.
+intents:
+  primary:
+    - metabolic_engineering
+  secondary:
+    - synthetic_biology
+    - dbtl_cycle
+entities:
+  required:
+    - genes
+  optional:
+    - organisms
+    - chemicals
+    - pathways
+workflow:
+  - agent: Literature_Agent
+    description: "대사공학 및 세포공장 관련 문헌 검색"
+    timeout: 90
+    optional: false
+  - agent: Metabolic_Eng_Agent
+    description: "대사 경로 설계 및 숙주 엔지니어링 전략 수립"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+  - agent: DBTL_Agent
+    description: "DBTL 사이클 기반 최적화 전략 수립"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Metabolic_Eng_Agent
+  - agent: Recommendation_Agent
+    description: "종합 결과 기반 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - DBTL_Agent
+tags:
+  - synthetic_biology
+  - metabolic_engineering
+  - cell_factory
+  - DBTL
+  - flux_analysis

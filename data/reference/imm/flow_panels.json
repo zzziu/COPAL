@@ -1,0 +1,371 @@
+[
+  {
+    "panel_name": "T Cell Subset Panel",
+    "purpose": "T cell subset identification and activation status",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV421", "laser": "405nm", "clone": "UCHT1"},
+      {"marker": "CD4", "fluorochrome": "FITC", "laser": "488nm", "clone": "RPA-T4"},
+      {"marker": "CD8", "fluorochrome": "APC", "laser": "633nm", "clone": "SK1"},
+      {"marker": "CD45RA", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "HI100"},
+      {"marker": "CCR7", "fluorochrome": "PE", "laser": "488nm", "clone": "G043H7"}
+    ],
+    "populations_identified": [
+      "CD4+ T helper cells",
+      "CD8+ Cytotoxic T cells",
+      "Naive T cells (CD45RA+CCR7+)",
+      "Central Memory (CD45RA-CCR7+)",
+      "Effector Memory (CD45RA-CCR7-)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3+ → CD4/CD8 → CD45RA/CCR7",
+    "sample_requirements": {"volume_ml": 0.1, "min_cell_count": 100000},
+    "instrument": "3-laser minimum (405/488/633nm)"
+  },
+  {
+    "panel_name": "T Cell Activation Panel",
+    "purpose": "T cell activation status and exhaustion marker profiling",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD4", "fluorochrome": "BV785", "laser": "405nm", "clone": "OKT4"},
+      {"marker": "CD8", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "SK1"},
+      {"marker": "CD25", "fluorochrome": "PE", "laser": "488nm", "clone": "BC96"},
+      {"marker": "CD69", "fluorochrome": "FITC", "laser": "488nm", "clone": "FN50"},
+      {"marker": "HLA-DR", "fluorochrome": "APC", "laser": "633nm", "clone": "L243"},
+      {"marker": "PD-1", "fluorochrome": "BV421", "laser": "405nm", "clone": "EH12.2H7"},
+      {"marker": "TIM-3", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "F38-2E2"},
+      {"marker": "LAG-3", "fluorochrome": "PerCP-Cy5.5", "laser": "488nm", "clone": "11C3C65"}
+    ],
+    "populations_identified": [
+      "Early activated T cells (CD69+)",
+      "Late activated T cells (CD25+ HLA-DR+)",
+      "Exhausted T cells (PD-1+ TIM-3+ LAG-3+)",
+      "Single checkpoint+ T cells",
+      "Double/triple checkpoint+ T cells"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3+ → CD4/CD8 → Activation markers (CD25/CD69/HLA-DR) → Exhaustion markers (PD-1/TIM-3/LAG-3)",
+    "sample_requirements": {"volume_ml": 0.2, "min_cell_count": 500000},
+    "instrument": "4-laser recommended (355/405/488/633nm)"
+  },
+  {
+    "panel_name": "T Cell Memory Panel",
+    "purpose": "Detailed T cell memory subset characterization",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD4", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "RPA-T4"},
+      {"marker": "CD8", "fluorochrome": "AF700", "laser": "633nm", "clone": "SK1"},
+      {"marker": "CD45RA", "fluorochrome": "BV421", "laser": "405nm", "clone": "HI100"},
+      {"marker": "CCR7", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "G043H7"},
+      {"marker": "CD62L", "fluorochrome": "FITC", "laser": "488nm", "clone": "DREG-56"},
+      {"marker": "CD95", "fluorochrome": "PE", "laser": "488nm", "clone": "DX2"},
+      {"marker": "CD127", "fluorochrome": "APC", "laser": "633nm", "clone": "A019D5"}
+    ],
+    "populations_identified": [
+      "Naive T cells (CD45RA+CCR7+CD95-)",
+      "T stem cell memory (CD45RA+CCR7+CD95+CD127+)",
+      "Central Memory (CD45RA-CCR7+CD62L+)",
+      "Effector Memory (CD45RA-CCR7-CD62L-)",
+      "TEMRA (CD45RA+CCR7-CD62L-)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3+ → CD4/CD8 → CD45RA/CCR7 → CD62L/CD95 → CD127",
+    "sample_requirements": {"volume_ml": 0.2, "min_cell_count": 500000},
+    "instrument": "3-laser minimum (405/488/633nm)"
+  },
+  {
+    "panel_name": "Treg Panel",
+    "purpose": "Regulatory T cell identification and functional characterization",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD4", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "RPA-T4"},
+      {"marker": "CD25", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "BC96"},
+      {"marker": "CD127", "fluorochrome": "FITC", "laser": "488nm", "clone": "A019D5"},
+      {"marker": "FoxP3", "fluorochrome": "PE", "laser": "488nm", "clone": "236A/E7"},
+      {"marker": "Helios", "fluorochrome": "APC", "laser": "633nm", "clone": "22F6"},
+      {"marker": "CTLA-4", "fluorochrome": "BV421", "laser": "405nm", "clone": "BNI3"},
+      {"marker": "Live/Dead", "fluorochrome": "Zombie Aqua", "laser": "405nm", "clone": "N/A"}
+    ],
+    "populations_identified": [
+      "Natural Tregs (CD4+CD25hiCD127loFoxP3+Helios+)",
+      "Induced Tregs (CD4+CD25hiCD127loFoxP3+Helios-)",
+      "Activated Tregs (FoxP3+CTLA-4+)",
+      "Non-Treg activated CD4+ (CD25+FoxP3-)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3+CD4+ → CD25hiCD127lo → FoxP3+ → Helios/CTLA-4",
+    "sample_requirements": {"volume_ml": 0.5, "min_cell_count": 1000000},
+    "instrument": "3-laser minimum (405/488/633nm)",
+    "notes": "Requires intracellular staining with fixation/permeabilization buffer (eBioscience FoxP3 Staining Kit recommended)"
+  },
+  {
+    "panel_name": "NK Cell Panel",
+    "purpose": "NK cell subset identification, maturation, and functional status",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD56", "fluorochrome": "BV421", "laser": "405nm", "clone": "5.1H11"},
+      {"marker": "CD16", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "3G8"},
+      {"marker": "NKG2D", "fluorochrome": "PE", "laser": "488nm", "clone": "1D11"},
+      {"marker": "NKp46", "fluorochrome": "APC", "laser": "633nm", "clone": "9E2"},
+      {"marker": "CD57", "fluorochrome": "FITC", "laser": "488nm", "clone": "HNK-1"},
+      {"marker": "NKG2A", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "S19004C"}
+    ],
+    "populations_identified": [
+      "CD56bright CD16- NK cells (immunoregulatory)",
+      "CD56dim CD16+ NK cells (cytotoxic)",
+      "CD56dim CD57+ (terminally differentiated)",
+      "NKG2A+ (inhibitory receptor+)",
+      "NKG2D+ NKp46+ (activating receptor+)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3- → CD56+/CD16+ → NKG2D/NKp46 → CD57/NKG2A",
+    "sample_requirements": {"volume_ml": 0.2, "min_cell_count": 500000},
+    "instrument": "3-laser minimum (405/488/633nm)"
+  },
+  {
+    "panel_name": "B Cell Panel",
+    "purpose": "B cell maturation stages and memory subset characterization",
+    "markers": [
+      {"marker": "CD19", "fluorochrome": "BV421", "laser": "405nm", "clone": "HIB19"},
+      {"marker": "CD20", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "2H7"},
+      {"marker": "CD27", "fluorochrome": "PE", "laser": "488nm", "clone": "M-T271"},
+      {"marker": "IgD", "fluorochrome": "FITC", "laser": "488nm", "clone": "IA6-2"},
+      {"marker": "CD38", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "HIT2"},
+      {"marker": "IgM", "fluorochrome": "APC", "laser": "633nm", "clone": "MHM-88"},
+      {"marker": "CD24", "fluorochrome": "PerCP-Cy5.5", "laser": "488nm", "clone": "ML5"}
+    ],
+    "populations_identified": [
+      "Naive B cells (CD19+CD27-IgD+IgM+)",
+      "Unswitched Memory B cells (CD19+CD27+IgD+IgM+)",
+      "Switched Memory B cells (CD19+CD27+IgD-IgM-)",
+      "Plasmablasts (CD19+CD20-CD27hiCD38hi)",
+      "Transitional B cells (CD19+CD24hiCD38hi)",
+      "Double-negative B cells (CD19+CD27-IgD-)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD19+ → CD20/CD38 → CD27/IgD → IgM → CD24",
+    "sample_requirements": {"volume_ml": 0.2, "min_cell_count": 500000},
+    "instrument": "3-laser minimum (405/488/633nm)"
+  },
+  {
+    "panel_name": "Monocyte/DC Panel",
+    "purpose": "Monocyte subset and dendritic cell identification",
+    "markers": [
+      {"marker": "CD14", "fluorochrome": "BV421", "laser": "405nm", "clone": "M5E2"},
+      {"marker": "CD16", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "3G8"},
+      {"marker": "HLA-DR", "fluorochrome": "APC", "laser": "633nm", "clone": "L243"},
+      {"marker": "CD11c", "fluorochrome": "BV510", "laser": "405nm", "clone": "3.9"},
+      {"marker": "CD123", "fluorochrome": "PE", "laser": "488nm", "clone": "6H6"},
+      {"marker": "CD1c", "fluorochrome": "FITC", "laser": "488nm", "clone": "L161"},
+      {"marker": "CD141", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "M80"},
+      {"marker": "CD303", "fluorochrome": "PerCP-Cy5.5", "laser": "488nm", "clone": "201A"}
+    ],
+    "populations_identified": [
+      "Classical Monocytes (CD14++CD16-)",
+      "Intermediate Monocytes (CD14++CD16+)",
+      "Non-classical Monocytes (CD14+CD16++)",
+      "cDC1 (HLA-DR+CD11c+CD141+)",
+      "cDC2 (HLA-DR+CD11c+CD1c+)",
+      "Plasmacytoid DCs (HLA-DR+CD11c-CD123+CD303+)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → HLA-DR+ → CD14/CD16 (monocytes) → CD11c/CD123 (DCs) → CD1c/CD141/CD303",
+    "sample_requirements": {"volume_ml": 0.3, "min_cell_count": 500000},
+    "instrument": "3-laser minimum (405/488/633nm)"
+  },
+  {
+    "panel_name": "CAR-T Product QC Panel",
+    "purpose": "CAR-T cell product quality control and characterization",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD4", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "RPA-T4"},
+      {"marker": "CD8", "fluorochrome": "AF700", "laser": "633nm", "clone": "SK1"},
+      {"marker": "CAR (Protein L)", "fluorochrome": "Biotin/Streptavidin-PE", "laser": "488nm", "clone": "N/A (recombinant Protein L)"},
+      {"marker": "CD45RA", "fluorochrome": "BV421", "laser": "405nm", "clone": "HI100"},
+      {"marker": "CCR7", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "G043H7"},
+      {"marker": "Live/Dead", "fluorochrome": "7-AAD", "laser": "488nm", "clone": "N/A"},
+      {"marker": "CD56", "fluorochrome": "FITC", "laser": "488nm", "clone": "5.1H11"}
+    ],
+    "populations_identified": [
+      "CAR+ T cells (total transduction efficiency)",
+      "CAR+ CD4+ T helper cells",
+      "CAR+ CD8+ Cytotoxic T cells",
+      "CAR+ Naive-like (CD45RA+CCR7+)",
+      "CAR+ Central Memory (CD45RA-CCR7+)",
+      "Residual NK cells (CD3-CD56+)",
+      "Viable cell percentage"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → 7-AAD- (Live) → CD3+ → CAR+/CAR- → CD4/CD8 → CD45RA/CCR7",
+    "sample_requirements": {"volume_ml": 0.05, "min_cell_count": 50000},
+    "instrument": "3-laser minimum (405/488/633nm)",
+    "notes": "CAR detection method depends on construct (Protein L for scFv-based, anti-Fab for Fab-based, or tagged CAR with anti-tag antibody)"
+  },
+  {
+    "panel_name": "Intracellular Cytokine Staining (ICS) Panel",
+    "purpose": "T cell polyfunctionality and cytokine production assessment",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD4", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "RPA-T4"},
+      {"marker": "CD8", "fluorochrome": "AF700", "laser": "633nm", "clone": "SK1"},
+      {"marker": "IFN-\u03b3", "fluorochrome": "FITC", "laser": "488nm", "clone": "4S.B3"},
+      {"marker": "TNF-\u03b1", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "MAb11"},
+      {"marker": "IL-2", "fluorochrome": "APC", "laser": "633nm", "clone": "MQ1-17H12"},
+      {"marker": "CD107a", "fluorochrome": "BV421", "laser": "405nm", "clone": "H4A3"},
+      {"marker": "Live/Dead", "fluorochrome": "Zombie Aqua", "laser": "405nm", "clone": "N/A"}
+    ],
+    "populations_identified": [
+      "IFN-\u03b3 producing T cells",
+      "TNF-\u03b1 producing T cells",
+      "IL-2 producing T cells",
+      "Polyfunctional T cells (IFN-\u03b3+TNF-\u03b1+IL-2+)",
+      "Degranulating T cells (CD107a+)",
+      "Cytotoxic effectors (CD107a+IFN-\u03b3+)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3+ → CD4/CD8 → IFN-\u03b3/TNF-\u03b1/IL-2/CD107a (Boolean gating for polyfunctionality)",
+    "sample_requirements": {"volume_ml": 0.5, "min_cell_count": 1000000},
+    "instrument": "3-laser minimum (405/488/633nm)",
+    "notes": "Requires 4-6hr stimulation with PMA/Ionomycin or peptide pools, Brefeldin A/Monensin added after 1hr. CD107a antibody added during stimulation."
+  },
+  {
+    "panel_name": "Apoptosis Panel",
+    "purpose": "Cell death pathway analysis (early/late apoptosis and necrosis)",
+    "markers": [
+      {"marker": "Annexin V", "fluorochrome": "FITC", "laser": "488nm", "clone": "N/A (recombinant)"},
+      {"marker": "7-AAD", "fluorochrome": "7-AAD", "laser": "488nm", "clone": "N/A (DNA intercalator)"},
+      {"marker": "Active Caspase-3", "fluorochrome": "PE", "laser": "488nm", "clone": "C92-605"},
+      {"marker": "CD3", "fluorochrome": "APC", "laser": "633nm", "clone": "UCHT1"},
+      {"marker": "CD4", "fluorochrome": "BV421", "laser": "405nm", "clone": "RPA-T4"},
+      {"marker": "CD8", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "SK1"}
+    ],
+    "populations_identified": [
+      "Viable cells (Annexin V- 7-AAD-)",
+      "Early apoptotic cells (Annexin V+ 7-AAD-)",
+      "Late apoptotic cells (Annexin V+ 7-AAD+)",
+      "Necrotic cells (Annexin V- 7-AAD+)",
+      "Caspase-3+ apoptotic cells"
+    ],
+    "gating_strategy": "FSC/SSC → CD3+ → CD4/CD8 → Annexin V / 7-AAD quadrant → Caspase-3",
+    "sample_requirements": {"volume_ml": 0.1, "min_cell_count": 200000},
+    "instrument": "2-laser minimum (488/633nm)",
+    "notes": "Annexin V staining requires calcium-containing binding buffer. Do NOT fix cells before Annexin V staining. Caspase-3 requires separate intracellular staining."
+  },
+  {
+    "panel_name": "Cell Cycle Panel",
+    "purpose": "Cell cycle phase distribution and proliferation analysis",
+    "markers": [
+      {"marker": "Ki-67", "fluorochrome": "PE", "laser": "488nm", "clone": "Ki-67"},
+      {"marker": "DNA (DAPI)", "fluorochrome": "DAPI", "laser": "355nm or 405nm", "clone": "N/A (DNA intercalator)"},
+      {"marker": "BrdU", "fluorochrome": "FITC", "laser": "488nm", "clone": "Bu20a"},
+      {"marker": "CD3", "fluorochrome": "APC", "laser": "633nm", "clone": "UCHT1"},
+      {"marker": "CD4", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "RPA-T4"},
+      {"marker": "CD8", "fluorochrome": "BV421", "laser": "405nm", "clone": "SK1"}
+    ],
+    "populations_identified": [
+      "G0 phase (Ki-67- 2N DNA)",
+      "G1 phase (Ki-67+ 2N DNA)",
+      "S phase (BrdU+ between 2N-4N DNA)",
+      "G2/M phase (Ki-67+ 4N DNA)",
+      "Proliferating cells (Ki-67+)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets (FSC-H/FSC-A) → CD3+ → CD4/CD8 → Ki-67 vs DAPI (DNA content) → BrdU",
+    "sample_requirements": {"volume_ml": 0.5, "min_cell_count": 500000},
+    "instrument": "3-laser minimum (405/488/633nm), UV laser preferred for DAPI",
+    "notes": "BrdU pulse labeling (10\u00b5M, 2-4hr) required before harvest. Use DNase I treatment for BrdU antibody access. DAPI requires 70% ethanol fixation or specific permeabilization."
+  },
+  {
+    "panel_name": "Immune Checkpoint Panel",
+    "purpose": "Comprehensive immune checkpoint receptor profiling for immuno-oncology",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD4", "fluorochrome": "BV785", "laser": "405nm", "clone": "OKT4"},
+      {"marker": "CD8", "fluorochrome": "AF700", "laser": "633nm", "clone": "SK1"},
+      {"marker": "PD-1", "fluorochrome": "BV421", "laser": "405nm", "clone": "EH12.2H7"},
+      {"marker": "PD-L1", "fluorochrome": "PE", "laser": "488nm", "clone": "29E.2A3"},
+      {"marker": "CTLA-4", "fluorochrome": "APC", "laser": "633nm", "clone": "BNI3"},
+      {"marker": "TIM-3", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "F38-2E2"},
+      {"marker": "LAG-3", "fluorochrome": "FITC", "laser": "488nm", "clone": "11C3C65"},
+      {"marker": "TIGIT", "fluorochrome": "PerCP-Cy5.5", "laser": "488nm", "clone": "A15153G"}
+    ],
+    "populations_identified": [
+      "PD-1hi exhausted T cells",
+      "CTLA-4+ T cells (surface/intracellular)",
+      "PD-1+TIM-3+ severely exhausted",
+      "PD-1+LAG-3+ exhausted",
+      "TIGIT+ T cells",
+      "Multi-checkpoint+ (3+ co-expression)",
+      "PD-L1+ tumor/immune cells"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3+ → CD4/CD8 → Individual checkpoints → Boolean gating for co-expression",
+    "sample_requirements": {"volume_ml": 0.5, "min_cell_count": 1000000},
+    "instrument": "4-laser recommended (355/405/488/633nm)",
+    "notes": "CTLA-4 is predominantly intracellular; for total CTLA-4, use surface + intracellular staining protocol. PD-L1 staining benefits from staining at 37\u00b0C for 30min."
+  },
+  {
+    "panel_name": "Stem Cell Panel",
+    "purpose": "Hematopoietic stem and progenitor cell (HSPC) enumeration and characterization",
+    "markers": [
+      {"marker": "CD34", "fluorochrome": "APC", "laser": "633nm", "clone": "561"},
+      {"marker": "CD38", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "HIT2"},
+      {"marker": "CD45", "fluorochrome": "BV510", "laser": "405nm", "clone": "HI30"},
+      {"marker": "CD90", "fluorochrome": "FITC", "laser": "488nm", "clone": "5E10"},
+      {"marker": "CD133", "fluorochrome": "PE", "laser": "488nm", "clone": "AC133"},
+      {"marker": "CD45RA", "fluorochrome": "BV421", "laser": "405nm", "clone": "HI100"},
+      {"marker": "Live/Dead", "fluorochrome": "7-AAD", "laser": "488nm", "clone": "N/A"},
+      {"marker": "Lineage Cocktail", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "Various (CD2/CD3/CD14/CD16/CD19/CD56/CD235a)"}
+    ],
+    "populations_identified": [
+      "HSC (Lin-CD34+CD38-CD45RA-CD90+)",
+      "MPP (Lin-CD34+CD38-CD45RA-CD90-)",
+      "CMP (Lin-CD34+CD38+CD45RA-)",
+      "GMP (Lin-CD34+CD38+CD45RA+)",
+      "MEP (Lin-CD34+CD38+CD45RA-CD133-)",
+      "Total CD34+ HSPCs"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → 7-AAD- (Live) → CD45+ → Lin- → CD34+ → CD38+/- → CD45RA/CD90/CD133",
+    "sample_requirements": {"volume_ml": 1.0, "min_cell_count": 2000000},
+    "instrument": "3-laser minimum (405/488/633nm)",
+    "notes": "ISHAGE gating protocol recommended for CD34+ enumeration. Use lyse/no-wash protocol for absolute counting with counting beads."
+  },
+  {
+    "panel_name": "Myeloid-Derived Suppressor Cell (MDSC) Panel",
+    "purpose": "MDSC subset identification in peripheral blood or tumor microenvironment",
+    "markers": [
+      {"marker": "CD11b", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "ICRF44"},
+      {"marker": "CD33", "fluorochrome": "PE", "laser": "488nm", "clone": "WM53"},
+      {"marker": "HLA-DR", "fluorochrome": "BV510", "laser": "405nm", "clone": "L243"},
+      {"marker": "CD14", "fluorochrome": "BV421", "laser": "405nm", "clone": "M5E2"},
+      {"marker": "CD15", "fluorochrome": "FITC", "laser": "488nm", "clone": "W6D3"},
+      {"marker": "LOX-1", "fluorochrome": "APC", "laser": "633nm", "clone": "15C4"},
+      {"marker": "CD124 (IL-4R\u03b1)", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "G077F6"},
+      {"marker": "Live/Dead", "fluorochrome": "Zombie NIR", "laser": "633nm", "clone": "N/A"}
+    ],
+    "populations_identified": [
+      "M-MDSC (CD11b+CD33+HLA-DR-/lo CD14+)",
+      "PMN-MDSC (CD11b+CD33+HLA-DR-/lo CD15+ or LOX-1+)",
+      "e-MDSC (CD11b+CD33+HLA-DR-/lo CD14-CD15-)",
+      "Total MDSC (CD11b+CD33+HLA-DR-/lo)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD11b+CD33+ → HLA-DR-/lo → CD14/CD15 → LOX-1",
+    "sample_requirements": {"volume_ml": 0.5, "min_cell_count": 1000000},
+    "instrument": "3-laser minimum (405/488/633nm)",
+    "notes": "PMN-MDSC must be isolated from fresh whole blood (not frozen PBMC) as granulocytes are lost during freezing. Density gradient separation should use whole PBMC layer."
+  },
+  {
+    "panel_name": "Th1/Th2/Th17 Differentiation Panel",
+    "purpose": "CD4+ T helper cell subset differentiation based on transcription factors and cytokines",
+    "markers": [
+      {"marker": "CD3", "fluorochrome": "BV510", "laser": "405nm", "clone": "OKT3"},
+      {"marker": "CD4", "fluorochrome": "APC-Cy7", "laser": "633nm", "clone": "RPA-T4"},
+      {"marker": "T-bet", "fluorochrome": "BV421", "laser": "405nm", "clone": "4B10"},
+      {"marker": "GATA-3", "fluorochrome": "PE", "laser": "488nm", "clone": "16E10A23"},
+      {"marker": "ROR\u03b3t", "fluorochrome": "APC", "laser": "633nm", "clone": "Q21-559"},
+      {"marker": "IFN-\u03b3", "fluorochrome": "FITC", "laser": "488nm", "clone": "4S.B3"},
+      {"marker": "IL-4", "fluorochrome": "PE-Cy7", "laser": "488nm", "clone": "MP4-25D2"},
+      {"marker": "IL-17A", "fluorochrome": "PerCP-Cy5.5", "laser": "488nm", "clone": "BL168"},
+      {"marker": "Live/Dead", "fluorochrome": "Zombie Aqua", "laser": "405nm", "clone": "N/A"}
+    ],
+    "populations_identified": [
+      "Th1 cells (CD4+T-bet+IFN-\u03b3+)",
+      "Th2 cells (CD4+GATA-3+IL-4+)",
+      "Th17 cells (CD4+ROR\u03b3t+IL-17A+)",
+      "Th1/Th17 double producers (IFN-\u03b3+IL-17A+)",
+      "Non-polarized Th0 (T-bet-GATA-3-ROR\u03b3t-)"
+    ],
+    "gating_strategy": "FSC/SSC → Singlets → Live/Dead → CD3+CD4+ → Transcription factors (T-bet/GATA-3/ROR\u03b3t) → Cytokines (IFN-\u03b3/IL-4/IL-17A)",
+    "sample_requirements": {"volume_ml": 1.0, "min_cell_count": 2000000},
+    "instrument": "3-laser minimum (405/488/633nm)",
+    "notes": "Requires 4-6hr PMA/Ionomycin stimulation with Brefeldin A for cytokine detection. Transcription factor staining requires FoxP3/Transcription Factor Staining Buffer Set. Perform surface staining first, then fix/perm for intracellular targets."
+  }
+]

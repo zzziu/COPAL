@@ -1,0 +1,75 @@
+# MOL_11: 조건 기반 서열 탐색 및 후보 추천
+# Molecular Biology Stream - Template 11
+# Version: 1.0.0
+
+id: "MOL_11"
+name: "조건 기반 서열 탐색 및 후보 추천"
+name_en: "Condition-Based Sequence Discovery"
+version: "1.0.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  유전자/단백질 조건(생물종, 서열 길이, 기능 키워드, EC 번호 등)을 기반으로
+  UniProt 고급 검색을 수행하여 후보 서열을 탐색합니다. 문헌 조사를 통해
+  연구 맥락을 파악한 뒤, 조건에 맞는 단백질을 검색하고 구조 정보를 확인하여
+  데이터 기반 추론과 후속 연구 방향을 제시합니다.
+
+intents:
+  primary:
+    - sequence_discovery
+    - sequence_search
+  secondary:
+    - protein_function
+    - sequence_analysis
+
+entities:
+  required:
+    - proteins
+  optional:
+    - genes
+    - organisms
+    - keywords
+
+workflow:
+  - agent: Literature_Agent
+    description: "관련 문헌 검색 및 연구 동향 파악"
+    timeout: 90
+    optional: false
+
+  - agent: Sequence_Agent
+    description: "조건 기반 UniProt 고급 검색으로 후보 서열 탐색"
+    timeout: 120
+    optional: false
+    depends_on:
+      - Literature_Agent
+    parameters:
+      search_mode: advanced
+
+  - agent: Structure_Agent
+    description: "후보 단백질의 3D 구조 예측 확인"
+    timeout: 120
+    optional: true
+    depends_on:
+      - Sequence_Agent
+
+  - agent: Inference_Agent
+    description: "탐색 결과 기반 데이터 패턴 분석 및 추론"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+
+  - agent: Recommendation_Agent
+    description: "후보 서열 종합 평가 및 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Inference_Agent
+
+tags:
+  - sequence_discovery
+  - advanced_search
+  - condition_based
+  - protein_search
+  - candidate_selection

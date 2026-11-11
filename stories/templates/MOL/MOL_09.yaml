@@ -1,0 +1,71 @@
+# MOL_09: 유전자 클로닝 및 발현 최적화
+# Molecular Biology Stream - Template 09
+# Version: 1.0.0
+
+id: "MOL_09"
+name: "유전자 클로닝 및 발현 최적화"
+name_en: "Gene Cloning & Expression Optimization"
+version: "1.0.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  대상 유전자의 서열 분석부터 클로닝 벡터 선택, 발현 시스템 최적화까지
+  일관된 파이프라인으로 수행합니다. 문헌 기반 최적 조건을 참조하여
+  실험실에서 바로 사용 가능한 클로닝/발현 전략을 제시합니다.
+
+intents:
+  primary:
+    - protein_function
+  secondary:
+    - sequence_analysis
+    - experimental_protocol
+
+entities:
+  required:
+    - genes
+  optional:
+    - proteins
+    - organisms
+
+workflow:
+  - agent: Literature_Agent
+    description: "대상 유전자의 클로닝/발현 관련 문헌 검색"
+    timeout: 60
+    optional: false
+
+  - agent: Sequence_Agent
+    description: "유전자 서열 및 단백질 정보 조회"
+    timeout: 90
+    optional: false
+
+  - agent: Cloning_Agent
+    description: "벡터 선택, 제한효소 설계, 프라이머 설계"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+      - Literature_Agent
+
+  - agent: Expression_Agent
+    description: "발현 시스템 순위화 및 최적 발현 조건 설계"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Cloning_Agent
+      - Sequence_Agent
+
+  - agent: Protocol_Agent
+    description: "클로닝~발현 통합 실험 프로토콜 생성"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Cloning_Agent
+      - Expression_Agent
+
+tags:
+  - cloning
+  - expression
+  - vector
+  - primer
+  - optimization

@@ -1,0 +1,139 @@
+# COPAL global 배포용 리버스 프록시 (사용자 권한 nginx, sudo 불필요)
+#
+# 역할:
+#   - 외부 접속의 단일 창구. COPAL 자체(API·UI)는 루프백에만 바인드된 상태를 유지한다.
+#   - 포트는 scripts/proxy.sh 가 .env 의 PROXY_PORT·API_PORT·STREAMLIT_PORT 로 채운다
+#     (기본 8088·8000·8501).
+#   - 접속 로그 확보 (누가 얼마나 쓰는지 파악).
+#   - 나중에 속도제한/인증/TLS를 붙일 자리를 미리 마련.
+#
+# 1024 미만 포트는 root 가 있어야 열 수 있고, 공유 호스트라면 80/443 을 이미 다른
+# 서비스가 쓰고 있을 수 있다. 그래서 기본값을 고포트로 둔다. 정식 도메인 + TLS 가
+# 필요하면 그 앞단 nginx 에 vhost 를 추가해야 하며 root 권한이 필요하다.
+
+worker_processes 2;
+daemon off;
+pid @PROJECT_ROOT@/logs/nginx.pid;
+error_log @PROJECT_ROOT@/logs/nginx_error.log warn;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    include       @PROJECT_ROOT@/svc/etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    # 사용자 권한 실행이라 기본 경로(/var/...)를 못 쓴다. 전부 프로젝트 안으로.
+    client_body_temp_path @PROJECT_ROOT@/logs/nginx_tmp/client;
+    proxy_temp_path       @PROJECT_ROOT@/logs/nginx_tmp/proxy;
+    fastcgi_temp_path     @PROJECT_ROOT@/logs/nginx_tmp/fastcgi;
+    uwsgi_temp_path       @PROJECT_ROOT@/logs/nginx_tmp/uwsgi;
+    scgi_temp_path        @PROJECT_ROOT@/logs/nginx_tmp/scgi;
+
+    log_format copal '$remote_addr - [$time_local] "$request" '
+                     '$status $body_bytes_sent rt=$request_time '
+                     '"$http_user_agent"';
+    access_log @PROJECT_ROOT@/logs/nginx_access.log copal;
+
+    sendfile on;
+    keepalive_timeout 65;
+    # COPAL Insight 는 분석 결과 표(CSV/Excel)를 받는다. 앱은 50MB 까지
+    # 허용하는데(web/components/insight_form.py 의 _MAX_UPLOAD_BYTES) 여기가
+    # 1m 이면 nginx 가 먼저 413 을 돌려준다 — 실제로 2MB 업로드가 막히고 있었다.
+    #
+    # 앱 상한과 똑같이 50m 으로 두면 안 된다. multipart 인코딩은 경계 문자열과
+    # 헤더를 덧붙이므로 50MB 파일의 실제 본문이 50MB 를 조금 넘는다. 여유를
+    # 둬서 초과 판정은 앱이 하고(사용자에게 이유를 설명할 수 있다), nginx 는
+    # 명백히 과한 것만 막게 한다.
+    client_max_body_size 64m;
+
+    # --- 속도 제한 (현재 비활성) ------------------------------------------------
+    # 공개 서버에서 한 IP가 GPU를 독점하는 것을 막고 싶으면 아래 2줄과
+    # server 블록의 limit_req 줄의 주석을 해제하면 된다.
+    # limit_req_zone $binary_remote_addr zone=copal:10m rate=30r/m;
+    # limit_req_status 429;
+
+    # --- 피드백 접수 속도 제한 (2026-11-03, 켜져 있음) ----------------------------
+    # 랜딩의 피드백 버튼이 쓰는 /api/feedback 에만 건다. 한 주소에서 1분에 5건,
+    # 순간 3건까지. 앞단에 다른 프록시가 있으면 모든 요청이 그 프록시 주소로
+    # 보이므로 이 제한은 사실상 전체 합산이 된다 — 그래도 스팸 상한으로는 쓸 만하다.
+    limit_req_zone $binary_remote_addr zone=feedback:1m rate=5r/m;
+
+    upstream copal_ui {
+        server 127.0.0.1:@UI_PORT@;
+        keepalive 32;
+    }
+
+    server {
+        listen 0.0.0.0:@PROXY_PORT@ default_server;
+        # default_server + `_` 라서 어떤 Host 헤더로 와도 받는다 — DNS 이름이
+        # 붙기 전의 IP 직접 접속도 그대로 동작한다. 특정 도메인만 받으려면
+        # server_name 에 그 이름을 적으면 된다.
+        server_name _;
+
+        # limit_req zone=copal burst=20 nodelay;   # ← 속도 제한 켤 때 함께 해제
+
+        # 랜딩 — 정적 파일. Streamlit 밖이라 모션/폰트 제약이 없다.
+        # scripts/generate_landing.py 가 web/config.py 를 읽어 만들어 낸다.
+        location / {
+            root @PROJECT_ROOT@/web/landing;
+            try_files $uri $uri/ /index.html;
+        }
+
+        # 홍보·매뉴얼 동영상. media/ 는 저장소 밖 파일이라 .gitignore 대상이다
+        # (큰 파일은 커밋하지 않는다). 정적 파일이라 nginx 가 Range 요청을
+        # 그대로 처리해 이어보기·탐색이 된다. 파일은 moov 가 앞에 오도록
+        # (faststart) 만들어 둬야 받는 즉시 재생된다.
+        location /media/ {
+            alias @PROJECT_ROOT@/media/;
+            add_header Cache-Control "public, max-age=86400";
+        }
+        # 받은 원본(media/original/)은 보관용이라 내보내지 않는다.
+        location /media/original/ {
+            return 404;
+        }
+
+        # 피드백 접수 — 게이트웨이(FastAPI)에서 바깥에 여는 경로는 이것 하나다.
+        # 정확히 이 주소, POST 만 받는다. 저장·Notion 전송은 gateway/routers/feedback.py.
+        location = /api/feedback {
+            limit_except POST { deny all; }
+            limit_req zone=feedback burst=3 nodelay;
+            limit_req_status 429;
+            client_max_body_size 8k;
+            proxy_pass http://127.0.0.1:@API_PORT@/feedback;
+            proxy_set_header Host $host;
+            proxy_connect_timeout 5s;
+            proxy_read_timeout    15s;
+        }
+
+        # 앱 — Streamlit. start.sh / copal-ui.service 의
+        # --server.baseUrlPath app 과 짝이라 경로를 자르지 않고 그대로
+        # 넘긴다(proxy_pass 에 끝 슬래시 없음). 이 블록이 없으면 앱은
+        # /app/ 로 떠 있는데 프록시가 / 로만 보내서 전부 404 가 된다.
+        location /app/ {
+            proxy_pass http://copal_ui;
+            # 앱 업로드 상한. local 설치는 데이터 분석 파일(Streamlit 기본 200MB)을 받으므로
+            # 256m, global 은 64m (scripts/proxy.sh 가 DEPLOYMENT_MODE 로 채운다).
+            client_max_body_size @APP_UPLOAD_MAX@;
+            proxy_http_version 1.1;
+
+            # Streamlit은 /_stcore/stream 에서 WebSocket을 쓴다.
+            # 이 두 헤더가 없으면 화면이 뜨긴 해도 아무 상호작용이 동작하지 않는다.
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "upgrade";
+
+            proxy_set_header Host              $host;
+            proxy_set_header X-Real-IP         $remote_addr;
+            proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+
+            # 에이전트 워크플로우는 수 분이 걸릴 수 있다. 기본 60초로는 끊긴다.
+            proxy_read_timeout    3600s;
+            proxy_send_timeout    3600s;
+            proxy_connect_timeout 30s;
+
+            proxy_buffering off;   # 진행 상황이 실시간으로 흘러야 함
+        }
+    }
+}

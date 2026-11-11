@@ -1,0 +1,22 @@
+# scripts/cluster.conf
+#
+# COPAL 클러스터 노드 목록 (사용자가 직접 편집).
+#
+# 형식: <역할> <관리망IP> <고속망IP> <SSH포트>
+#   - 역할      : master 또는 worker (master는 정확히 1개)
+#   - 관리망IP  : SSH/관리용 주소 (1GbE) — 스크립트가 SSH 접속에 사용
+#   - 고속망IP  : Ollama 트래픽용 주소 (200G 직결망) — 로드밸런서 upstream에 사용
+#   - SSH포트   : 원격 노드 SSH 포트
+#
+# master는 COPAL(FastAPI/Streamlit/nginx)이 실제로 도는 노드이며,
+# 그 노드의 로컬 Ollama(127.0.0.1:11434)도 로드밸런서에 함께 포함됩니다.
+#
+# 사용:
+#   cp scripts/cluster.conf.example scripts/cluster.conf
+#   # 편집 후
+#   ./scripts/setup_cluster.sh              # dry-run (아무것도 안 바꿈)
+#   ./scripts/setup_cluster.sh --apply      # 실제 적용
+
+master  10.0.0.11   10.0.100.1  22
+worker  10.0.0.12   10.0.100.2  22
+# worker  10.0.0.13   10.0.100.3  22  # 3번째 노드 추가 예시

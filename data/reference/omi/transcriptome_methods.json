@@ -1,0 +1,279 @@
+[
+  {
+    "method_name": "DESeq2",
+    "category": "deg_analysis",
+    "description": "Negative binomial generalized linear models for differential expression analysis of RNA-seq count data. Uses shrinkage estimation for dispersions and fold changes.",
+    "tools": ["DESeq2 (R/Bioconductor)"],
+    "input_data": "Raw read count matrix (genes x samples)",
+    "output_data": "log2FoldChange, padj, baseMean per gene",
+    "parameters": {
+      "test": "Wald test or LRT",
+      "fitType": "parametric / local / mean",
+      "alpha": 0.05,
+      "lfcThreshold": 0,
+      "shrinkage": "apeglm / ashr / normal"
+    },
+    "advantages": ["Robust for small sample sizes (n >= 3)", "Built-in normalization (median of ratios)", "Shrinkage of LFC improves ranking", "Extensive documentation and community"],
+    "limitations": ["Requires raw counts (not TPM/FPKM)", "Assumes most genes are not DE", "Slower than edgeR for large datasets"],
+    "best_for": ["Standard bulk RNA-seq DEG analysis", "Small sample studies", "Multi-factor experimental designs"],
+    "citation": "Love MI, Huber W, Anders S. Genome Biology 2014;15:550"
+  },
+  {
+    "method_name": "edgeR",
+    "category": "deg_analysis",
+    "description": "Empirical Bayes estimation and exact tests for differential expression in digital gene expression data using negative binomial models.",
+    "tools": ["edgeR (R/Bioconductor)"],
+    "input_data": "Raw read count matrix",
+    "output_data": "logFC, FDR, logCPM per gene",
+    "parameters": {
+      "test": "exact test / quasi-likelihood F-test / likelihood ratio test",
+      "normalization": "TMM / RLE / upperquartile",
+      "dispersion": "common / trended / tagwise",
+      "robust": true
+    },
+    "advantages": ["Fast computation", "TMM normalization widely adopted", "Flexible GLM framework", "Handles complex designs"],
+    "limitations": ["Requires raw counts", "Less conservative than DESeq2 for small samples", "Manual filtering of low-count genes recommended"],
+    "best_for": ["Large-scale RNA-seq studies", "Complex experimental designs with GLM", "Quick DEG analysis"],
+    "citation": "Robinson MD, McCarthy DJ, Smyth GK. Bioinformatics 2010;26:139-140"
+  },
+  {
+    "method_name": "limma-voom",
+    "category": "deg_analysis",
+    "description": "Uses voom transformation to convert RNA-seq counts to log-CPM with precision weights, then applies limma's linear modeling and empirical Bayes moderation.",
+    "tools": ["limma (R/Bioconductor)", "voom"],
+    "input_data": "Raw read count matrix",
+    "output_data": "logFC, adj.P.Val, AveExpr per gene",
+    "parameters": {
+      "normalization": "TMM (calcNormFactors)",
+      "voom_method": "voom / voomWithQualityWeights",
+      "block": "for repeated measures",
+      "trend": true
+    },
+    "advantages": ["Extremely fast", "Handles complex designs elegantly", "Quality weights for heterogeneous samples", "Proven linear modeling framework"],
+    "limitations": ["Requires sufficient library sizes", "Two-step process (voom + limma)", "Less intuitive for beginners"],
+    "best_for": ["Complex multi-factor designs", "Repeated measures", "Large cohort RNA-seq", "Proteomics crossover"],
+    "citation": "Law CW et al. Genome Biology 2014;15:R29"
+  },
+  {
+    "method_name": "STAR Alignment",
+    "category": "alignment",
+    "description": "Spliced Transcripts Alignment to a Reference. Ultra-fast RNA-seq aligner using uncompressed suffix arrays for splice-aware alignment.",
+    "tools": ["STAR"],
+    "input_data": "FASTQ files + reference genome + gene annotation (GTF)",
+    "output_data": "BAM/SAM alignment files, SJ.out.tab (splice junctions), Log.final.out",
+    "parameters": {
+      "outSAMtype": "BAM SortedByCoordinate",
+      "quantMode": "GeneCounts / TranscriptomeSAM",
+      "twopassMode": "Basic",
+      "outFilterMismatchNmax": 10,
+      "sjdbOverhang": "read_length - 1"
+    },
+    "advantages": ["Ultra-fast alignment", "High sensitivity for novel splice junctions", "Two-pass mode improves detection", "Built-in gene counting (--quantMode)"],
+    "limitations": ["High memory requirement (30+ GB for human)", "Genome index generation time", "Not suitable for non-model organisms without annotation"],
+    "best_for": ["Standard RNA-seq alignment", "Splice junction discovery", "Single-cell pipelines (STARsolo)"],
+    "citation": "Dobin A et al. Bioinformatics 2013;29:15-21"
+  },
+  {
+    "method_name": "HISAT2",
+    "category": "alignment",
+    "description": "Hierarchical Indexing for Spliced Alignment of Transcripts. Graph-based alignment using hierarchical FM index for efficient spliced alignment.",
+    "tools": ["HISAT2"],
+    "input_data": "FASTQ files + HISAT2 index (with SNPs and splice sites optional)",
+    "output_data": "SAM/BAM alignment files",
+    "parameters": {
+      "dta": true,
+      "rna-strandness": "RF / FR / unstranded",
+      "known-splicesite-infile": "splice_sites.txt",
+      "max-intronlen": 500000
+    },
+    "advantages": ["Low memory footprint (8 GB for human)", "Fast alignment speed", "Graph-based index supports SNP-aware alignment", "Suitable for limited-resource environments"],
+    "limitations": ["Slightly lower sensitivity than STAR for novel junctions", "Graph index requires additional preparation", "Less commonly used in single-cell pipelines"],
+    "best_for": ["Resource-limited environments", "SNP-aware alignment", "Standard RNA-seq on non-server machines"],
+    "citation": "Kim D, Paggi JM, Park C et al. Nature Biotechnology 2019;37:907-915"
+  },
+  {
+    "method_name": "Salmon (quasi-mapping)",
+    "category": "quantification",
+    "description": "Lightweight alignment-free transcript quantification using quasi-mapping and an online EM algorithm for accurate abundance estimation.",
+    "tools": ["Salmon"],
+    "input_data": "FASTQ files + transcriptome reference (FASTA)",
+    "output_data": "quant.sf (TPM, NumReads per transcript), quant.genes.sf",
+    "parameters": {
+      "libType": "A (auto-detect)",
+      "gcBias": true,
+      "seqBias": true,
+      "validateMappings": true,
+      "numBootstraps": 30
+    },
+    "advantages": ["Ultra-fast (10-100x faster than alignment)", "GC and sequence bias correction", "Bootstraps for uncertainty estimation", "Low memory usage"],
+    "limitations": ["Transcript-level only (requires tximport for gene-level)", "Cannot detect novel transcripts", "No BAM output for visualization"],
+    "best_for": ["Rapid transcript quantification", "Isoform-level analysis", "Pipeline automation", "Differential transcript usage (DTU)"],
+    "citation": "Patro R et al. Nature Methods 2017;14:417-419"
+  },
+  {
+    "method_name": "TPM/FPKM Normalization",
+    "category": "normalization",
+    "description": "Transcripts Per Million (TPM) and Fragments Per Kilobase of transcript per Million mapped reads (FPKM) normalization for cross-sample and cross-gene comparison.",
+    "tools": ["StringTie", "Cufflinks", "RSEM", "Custom scripts"],
+    "input_data": "Raw read counts or alignment files",
+    "output_data": "Normalized expression values (TPM or FPKM)",
+    "parameters": {
+      "gene_length": "effective length or exonic length",
+      "library_size": "total mapped reads"
+    },
+    "advantages": ["Intuitive interpretation", "TPM sums to 1M per sample (comparable across samples)", "Accounts for gene length bias"],
+    "limitations": ["Not suitable for DEG analysis (use raw counts with DESeq2/edgeR)", "FPKM not comparable across samples", "Composition bias not corrected"],
+    "best_for": ["Visualization and reporting", "Cross-sample expression comparison (TPM)", "Gene expression heatmaps"],
+    "citation": "Wagner GP, Kin K, Lynch VJ. Theory Biosci 2012;131:281-285"
+  },
+  {
+    "method_name": "GSEA (Gene Set Enrichment Analysis)",
+    "category": "pathway",
+    "description": "Determines whether an a priori defined set of genes shows statistically significant, concordant differences between two biological states using a ranked gene list.",
+    "tools": ["fgsea (R)", "clusterProfiler (R)", "GSEA (Java, Broad Institute)"],
+    "input_data": "Ranked gene list (by log2FC or -log10(p)*sign(FC))",
+    "output_data": "Normalized enrichment score (NES), padj, leading edge genes per gene set",
+    "parameters": {
+      "gene_sets": "MSigDB (H, C1-C8), KEGG, Reactome, GO",
+      "min_size": 15,
+      "max_size": 500,
+      "nperm": 10000,
+      "scoring_scheme": "weighted"
+    },
+    "advantages": ["Does not require arbitrary DE cutoff", "Detects coordinated subtle changes", "Comprehensive gene set databases (MSigDB)", "Leading edge analysis"],
+    "limitations": ["Sensitive to gene ranking metric", "Redundant gene sets inflate results", "Interpretation requires biological knowledge"],
+    "best_for": ["Pathway-level interpretation of DEG results", "Hypothesis generation", "Cross-study comparison"],
+    "citation": "Subramanian A et al. PNAS 2005;102:15545-15550"
+  },
+  {
+    "method_name": "GO Enrichment Analysis",
+    "category": "pathway",
+    "description": "Over-representation analysis (ORA) of Gene Ontology terms in a list of differentially expressed genes using hypergeometric test or Fisher's exact test.",
+    "tools": ["clusterProfiler (R)", "topGO (R)", "DAVID", "g:Profiler", "Enrichr"],
+    "input_data": "DEG list (gene IDs) + background gene universe",
+    "output_data": "Enriched GO terms (BP, MF, CC), p-values, gene ratios",
+    "parameters": {
+      "ontology": "BP / MF / CC / ALL",
+      "pvalueCutoff": 0.05,
+      "pAdjustMethod": "BH",
+      "minGSSize": 10,
+      "maxGSSize": 500
+    },
+    "advantages": ["Simple and interpretable", "Multiple visualization options (dot plot, gene-concept network)", "Well-established framework", "Hierarchical structure captures specificity"],
+    "limitations": ["Depends on DE cutoff", "Redundancy in GO terms", "Annotation bias towards well-studied genes"],
+    "best_for": ["Functional annotation of DEG lists", "Biological process discovery", "Quick functional overview"],
+    "citation": "Yu G et al. OMICS 2012;16:284-287"
+  },
+  {
+    "method_name": "KEGG Pathway Analysis",
+    "category": "pathway",
+    "description": "Mapping differentially expressed genes onto KEGG pathway maps to identify enriched metabolic, signaling, and disease pathways.",
+    "tools": ["clusterProfiler (R)", "KEGG Mapper", "pathview (R)", "KEGGgraph (R)"],
+    "input_data": "DEG list with KEGG gene IDs (ENTREZID)",
+    "output_data": "Enriched KEGG pathways, pathway maps with gene overlay",
+    "parameters": {
+      "organism": "hsa / mmu / etc",
+      "pvalueCutoff": 0.05,
+      "pAdjustMethod": "BH",
+      "use_internal_data": false
+    },
+    "advantages": ["Visually intuitive pathway maps", "Covers metabolic and signaling pathways", "Disease pathway annotation", "Integration with pathview for visualization"],
+    "limitations": ["Requires ENTREZID conversion", "KEGG database licensing restrictions", "Pathway definitions may lag behind literature", "Limited to curated pathways"],
+    "best_for": ["Metabolic pathway analysis", "Signaling cascade identification", "Publication-ready pathway figures"],
+    "citation": "Kanehisa M, Goto S. Nucleic Acids Res 2000;28:27-30"
+  },
+  {
+    "method_name": "WGCNA (Weighted Gene Co-expression Network Analysis)",
+    "category": "co-expression",
+    "description": "Identifies modules of highly correlated genes and relates modules to external sample traits using weighted correlation networks.",
+    "tools": ["WGCNA (R)"],
+    "input_data": "Normalized expression matrix (TPM/VST, genes x samples, n >= 15 recommended)",
+    "output_data": "Gene modules, module eigengenes, module-trait correlations, hub genes",
+    "parameters": {
+      "networkType": "unsigned / signed / signed hybrid",
+      "power": "soft-thresholding (scale-free topology fit > 0.8)",
+      "minModuleSize": 30,
+      "mergeCutHeight": 0.25,
+      "deepSplit": 2
+    },
+    "advantages": ["Discovers co-expression modules without prior hypothesis", "Module-trait correlation identifies disease-relevant modules", "Hub gene identification for biomarker discovery", "Network-level biological insight"],
+    "limitations": ["Requires large sample sizes (>= 15, ideally >= 25)", "Sensitive to outlier samples", "Soft-thresholding power selection is semi-manual", "Computationally intensive for large gene sets"],
+    "best_for": ["Biomarker discovery in large cohorts", "Module-based pathway analysis", "Identifying hub genes for follow-up"],
+    "citation": "Langfelder P, Horvath S. BMC Bioinformatics 2008;9:559"
+  },
+  {
+    "method_name": "rMATS (replicate Multivariate Analysis of Transcript Splicing)",
+    "category": "splicing",
+    "description": "Detects differential alternative splicing events from RNA-seq data, including skipped exon, alternative 5'/3' splice sites, mutually exclusive exons, and retained introns.",
+    "tools": ["rMATS", "rMATS-turbo"],
+    "input_data": "BAM files (STAR aligned) + GTF annotation",
+    "output_data": "Differential splicing events (SE, A5SS, A3SS, MXE, RI) with PSI values and p-values",
+    "parameters": {
+      "readLength": "actual read length",
+      "cstat": 0.0001,
+      "tstat": 6,
+      "libType": "fr-unstranded / fr-firststrand / fr-secondstrand"
+    },
+    "advantages": ["Comprehensive event types (5 categories)", "Statistical framework with biological replicates", "Both junction reads and exon body evidence", "Widely cited and validated"],
+    "limitations": ["Requires STAR alignment", "Computationally intensive", "May miss novel splicing events not in annotation", "PSI estimation less accurate at low coverage"],
+    "best_for": ["Differential splicing analysis between conditions", "Cancer-associated splicing changes", "Splicing factor perturbation studies"],
+    "citation": "Shen S et al. PNAS 2014;111:E5593-E5601"
+  },
+  {
+    "method_name": "StringTie Assembly",
+    "category": "assembly",
+    "description": "Reference-guided transcript assembly and quantification using a network flow algorithm for efficient reconstruction of full-length transcripts.",
+    "tools": ["StringTie", "StringTie2"],
+    "input_data": "BAM alignment files + reference annotation (GTF, optional)",
+    "output_data": "Assembled transcripts (GTF), expression estimates (FPKM/TPM), count matrices (prepDE.py)",
+    "parameters": {
+      "min_isoform_fraction": 0.01,
+      "min_transcript_length": 200,
+      "min_anchor_length": 10,
+      "merge": true,
+      "eB": true
+    },
+    "advantages": ["Fast and memory efficient", "Accurate isoform quantification", "Merge mode for multi-sample assembly", "Ballgown-compatible output"],
+    "limitations": ["Less accurate for low-expression transcripts", "Novel isoform detection limited by reference quality", "Short reads limit full-length reconstruction"],
+    "best_for": ["Reference-guided transcript assembly", "Isoform discovery", "Preparing count matrices for DEG analysis"],
+    "citation": "Pertea M et al. Nature Biotechnology 2015;33:290-295"
+  },
+  {
+    "method_name": "Monocle Trajectory Analysis",
+    "category": "trajectory",
+    "description": "Orders cells along a pseudotime trajectory to study dynamic biological processes such as differentiation, using reversed graph embedding.",
+    "tools": ["Monocle3 (R)", "Monocle2 (R)"],
+    "input_data": "Expression matrix (genes x cells) with cell metadata",
+    "output_data": "Pseudotime values, trajectory graph, branch points, differentially expressed genes along trajectory",
+    "parameters": {
+      "reduction_method": "UMAP",
+      "cluster_method": "leiden",
+      "num_dim": 50,
+      "use_partition": true,
+      "close_loop": true
+    },
+    "advantages": ["Infers complex branching trajectories", "UMAP-based dimensionality reduction", "Graph-based trajectory learning", "Differential expression along pseudotime"],
+    "limitations": ["Sensitive to root cell selection", "Assumes continuous process", "May not capture discontinuous transitions", "Requires careful preprocessing"],
+    "best_for": ["Cell differentiation studies", "Developmental biology", "Time-course analysis without actual time points"],
+    "citation": "Cao J et al. Nature 2019;566:496-502"
+  },
+  {
+    "method_name": "Cufflinks Assembly",
+    "category": "assembly",
+    "description": "Reference-guided transcript assembly from RNA-seq alignments using a probabilistic model to assemble and quantify full-length transcript isoforms.",
+    "tools": ["Cufflinks", "Cuffmerge", "Cuffdiff", "Cuffcompare"],
+    "input_data": "BAM alignment files (TopHat2/HISAT2) + reference annotation (GTF)",
+    "output_data": "Assembled transcripts (GTF), FPKM expression values, differential expression results (Cuffdiff)",
+    "parameters": {
+      "library_type": "fr-unstranded / fr-firststrand / fr-secondstrand",
+      "min_isoform_fraction": 0.10,
+      "pre_mrna_fraction": 0.15,
+      "max_intron_length": 300000,
+      "multi_read_correct": true
+    },
+    "advantages": ["Integrated assembly and quantification", "Novel isoform discovery", "Established pipeline (Tuxedo protocol)", "Cuffdiff for direct DE testing"],
+    "limitations": ["Superseded by StringTie in accuracy and speed", "FPKM normalization issues for cross-sample comparison", "High memory usage", "No longer actively maintained"],
+    "best_for": ["Legacy pipeline compatibility", "Novel transcript discovery", "Tuxedo protocol workflows"],
+    "citation": "Trapnell C et al. Nature Biotechnology 2010;28:511-515"
+  }
+]

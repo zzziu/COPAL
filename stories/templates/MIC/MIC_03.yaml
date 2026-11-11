@@ -1,0 +1,78 @@
+# MIC_03: 숙주-마이크로바이옴 상호작용 분석
+# Microbiome Stream - Template 03
+# Version: 1.0.0
+
+id: "MIC_03"
+name: "숙주-마이크로바이옴 상호작용 분석"
+name_en: "Host-Microbiome Interaction Analysis"
+version: "1.0.0"
+stream: "MIC"
+enabled: true
+
+description: |
+  숙주-마이크로바이옴 간 면역, 대사, 구조적 상호작용 분석 전략 설계 및
+  크로스톡 메커니즘 해석. 면역 조절, 장벽 기능, 대사산물 시그널링 경로를
+  통합 분석하고, 가설 수립 및 실험 프로토콜 설계까지 포함합니다.
+
+intents:
+  primary:
+    - host_microbiome_interaction
+  secondary:
+    - immune_modulation
+    - gut_barrier
+
+entities:
+  required:
+    - microbiome
+  optional:
+    - host
+    - interaction
+    - immune
+
+workflow:
+  - agent: Literature_Agent
+    description: "숙주-마이크로바이옴 상호작용 관련 최신 문헌 검색"
+    timeout: 90
+    optional: false
+
+  - agent: Microbiome_Agent
+    description: "마이크로바이옴 군집 구조 및 기능 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Host_Interaction_Agent
+    description: "숙주-미생물 상호작용 경로 분석 및 면역-대사 크로스톡 해석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Microbiome_Agent
+
+  - agent: Hypothesis_Agent
+    description: "숙주-미생물 상호작용 메커니즘 기반 연구 가설 수립"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Host_Interaction_Agent
+
+  - agent: Protocol_Agent
+    description: "가설 검증을 위한 실험 프로토콜 설계"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Hypothesis_Agent
+
+  - agent: Recommendation_Agent
+    description: "종합 결과 기반 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Protocol_Agent
+
+tags:
+  - host_microbiome
+  - immune
+  - barrier
+  - gut_brain
+  - interaction

@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Mevalonate Pathway Engineering",
+    "category": "isoprenoid_production",
+    "description": "이소프레노이드 생산을 위한 메발로네이트(MVA) 경로 재구성 및 최적화, 이종 효소 도입을 통한 IPP/DMAPP 공급 강화",
+    "application": "아르테미시닌, 리코펜, 베타카로틴, 파르네센 등 이소프레노이드 고부가가치 화합물 생산",
+    "platforms": ["E. coli", "S. cerevisiae", "Yarrowia lipolytica"],
+    "key_metrics": ["IPP/DMAPP titer", "pathway flux", "product yield (g/L)", "carbon conversion efficiency"],
+    "advantages": ["잘 확립된 경로", "다양한 이소프레노이드 생산 가능", "MEP 경로와 조합 가능", "높은 이론적 수율"],
+    "limitations": ["HMG-CoA 축적 독성", "대사 부담(metabolic burden)", "중간체 독성", "산소 의존적 효소 존재"]
+  },
+  {
+    "name": "Fatty Acid Biosynthesis Optimization",
+    "category": "lipid_production",
+    "description": "지방산 생합성 경로의 과발현 및 베타-산화 차단을 통한 지방산 및 지질 과생산 전략",
+    "application": "바이오디젤 전구체, 오메가-3 지방산, 지방알코올, 왁스 에스터 생산",
+    "platforms": ["E. coli", "Y. lipolytica", "R. toruloides", "Synechocystis sp."],
+    "key_metrics": ["fatty acid titer (g/L)", "lipid content (%DCW)", "chain length distribution", "fatty acid profile"],
+    "advantages": ["높은 에너지 밀도", "다양한 응용 분야", "지질 축적 숙주 활용 가능", "탄소 저장 형태로 안정적"],
+    "limitations": ["세포막 통합성 저하", "베타-산화 경쟁 경로", "CoA 불균형", "제한된 분비 효율"]
+  },
+  {
+    "name": "Shikimate Pathway Engineering",
+    "category": "aromatic_compounds",
+    "description": "시키메이트 경로 강화를 통한 방향족 아미노산 및 유도체 과생산, PEP/E4P 공급 최적화",
+    "application": "L-트립토판, L-페닐알라닌, L-티로신, 무신산, 카테콜, 바닐린 등 방향족 화합물 생산",
+    "platforms": ["E. coli", "C. glutamicum", "S. cerevisiae", "B. subtilis"],
+    "key_metrics": ["aromatic amino acid titer", "shikimate accumulation", "PEP availability", "product specificity"],
+    "advantages": ["다양한 고부가 화합물 생산", "잘 연구된 경로", "다단계 분기 활용 가능", "식품/의약 산업 수요"],
+    "limitations": ["PEP-PTS 시스템 경쟁", "피드백 억제(feedback inhibition)", "경로 분기점 다수", "전구체 공급 병목"]
+  },
+  {
+    "name": "Polyketide Synthase Engineering",
+    "category": "secondary_metabolites",
+    "description": "폴리케타이드 합성효소(PKS)의 모듈 교환 및 도메인 엔지니어링을 통한 신규 폴리케타이드 생산",
+    "application": "에리스로마이신, 에포틸론, 독소루비신 유도체 등 의약 폴리케타이드 생산 및 다양화",
+    "platforms": ["Streptomyces spp.", "E. coli (heterologous)", "S. cerevisiae", "Pseudomonas putida"],
+    "key_metrics": ["polyketide titer", "structural diversity", "module fidelity", "domain activity"],
+    "advantages": ["의약품 골격 구조 합성", "조합 생합성 가능", "모듈식 엔지니어링", "구조 다양성 확보"],
+    "limitations": ["대형 유전자 클러스터", "이종 발현 어려움", "접힘/활성 유지 난이도", "낮은 생산 수율"]
+  },
+  {
+    "name": "Flux Balance Analysis (FBA)",
+    "category": "computational_tools",
+    "description": "정상 상태 가정 하에 화학양론 행렬과 선형 프로그래밍을 이용한 세포 내 대사 플럭스 분포 예측",
+    "application": "최적 유전자 녹아웃/과발현 대상 예측, 성장-생산 커플링 설계, 대사 병목 식별",
+    "platforms": ["COBRApy", "MATLAB COBRA Toolbox", "OptFlux", "cameo"],
+    "key_metrics": ["objective flux value", "shadow prices", "reduced costs", "flux variability range"],
+    "advantages": ["대규모 모델 적용 가능", "실험 없이 예측", "유전자 녹아웃 시뮬레이션", "빠른 계산 속도"],
+    "limitations": ["정상 상태 가정", "동적 조건 미반영", "열역학적 타당성 미고려", "조절 정보 부재"]
+  },
+  {
+    "name": "Dynamic Metabolic Control",
+    "category": "dynamic_regulation",
+    "description": "바이오센서, 쿼럼 센싱, 온도/광 반응 프로모터를 활용한 대사 경로의 시간적 동적 조절 전략",
+    "application": "성장-생산 분리(two-phase fermentation), 독성 중간체 제어, 대사 부담 경감",
+    "platforms": ["E. coli", "S. cerevisiae", "B. subtilis", "P. putida"],
+    "key_metrics": ["induction ratio", "response time", "dynamic range", "orthogonality"],
+    "advantages": ["성장-생산 균형 최적화", "독성 중간체 자동 조절", "적응적 대사 조절", "외부 유도제 불필요(자율 조절)"],
+    "limitations": ["센서 개발 난이도", "누출 발현(leakiness)", "조절 지연", "다중 센서 직교성 확보 어려움"]
+  },
+  {
+    "name": "Cofactor Engineering (NADPH/NADH)",
+    "category": "cofactor_engineering",
+    "description": "NADPH/NADH 보조인자 재생 및 균형 조절을 통한 환원력 의존적 경로의 생산성 향상",
+    "application": "환원적 생합성 경로(지방산, 이소프레노이드, 아미노산) 강화, 산화환원 균형 최적화",
+    "platforms": ["E. coli", "C. glutamicum", "S. cerevisiae", "Z. mobilis"],
+    "key_metrics": ["NADPH/NADP+ ratio", "NADH/NAD+ ratio", "cofactor regeneration rate", "redox balance"],
+    "advantages": ["환원력 병목 해소", "수율 이론치 근접 가능", "다양한 경로에 범용 적용", "에너지 효율 향상"],
+    "limitations": ["세포 성장 억제 가능", "보조인자 특이성 변환 어려움", "전체 대사 균형 교란", "다중 경로 영향"]
+  },
+  {
+    "name": "Compartmentalization Strategy",
+    "category": "compartmentalization",
+    "description": "세포 내 구획화(미토콘드리아, 퍼옥시좀) 또는 단백질 스캐폴드를 활용한 경로 효소의 공간적 격리",
+    "application": "독성 중간체 격리, 기질 채널링(substrate channeling) 효율 향상, 경쟁 경로 회피",
+    "platforms": ["S. cerevisiae (미토콘드리아/퍼옥시좀)", "E. coli (BMC)", "P. pastoris", "식물 세포 엽록체"],
+    "key_metrics": ["compartment targeting efficiency", "local concentration enrichment", "pathway flux improvement", "intermediate leakage"],
+    "advantages": ["독성 중간체 격리", "기질 채널링으로 효율 향상", "경쟁 반응 회피", "보조인자 환경 최적화"],
+    "limitations": ["타겟팅 펩타이드 설계 필요", "수송 병목", "구획 내 pH/보조인자 차이", "디버깅 어려움"]
+  },
+  {
+    "name": "Genome-Scale Metabolic Model (GEM)",
+    "category": "computational_tools",
+    "description": "전체 유전체 규모의 대사 네트워크 재구성 및 화학양론 모델 기반 시스템 수준 분석",
+    "application": "대사 네트워크 분석, 유전자 필수성 예측, 성장 표현형 시뮬레이션, 배지 최적화",
+    "platforms": ["COBRApy", "KBase", "ModelSEED", "BiGG Models", "CarveMe"],
+    "key_metrics": ["model coverage (%genes)", "reaction count", "metabolite count", "prediction accuracy"],
+    "advantages": ["시스템 수준 이해", "가설 생성 및 검증", "배지/유전자 최적화", "종간 비교 분석"],
+    "limitations": ["모델 구축 노동 집약적", "유전자-반응-단백질 매핑 불완전", "조절 정보 부재", "kinetic 정보 미포함"]
+  },
+  {
+    "name": "Adaptive Laboratory Evolution (ALE)",
+    "category": "strain_improvement",
+    "description": "장기간 연속 배양을 통한 자연 선택 기반 균주 적응 진화, 유전체 시퀀싱으로 유리한 돌연변이 발견",
+    "application": "성장 속도 향상, 기질 범위 확장, 독성 내성 강화, 대사 표현형 최적화",
+    "platforms": ["E. coli", "S. cerevisiae", "C. glutamicum", "자동화 시스템(turbidostat, morbidostat)"],
+    "key_metrics": ["growth rate improvement", "mutation frequency", "population fitness", "convergent mutations"],
+    "advantages": ["비합리적 설계 보완", "다중 유전자 동시 최적화", "예측 불가능한 유리한 돌연변이 발견", "자동화 가능"],
+    "limitations": ["장기간 소요(수주~수개월)", "성장 커플링 필수", "되돌림 돌연변이(reversion)", "분자 기작 해석 어려움"]
+  },
+  {
+    "name": "CRISPRi Metabolic Knockdown",
+    "category": "gene_regulation",
+    "description": "dCas9/sgRNA 기반 전사 억제(CRISPRi)를 활용한 대사 유전자의 정밀 발현량 조절",
+    "application": "필수 유전자의 부분 억제, 경쟁 경로 미세 조절, 다중 유전자 동시 조절(multiplexing)",
+    "platforms": ["E. coli", "B. subtilis", "S. cerevisiae", "C. glutamicum", "Synechococcus sp."],
+    "key_metrics": ["knockdown efficiency (%)", "sgRNA targeting specificity", "multiplexing capacity", "growth impact"],
+    "advantages": ["녹아웃 대비 세밀한 조절", "필수 유전자 조절 가능", "다중 표적 동시 조절", "가역적 조절"],
+    "limitations": ["부분 억제 효율 변동", "오프타겟 효과", "dCas9 발현 부담", "극성 효과(polar effect)"]
+  },
+  {
+    "name": "Cell-Free Metabolic Engineering",
+    "category": "cell_free",
+    "description": "세포 추출물 또는 정제 효소 혼합물을 이용한 시험관 내 대사 경로 재구성 및 생산",
+    "application": "독성 산물 생산, 비천연 화합물 합성, 경로 프로토타이핑, 효소 스크리닝",
+    "platforms": ["E. coli cell extract", "PURE system", "정제 효소 혼합물", "S30 extract"],
+    "key_metrics": ["reaction yield", "product titer", "enzyme stability", "cofactor recycling efficiency"],
+    "advantages": ["세포 독성 무관", "경로 빠른 프로토타이핑", "반응 조건 자유 제어", "비천연 기질/보조인자 사용 가능"],
+    "limitations": ["높은 효소 비용", "보조인자 재생 한계", "스케일업 어려움", "추출물 배치 변동"]
+  },
+  {
+    "name": "Co-culture Metabolic Engineering",
+    "category": "co_culture",
+    "description": "두 종 이상의 미생물 공배양을 통한 대사 분업(division of labor) 및 복잡 경로 분산 전략",
+    "application": "복잡 경로 분산, 기질 공급-생산 분업, 리그노셀룰로스 전환, 다단계 변환",
+    "platforms": ["E. coli-E. coli 공배양", "E. coli-S. cerevisiae", "Clostridium-Bacillus", "혐기-호기 조합"],
+    "key_metrics": ["population ratio stability", "cross-feeding efficiency", "total product titer", "co-culture robustness"],
+    "advantages": ["대사 부담 분산", "경로 모듈화", "독성 중간체 분리", "각 균주 독립 최적화 가능"],
+    "limitations": ["균주 비율 제어 어려움", "경쟁적 성장", "영양 요구 충돌", "공정 복잡성 증가"]
+  },
+  {
+    "name": "Amino Acid Overproduction",
+    "category": "amino_acids",
+    "description": "피드백 억제 해제, 전구체 공급 강화, 수송체 과발현을 통한 아미노산 과생산 균주 설계",
+    "application": "L-글루탐산, L-라이신, L-트레오닌, L-발린 등 산업용 아미노산 대량 생산",
+    "platforms": ["C. glutamicum", "E. coli", "B. subtilis", "Brevibacterium flavum"],
+    "key_metrics": ["amino acid titer (g/L)", "yield (g/g glucose)", "productivity (g/L/h)", "conversion efficiency"],
+    "advantages": ["수십 년 산업 경험", "고수율 달성 사례 다수", "규제 인프라 확립", "대규모 발효 공정 확립"],
+    "limitations": ["피드백 조절 네트워크 복잡", "대사 부담 누적", "부산물 축적", "균주 안정성 유지 과제"]
+  },
+  {
+    "name": "Terpenoid Cell Factory",
+    "category": "terpenoid_production",
+    "description": "MVA 또는 MEP 경로를 기반으로 한 테르페노이드 세포공장 구축, 테르펜 합성효소 엔지니어링",
+    "application": "리모넨, 피넨, 파르네센, 스쿠알렌, 택솔 전구체 등 테르페노이드 생산",
+    "platforms": ["E. coli", "S. cerevisiae", "Y. lipolytica", "Synechocystis sp.", "N. benthamiana"],
+    "key_metrics": ["terpenoid titer (mg/L or g/L)", "selectivity", "terpene synthase activity", "precursor pool size"],
+    "advantages": ["다양한 고부가 화합물", "MVA/MEP 이중 경로 활용", "테르펜 합성효소 라이브러리 확대 중", "바이오연료~의약품 범위"],
+    "limitations": ["테르펜 합성효소 활성 제한", "휘발성 산물 손실", "경로 중간체 독성(GPP, FPP)", "산물 분비/추출 어려움"]
+  }
+]

@@ -1,0 +1,69 @@
+# IMM_03: 사이토카인 시그널링 분석
+# Immunology & Cell Therapy Stream - Template 03
+# Version: 1.0.0
+
+id: "IMM_03"
+name: "사이토카인 시그널링 분석"
+name_en: "Cytokine Signaling Analysis"
+version: "1.0.0"
+stream: "IMM"
+enabled: true
+
+description: |
+  사이토카인 시그널링 경로를 분석하고, JAK-STAT 신호 전달,
+  면역 반응 모델링, 치료적 함의를 도출합니다. 면역세포 프로파일링과
+  연계하여 사이토카인 네트워크를 종합적으로 분석합니다.
+
+intents:
+  primary:
+    - cytokine_analysis
+  secondary:
+    - immune_profiling
+    - pathway_analysis
+
+entities:
+  required:
+    - proteins
+  optional:
+    - cell_types
+    - diseases
+
+workflow:
+  - agent: Literature_Agent
+    description: "사이토카인 시그널링 관련 문헌 검색"
+    timeout: 90
+    optional: false
+
+  - agent: Immune_Cell_Agent
+    description: "관련 면역세포 프로파일링"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Cytokine_Agent
+    description: "사이토카인 프로파일링 및 시그널링 경로 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Immune_Cell_Agent
+
+  - agent: Inference_Agent
+    description: "사이토카인 네트워크 데이터 기반 추론"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Cytokine_Agent
+
+  - agent: Recommendation_Agent
+    description: "치료 전략 및 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Inference_Agent
+
+tags:
+  - cytokine
+  - signaling
+  - jak_stat
+  - immune_response

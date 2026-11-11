@@ -1,0 +1,80 @@
+# MOL_06: 종합 단백질 연구 파이프라인
+# Molecular Biology Stream - Template 06
+# Version: 1.1.0
+
+id: "MOL_06"
+name: "종합 단백질 연구 파이프라인"
+name_en: "Comprehensive Protein Research Pipeline"
+version: "1.1.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  단백질에 대한 포괄적 분석을 수행합니다. 문헌, 서열, 구조, 상호작용
+  네트워크를 모두 분석한 후, 추론을 통해 핵심 인사이트를 도출하고
+  후속 연구 방향을 제안합니다.
+
+intents:
+  primary:
+    - protein_function
+  secondary:
+    - structure_prediction
+    - pathway_analysis
+    - literature_search
+
+entities:
+  required: []
+  optional:
+    - proteins
+    - genes
+    - organisms
+
+workflow:
+  - agent: Literature_Agent
+    description: "최신 문헌 검색 및 연구 동향 파악"
+    timeout: 60
+    optional: false
+    depends_on: []
+
+  - agent: Sequence_Agent
+    description: "서열 조회 및 도메인/패밀리 분석"
+    timeout: 90
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Structure_Agent
+    description: "3D 구조 예측 및 결합 부위 분석"
+    timeout: 120
+    optional: true
+    depends_on:
+      - Sequence_Agent
+
+  - agent: Knowledge_Agent
+    description: "PPI 네트워크 및 기능 농축 분석"
+    timeout: 90
+    optional: false
+    depends_on:
+      - Sequence_Agent
+      - Literature_Agent
+
+  - agent: Inference_Agent
+    description: "수집된 데이터 종합 분석 및 패턴 도출"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Knowledge_Agent
+      - Literature_Agent
+
+  - agent: Recommendation_Agent
+    description: "후속 연구 방향 및 우선순위 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Inference_Agent
+
+tags:
+  - protein
+  - comprehensive
+  - multi-analysis
+  - recommendation

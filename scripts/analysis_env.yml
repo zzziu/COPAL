@@ -1,0 +1,28 @@
+# COPAL 데이터 분석 전용 환경 (./aenv). ./scripts/install.sh --with-analysis 가 만든다.
+# 시스템 R 과 무관하게 항상 이 환경을 쓴다 — 분석 결과가 설치마다 같은 패키지 판으로 나오게.
+# 이 파일이 바뀌면 update.sh 가 install.sh 를 다시 실행하라고 알린다.
+name: aenv
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.4.3
+  - r-jsonlite
+  - r-ggplot2
+  - r-ashr
+  - r-imputelcmd
+  - bioconductor-deseq2
+  - bioconductor-limma
+  - bioconductor-clusterprofiler
+  - bioconductor-org.hs.eg.db
+  - bioconductor-org.mm.eg.db
+  - bioconductor-go.db
+  - bioconductor-complexheatmap
+  - bcftools>=1.20
+  - samtools>=1.20
+  - htslib
+  - snpeff=5.4.0c  # 받아 둔 SnpEff DB 판과 맞춘다 (fetch_annotation_db.sh)
+  - openjdk
+  - python=3.11
+  - pandas
+  - openpyxl

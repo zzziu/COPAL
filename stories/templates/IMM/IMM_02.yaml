@@ -1,0 +1,77 @@
+# IMM_02: CAR-T 세포치료제 설계
+# Immunology & Cell Therapy Stream - Template 02
+# Version: 1.0.0
+
+id: "IMM_02"
+name: "CAR-T 세포치료제 설계"
+name_en: "CAR-T Cell Therapy Design"
+version: "1.0.0"
+stream: "IMM"
+enabled: true
+
+description: |
+  표적 항원 분석부터 CAR 구조 설계, 세포치료 제조 프로토콜까지
+  CAR-T 세포치료제 개발의 전 과정을 포괄하는 워크플로우입니다.
+  문헌 검색, 서열 분석, 면역세포 프로파일링을 기반으로
+  최적의 CAR 아키텍처를 설계합니다.
+
+intents:
+  primary:
+    - car_design
+  secondary:
+    - immunotherapy
+    - cell_therapy
+
+entities:
+  required:
+    - proteins
+  optional:
+    - genes
+    - diseases
+
+workflow:
+  - agent: Literature_Agent
+    description: "CAR-T 관련 최신 문헌 및 임상시험 결과 검색"
+    timeout: 90
+    optional: false
+
+  - agent: Sequence_Agent
+    description: "표적 항원 서열 및 단백질 특성 분석"
+    timeout: 90
+    optional: false
+
+  - agent: Immune_Cell_Agent
+    description: "면역세포 특성화 및 이펙터 세포 선정"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: CAR_Design_Agent
+    description: "CAR 구조 설계 (scFv/hinge/TM/signaling)"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Immune_Cell_Agent
+      - Sequence_Agent
+
+  - agent: Cell_Therapy_Agent
+    description: "CAR-T 제조 프로토콜 및 QC 설계"
+    timeout: 60
+    optional: false
+    depends_on:
+      - CAR_Design_Agent
+
+  - agent: Recommendation_Agent
+    description: "종합 결과 기반 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Cell_Therapy_Agent
+
+tags:
+  - car_t
+  - immunotherapy
+  - cell_engineering
+  - scfv_design
+  - manufacturing

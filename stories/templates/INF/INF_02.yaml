@@ -1,0 +1,50 @@
+id: "INF_02"
+name: "병원체 게놈 분석 및 내성 프로파일링"
+name_en: "Pathogen Genome & Resistance Profiling"
+version: "1.0.0"
+stream: "INF"
+enabled: true
+description: |
+  병원체의 게놈 분석을 통해 독력인자를 식별하고 항생제 내성 메커니즘을
+  프로파일링하여 감염 관리 전략을 수립합니다.
+intents:
+  primary:
+    - pathogen_analysis
+  secondary:
+    - antimicrobial_resistance
+    - sequence_analysis
+entities:
+  required:
+    - organisms
+  optional:
+    - genes
+    - proteins
+    - drugs
+workflow:
+  - agent: Literature_Agent
+    description: "병원체 및 내성 메커니즘 관련 최신 문헌 검색"
+    timeout: 90
+    optional: false
+  - agent: Sequence_Agent
+    description: "병원체 단백질 서열 정보 조회"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+  - agent: Pathogen_Agent
+    description: "병원체 게놈 분석 및 독력인자 식별, 내성 프로파일링"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+  - agent: Recommendation_Agent
+    description: "감염 관리 및 치료 전략 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Pathogen_Agent
+tags:
+  - pathogen
+  - genomics
+  - antimicrobial_resistance
+  - virulence

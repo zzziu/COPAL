@@ -1,0 +1,72 @@
+# OMI_05: 단일세포 RNA-seq 분석
+# Omics Stream - Template 05
+# Version: 1.0.0
+
+id: "OMI_05"
+name: "단일세포 RNA-seq 분석"
+name_en: "Single-Cell RNA-seq Analysis"
+version: "1.0.0"
+stream: "OMI"
+enabled: true
+
+description: |
+  단일세포 RNA-seq(scRNA-seq) 데이터를 분석하여 세포 유형별
+  전사체 프로파일을 규명합니다. 세포 클러스터링, 세포 유형 주석,
+  마커 유전자 식별, 분화 궤적 분석 등을 수행하고,
+  세포 이질성과 발현 패턴에 대한 생물학적 해석을 제공합니다.
+
+intents:
+  primary:
+    - singlecell_analysis
+    - scrna_seq
+  secondary:
+    - transcriptome_analysis
+    - gene_expression
+
+entities:
+  required:
+    - genes
+    - cell_types
+  optional:
+    - diseases
+    - organisms
+    - tissues
+
+workflow:
+  - agent: Literature_Agent
+    description: "단일세포 분석 관련 최신 문헌 검색"
+    timeout: 90
+    optional: false
+
+  - agent: SingleCell_Agent
+    description: "scRNA-seq 클러스터링 및 세포 유형 주석"
+    timeout: 60
+    optional: false
+
+  - agent: Transcriptome_Agent
+    description: "세포 유형별 발현 분석 및 마커 유전자 식별"
+    timeout: 60
+    optional: false
+    depends_on:
+      - SingleCell_Agent
+
+  - agent: Inference_Agent
+    description: "세포 이질성 및 발현 패턴 종합 추론"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+      - Transcriptome_Agent
+
+  - agent: Recommendation_Agent
+    description: "후속 실험 및 심층 분석 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Inference_Agent
+
+tags:
+  - single_cell
+  - scrna_seq
+  - clustering
+  - cell_annotation

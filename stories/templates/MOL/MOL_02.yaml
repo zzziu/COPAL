@@ -1,0 +1,51 @@
+# MOL_02: 단백질 구조 분석
+# AlphaFold 기반 구조 예측 및 분석 워크플로우
+
+id: "MOL_02"
+name: "단백질 구조 분석"
+name_en: "Protein Structure Analysis"
+version: "1.0.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  AlphaFold DB를 활용하여 단백질의 3D 구조를 분석합니다.
+  구조 신뢰도(pLDDT) 평가, 서열 정보 연동, 관련 문헌 검색을 통해
+  단백질의 구조적 특성을 종합적으로 분석합니다.
+
+intents:
+  primary:
+    - structure_prediction
+    - protein_structure
+  secondary:
+    - protein_function
+    - domain_analysis
+
+entities:
+  required: []
+  optional:
+    - proteins
+
+workflow:
+  - agent: Sequence_Agent
+    description: "UniProt 서열 정보 조회"
+    timeout: 60
+    optional: false
+
+  - agent: Structure_Agent
+    description: "AlphaFold 구조 예측 조회"
+    timeout: 90
+    optional: false
+    depends_on:
+      - Sequence_Agent
+
+  - agent: Literature_Agent
+    description: "관련 구조 연구 문헌 검색"
+    timeout: 60
+    optional: true
+
+tags:
+  - structure
+  - alphafold
+  - 3d
+  - protein

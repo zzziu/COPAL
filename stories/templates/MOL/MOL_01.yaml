@@ -1,0 +1,62 @@
+# MOL_01: 신규 단백질 기능 예측
+# Molecular Biology Stream - Template 01
+# Version: 1.0.0
+
+id: "MOL_01"
+name: "신규 단백질 기능 예측"
+name_en: "Novel Protein Function Prediction"
+version: "1.0.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  새로 발견된 단백질의 기능을 문헌, 서열, 구조 분석을 통해 예측합니다.
+  UniProt에서 서열 정보를 조회하고, PubMed에서 관련 문헌을 검색한 후,
+  구조 분석과 추론을 통해 단백질의 생물학적 기능을 예측합니다.
+
+intents:
+  primary:
+    - protein_function
+  secondary:
+    - sequence_analysis
+    - structure_prediction
+
+entities:
+  required:
+    - proteins
+  optional:
+    - genes
+    - organisms
+
+workflow:
+  - agent: Literature_Agent
+    description: "관련 문헌 검색 및 요약"
+    timeout: 60
+    optional: false
+
+  - agent: Sequence_Agent
+    description: "단백질 서열 조회 및 도메인 분석"
+    timeout: 90
+    optional: false
+
+  - agent: Structure_Agent
+    description: "3D 구조 예측 및 결합 부위 분석"
+    timeout: 120
+    optional: true
+    depends_on:
+      - Sequence_Agent
+
+  - agent: Inference_Agent
+    description: "수집된 정보 기반 기능 추론"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+      - Sequence_Agent
+
+tags:
+  - protein
+  - function
+  - prediction
+  - sequence
+  - structure

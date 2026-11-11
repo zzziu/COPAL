@@ -1,0 +1,270 @@
+[
+  {
+    "name": "Ni-NTA Affinity Chromatography",
+    "type": "affinity",
+    "principle": "Histidine tag binds to immobilized Ni2+ ions via coordination bonds",
+    "suitable_for": ["His-tagged recombinant proteins", "6xHis or 10xHis tagged proteins"],
+    "not_suitable_for": ["Proteins with natural metal-binding domains", "Proteins sensitive to imidazole"],
+    "typical_parameters": {
+      "binding_buffer": "20mM Tris-HCl pH 8.0, 500mM NaCl, 10mM imidazole",
+      "wash_buffer": "20mM Tris-HCl pH 8.0, 500mM NaCl, 20-40mM imidazole",
+      "elution_buffer": "20mM Tris-HCl pH 8.0, 500mM NaCl, 250-500mM imidazole",
+      "flow_rate_ml_min": 1.0,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 80,
+    "typical_purity_percent": 85,
+    "column_products": ["HisTrap FF 5ml (Cytiva, 17525501)", "Ni-NTA Agarose (Qiagen, 30210)"]
+  },
+  {
+    "name": "GST-Sepharose Affinity Chromatography",
+    "type": "affinity",
+    "principle": "Glutathione S-transferase tag binds to immobilized glutathione",
+    "suitable_for": ["GST-tagged proteins", "Proteins requiring mild elution conditions"],
+    "not_suitable_for": ["Proteins that form inclusion bodies", "Proteins sensitive to GST dimerization"],
+    "typical_parameters": {
+      "binding_buffer": "PBS pH 7.4, 1mM DTT",
+      "wash_buffer": "PBS pH 7.4, 1mM DTT, 0.1% Triton X-100",
+      "elution_buffer": "50mM Tris-HCl pH 8.0, 10mM reduced glutathione",
+      "flow_rate_ml_min": 0.5,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 75,
+    "typical_purity_percent": 90,
+    "column_products": ["GSTrap FF 5ml (Cytiva, 17513102)", "Glutathione Sepharose 4B (Cytiva, 17075601)"]
+  },
+  {
+    "name": "MBP Amylose Affinity Chromatography",
+    "type": "affinity",
+    "principle": "Maltose-binding protein tag binds to amylose resin",
+    "suitable_for": ["MBP-tagged proteins", "Proteins with poor solubility (MBP enhances folding)"],
+    "not_suitable_for": ["Proteins that aggregate with MBP tag", "Applications requiring tag-free protein without protease cleavage"],
+    "typical_parameters": {
+      "binding_buffer": "20mM Tris-HCl pH 7.4, 200mM NaCl, 1mM EDTA",
+      "wash_buffer": "20mM Tris-HCl pH 7.4, 200mM NaCl, 1mM EDTA",
+      "elution_buffer": "20mM Tris-HCl pH 7.4, 200mM NaCl, 1mM EDTA, 10mM maltose",
+      "flow_rate_ml_min": 1.0,
+      "column_volume_ml": 10.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 85,
+    "typical_purity_percent": 80,
+    "column_products": ["MBPTrap HP 5ml (Cytiva, 28918779)", "Amylose Resin (NEB, E8021)"]
+  },
+  {
+    "name": "Streptavidin Affinity Chromatography",
+    "type": "affinity",
+    "principle": "Strep-tag II binds to engineered streptavidin (Strep-Tactin) with high specificity",
+    "suitable_for": ["Strep-tagged proteins", "Applications requiring high purity in single step"],
+    "not_suitable_for": ["Large-scale purification (expensive resin)", "Proteins with biotin-binding domains"],
+    "typical_parameters": {
+      "binding_buffer": "100mM Tris-HCl pH 8.0, 150mM NaCl, 1mM EDTA",
+      "wash_buffer": "100mM Tris-HCl pH 8.0, 150mM NaCl, 1mM EDTA",
+      "elution_buffer": "100mM Tris-HCl pH 8.0, 150mM NaCl, 1mM EDTA, 2.5mM desthiobiotin",
+      "flow_rate_ml_min": 0.5,
+      "column_volume_ml": 1.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 90,
+    "typical_purity_percent": 95,
+    "column_products": ["StrepTrap HP 5ml (Cytiva, 28907547)", "Strep-Tactin Superflow (IBA, 2-1206-010)"]
+  },
+  {
+    "name": "Anti-FLAG M2 Affinity Chromatography",
+    "type": "affinity",
+    "principle": "Anti-FLAG M2 antibody binds to FLAG-tagged (DYKDDDDK) proteins",
+    "suitable_for": ["FLAG-tagged proteins", "Mammalian cell expressed proteins", "Co-IP applications"],
+    "not_suitable_for": ["Large-scale purification (very expensive)", "Bacterial proteins without proper folding"],
+    "typical_parameters": {
+      "binding_buffer": "50mM Tris-HCl pH 7.4, 150mM NaCl",
+      "wash_buffer": "50mM Tris-HCl pH 7.4, 150mM NaCl",
+      "elution_buffer": "50mM Tris-HCl pH 7.4, 150mM NaCl, 100-200ug/ml FLAG peptide",
+      "flow_rate_ml_min": 0.5,
+      "column_volume_ml": 1.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 70,
+    "typical_purity_percent": 95,
+    "column_products": ["Anti-FLAG M2 Agarose (Sigma, A2220)", "ANTI-FLAG M2 Magnetic Beads (Sigma, M8823)"]
+  },
+  {
+    "name": "Protein A/G Affinity Chromatography",
+    "type": "affinity",
+    "principle": "Protein A/G binds to Fc region of immunoglobulins (IgG)",
+    "suitable_for": ["Antibody purification (IgG)", "Fc-fusion proteins"],
+    "not_suitable_for": ["Non-antibody proteins", "IgM or IgA purification"],
+    "typical_parameters": {
+      "binding_buffer": "20mM sodium phosphate pH 7.0",
+      "wash_buffer": "20mM sodium phosphate pH 7.0",
+      "elution_buffer": "0.1M glycine-HCl pH 2.7",
+      "neutralization_buffer": "1M Tris-HCl pH 9.0",
+      "flow_rate_ml_min": 1.0,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 90,
+    "typical_purity_percent": 95,
+    "column_products": ["HiTrap Protein A HP (Cytiva, 17040201)", "HiTrap Protein G HP (Cytiva, 17040401)"]
+  },
+  {
+    "name": "Size Exclusion Chromatography (SEC)",
+    "type": "size_exclusion",
+    "principle": "Separates proteins by molecular size; larger molecules elute first",
+    "suitable_for": ["Polishing step after affinity", "Buffer exchange", "Oligomeric state analysis", "Aggregate removal"],
+    "not_suitable_for": ["First capture step (low capacity)", "Separating proteins of similar size"],
+    "typical_parameters": {
+      "running_buffer": "20mM Tris-HCl pH 7.5, 150mM NaCl",
+      "flow_rate_ml_min": 0.5,
+      "sample_volume_percent_cv": 2,
+      "column_volume_ml": 120,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 90,
+    "typical_purity_percent": 95,
+    "column_products": ["Superdex 75 Increase 10/300 GL (Cytiva, 29148721)", "Superdex 200 Increase 10/300 GL (Cytiva, 28990944)", "HiLoad 16/600 Superdex 200 pg (Cytiva, 28989335)"]
+  },
+  {
+    "name": "Anion Exchange Chromatography (Q)",
+    "type": "ion_exchange",
+    "principle": "Positively charged resin (Q) binds negatively charged proteins at pH above pI",
+    "suitable_for": ["Proteins with pI < 7", "Intermediate or polishing step", "Endotoxin removal"],
+    "not_suitable_for": ["Proteins with pI > 8 (will not bind)", "Very hydrophobic proteins"],
+    "typical_parameters": {
+      "binding_buffer": "20mM Tris-HCl pH 8.0",
+      "elution_buffer": "20mM Tris-HCl pH 8.0, 0-1M NaCl gradient",
+      "gradient_volume_cv": 20,
+      "flow_rate_ml_min": 2.0,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 85,
+    "typical_purity_percent": 90,
+    "column_products": ["HiTrap Q HP 5ml (Cytiva, 17115401)", "Resource Q 6ml (Cytiva, 17117901)", "Mono Q 5/50 GL (Cytiva, 17516601)"]
+  },
+  {
+    "name": "Cation Exchange Chromatography (SP)",
+    "type": "ion_exchange",
+    "principle": "Negatively charged resin (SP) binds positively charged proteins at pH below pI",
+    "suitable_for": ["Proteins with pI > 7", "Antibody polishing", "Basic proteins"],
+    "not_suitable_for": ["Proteins with pI < 6 (will not bind)", "Acid-sensitive proteins"],
+    "typical_parameters": {
+      "binding_buffer": "20mM sodium acetate pH 5.0 or 20mM MES pH 6.0",
+      "elution_buffer": "20mM sodium acetate pH 5.0, 0-1M NaCl gradient",
+      "gradient_volume_cv": 20,
+      "flow_rate_ml_min": 2.0,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 85,
+    "typical_purity_percent": 90,
+    "column_products": ["HiTrap SP HP 5ml (Cytiva, 17115201)", "Resource S 6ml (Cytiva, 17118001)", "Mono S 5/50 GL (Cytiva, 17516801)"]
+  },
+  {
+    "name": "Hydrophobic Interaction Chromatography (HIC)",
+    "type": "hydrophobic_interaction",
+    "principle": "Proteins bind to hydrophobic resin in high salt; elute by decreasing salt concentration",
+    "suitable_for": ["Post-ammonium sulfate precipitation", "Proteins with exposed hydrophobic patches", "Intermediate polishing"],
+    "not_suitable_for": ["Proteins that denature in high salt", "Membrane proteins (may not elute)"],
+    "typical_parameters": {
+      "binding_buffer": "20mM Tris-HCl pH 7.5, 1.5M ammonium sulfate",
+      "elution_buffer": "20mM Tris-HCl pH 7.5 (decreasing salt gradient)",
+      "gradient_volume_cv": 15,
+      "flow_rate_ml_min": 1.0,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 75,
+    "typical_purity_percent": 88,
+    "column_products": ["HiTrap Phenyl HP 5ml (Cytiva, 17135101)", "HiTrap Butyl HP 5ml (Cytiva, 28411001)"]
+  },
+  {
+    "name": "Hydroxyapatite Chromatography",
+    "type": "mixed_mode",
+    "principle": "Dual interaction: calcium sites bind acidic proteins, phosphate sites bind basic proteins",
+    "suitable_for": ["Antibody purification (aggregate removal)", "DNA/protein separation", "Unique selectivity applications"],
+    "not_suitable_for": ["Proteins sensitive to calcium or phosphate", "Very large-scale applications (expensive)"],
+    "typical_parameters": {
+      "binding_buffer": "10mM sodium phosphate pH 6.8",
+      "elution_buffer": "10-400mM sodium phosphate pH 6.8 gradient",
+      "gradient_volume_cv": 20,
+      "flow_rate_ml_min": 0.5,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 20
+    },
+    "typical_recovery_percent": 80,
+    "typical_purity_percent": 92,
+    "column_products": ["CHT Ceramic Hydroxyapatite Type I (Bio-Rad, 1584000)", "CHT Type II (Bio-Rad, 1582000)"]
+  },
+  {
+    "name": "Heparin Affinity Chromatography",
+    "type": "affinity",
+    "principle": "Heparin mimics nucleic acids; binds DNA/RNA-binding proteins and growth factors",
+    "suitable_for": ["DNA-binding proteins", "Growth factors (FGF, VEGF)", "Coagulation factors", "Lipoproteins"],
+    "not_suitable_for": ["Proteins without heparin-binding motifs", "Proteins sensitive to heparin"],
+    "typical_parameters": {
+      "binding_buffer": "20mM Tris-HCl pH 7.4, 50mM NaCl",
+      "elution_buffer": "20mM Tris-HCl pH 7.4, 0.05-2M NaCl gradient",
+      "gradient_volume_cv": 20,
+      "flow_rate_ml_min": 1.0,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 80,
+    "typical_purity_percent": 85,
+    "column_products": ["HiTrap Heparin HP 5ml (Cytiva, 17040701)", "Heparin Sepharose 6 Fast Flow (Cytiva, 17099801)"]
+  },
+  {
+    "name": "Blue Sepharose (Cibacron Blue) Chromatography",
+    "type": "affinity",
+    "principle": "Cibacron Blue dye mimics NAD+/NADP+ cofactors; binds kinases, dehydrogenases, and albumin",
+    "suitable_for": ["NAD+/NADP+-dependent enzymes", "Kinases", "Albumin depletion from serum"],
+    "not_suitable_for": ["Proteins without nucleotide-binding domains", "High-purity final polishing"],
+    "typical_parameters": {
+      "binding_buffer": "20mM Tris-HCl pH 7.5, 50mM NaCl",
+      "elution_buffer": "20mM Tris-HCl pH 7.5, 1.5M NaCl or 5mM NAD+",
+      "flow_rate_ml_min": 1.0,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 70,
+    "typical_purity_percent": 75,
+    "column_products": ["Blue Sepharose 6 Fast Flow (Cytiva, 17094801)", "HiTrap Blue HP 5ml (Cytiva, 17041201)"]
+  },
+  {
+    "name": "Ceramic Hydroxyapatite Mixed-Mode (CHT)",
+    "type": "mixed_mode",
+    "principle": "Combines cation exchange and metal affinity; calcium and phosphate interactions",
+    "suitable_for": ["Monoclonal antibody polishing", "Separation of mAb aggregates", "Host cell protein removal"],
+    "not_suitable_for": ["Proteins that precipitate with calcium", "Very acidic proteins"],
+    "typical_parameters": {
+      "binding_buffer": "5mM sodium phosphate pH 6.5",
+      "elution_buffer": "5-500mM sodium phosphate pH 6.5 gradient",
+      "gradient_volume_cv": 25,
+      "flow_rate_ml_min": 0.5,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 20
+    },
+    "typical_recovery_percent": 85,
+    "typical_purity_percent": 95,
+    "column_products": ["CHT Ceramic Hydroxyapatite Type I 40um (Bio-Rad, 1584000)", "CHT Type II 40um (Bio-Rad, 1582000)"]
+  },
+  {
+    "name": "Desalting / Buffer Exchange (HiTrap Desalting)",
+    "type": "desalting",
+    "principle": "Small-pore SEC resin excludes proteins (fast elute) while retaining salts/small molecules",
+    "suitable_for": ["Buffer exchange after elution", "Imidazole/glutathione removal", "Sample conditioning before IEX"],
+    "not_suitable_for": ["Protein separation", "Concentration of dilute samples"],
+    "typical_parameters": {
+      "running_buffer": "Target buffer for next step",
+      "flow_rate_ml_min": 5.0,
+      "sample_volume_percent_cv": 25,
+      "column_volume_ml": 5.0,
+      "temperature_celsius": 4
+    },
+    "typical_recovery_percent": 95,
+    "typical_purity_percent": 0,
+    "column_products": ["HiTrap Desalting 5ml (Cytiva, 17140801)", "PD-10 Desalting Column (Cytiva, 17085101)", "Zeba Spin Desalting Column (Thermo, 89882)"]
+  }
+]

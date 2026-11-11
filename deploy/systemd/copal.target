@@ -1,0 +1,7 @@
+[Unit]
+Description=COPAL — 전체 스택
+# 이 target 하나만 enable 하면 아래 유닛들이 부팅 시 함께 올라온다.
+Wants=copal-redis.service copal-warmup.service copal-api.service copal-ui.service copal-proxy.service
+
+[Install]
+WantedBy=default.target

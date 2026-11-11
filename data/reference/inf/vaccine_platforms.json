@@ -1,0 +1,513 @@
+[
+    {
+        "type": "mRNA",
+        "name": "mRNA-LNP 백신",
+        "description": "지질나노입자(LNP)로 전달되는 mRNA 백신 플랫폼으로, 체내에서 항원 단백질을 직접 발현시켜 강력한 체액성 및 세포성 면역 반응을 유도한다",
+        "advantages": [
+            "빠른 설계 및 제조 (6-8주)",
+            "강력한 체액성+세포성 면역 유도",
+            "GMP 확장 용이",
+            "변이주 대응 신속 업데이트"
+        ],
+        "limitations": [
+            "극저온 보관 필요 (-20~-80C)",
+            "반응원성 (발열, 근육통)",
+            "mRNA 불안정성",
+            "반복 투여 시 면역원성 감소 가능"
+        ],
+        "key_technologies": [
+            "N1-메틸슈도우리딘 변형",
+            "5' Cap 최적화",
+            "LNP 제형 (이온화 지질, PEG-지질)",
+            "코돈 최적화",
+            "UTR 엔지니어링"
+        ],
+        "adjuvant_compatibility": [
+            "자체 어주번트 효과 (innate immune sensing)",
+            "LNP 자체 면역 자극",
+            "추가 어주번트 불필요"
+        ],
+        "examples": [
+            "Moderna mRNA-1273 (Spikevax, COVID-19)",
+            "BioNTech/Pfizer BNT162b2 (Comirnaty, COVID-19)",
+            "Moderna mRNA-1345 (mRESVIA, RSV)"
+        ]
+    },
+    {
+        "type": "saRNA",
+        "name": "자가복제 RNA (saRNA) 백신",
+        "description": "자가 복제 능력이 있는 RNA 플랫폼으로, 알파바이러스 유래 복제효소를 포함하여 낮은 용량으로도 강력한 항원 발현 및 면역 반응을 유도한다",
+        "advantages": [
+            "극소량 투여 가능 (1-10ug)",
+            "자가 증폭으로 강력한 면역 유도",
+            "adjuvant-like 선천면역 활성화",
+            "제조 비용 절감"
+        ],
+        "limitations": [
+            "자가복제에 의한 과도한 선천면역 반응",
+            "분자 크기가 커서 전달 효율 감소",
+            "제조 복잡도 증가",
+            "장기 안전성 데이터 부족"
+        ],
+        "key_technologies": [
+            "알파바이러스 복제효소 (nsP1-4)",
+            "STARR 기술 (Self-Transcribing And Replicating RNA)",
+            "Trans-amplifying RNA",
+            "LNP/리포좀 전달"
+        ],
+        "adjuvant_compatibility": [
+            "강력한 자체 어주번트 효과",
+            "dsRNA 중간체에 의한 innate immune 활성화",
+            "추가 어주번트 불필요"
+        ],
+        "examples": [
+            "Arcturus ARCT-154 (COVID-19, 일본 승인)",
+            "Gritstone EDGE (종양 네오항원)",
+            "Imperial College saRNA (COVID-19)"
+        ]
+    },
+    {
+        "type": "protein_subunit",
+        "name": "재조합 단백질 서브유닛 백신",
+        "description": "재조합 단백질 항원을 어주번트와 함께 투여하는 전통적 백신 플랫폼으로, 검증된 안전성과 안정적 보관이 장점이다",
+        "advantages": [
+            "검증된 안전성 프로파일",
+            "안정적 보관 (2-8C)",
+            "확장 가능한 제조 공정",
+            "어주번트로 면역 반응 조절 가능"
+        ],
+        "limitations": [
+            "세포성 면역 유도 제한적",
+            "어주번트 의존적",
+            "제조 기간 상대적으로 김",
+            "항원 접힘(folding) 관리 필요"
+        ],
+        "key_technologies": [
+            "CHO/곤충/효모 세포 발현 시스템",
+            "단백질 안정화 (proline substitution, disulfide engineering)",
+            "구조 기반 항원 설계",
+            "나노입자 디스플레이"
+        ],
+        "adjuvant_compatibility": [
+            "AS01B (MPL + QS-21)",
+            "AS03 (squalene)",
+            "AS04 (MPL + alum)",
+            "Matrix-M (saponin)",
+            "MF59 (squalene)",
+            "Alum (aluminum hydroxide)"
+        ],
+        "examples": [
+            "Novavax NVX-CoV2373 (Nuvaxovid, COVID-19)",
+            "GSK Shingrix (대상포진, gE + AS01B)",
+            "SK bioscience SKYCovione (COVID-19)"
+        ]
+    },
+    {
+        "type": "VLP",
+        "name": "바이러스 유사 입자 (VLP) 백신",
+        "description": "바이러스 구조 단백질이 자가 조립하여 바이러스와 유사한 입자를 형성하나 유전물질이 없는 비감염성 백신 플랫폼이다",
+        "advantages": [
+            "반복적 항원 배열로 강력한 B세포 활성화",
+            "비감염성 안전성",
+            "다가 항원 디스플레이 가능",
+            "강력한 체액성 면역"
+        ],
+        "limitations": [
+            "제조 복잡도 높음",
+            "일부 VLP 불안정",
+            "세포성 면역 제한적",
+            "생산 수율 변동성"
+        ],
+        "key_technologies": [
+            "자가 조립 단백질 공학",
+            "곤충 세포 바큘로바이러스 시스템",
+            "식물 기반 발현 (Nicotiana benthamiana)",
+            "효모 발현 시스템"
+        ],
+        "adjuvant_compatibility": [
+            "AS04 (MPL + alum)",
+            "Alum",
+            "Matrix-M",
+            "자체 면역 자극 효과 (반복 항원 배열)"
+        ],
+        "examples": [
+            "Merck Gardasil 9 (HPV)",
+            "GSK Cervarix (HPV)",
+            "GSK Engerix-B (B형간염)"
+        ]
+    },
+    {
+        "type": "viral_vector",
+        "name": "아데노바이러스 벡터 백신",
+        "description": "복제 불능 아데노바이러스를 벡터로 사용하여 항원 유전자를 전달하는 백신 플랫폼으로, 강력한 세포성 면역 유도가 특징이다",
+        "advantages": [
+            "강력한 세포성+체액성 면역",
+            "단회 투여 가능",
+            "안정적 보관 (2-8C)",
+            "대규모 제조 경험"
+        ],
+        "limitations": [
+            "사전 면역으로 효능 감소 가능",
+            "벡터 면역원성으로 반복 투여 제한",
+            "혈전증 부작용 보고 (Ad26)",
+            "벡터 중화항체 문제"
+        ],
+        "key_technologies": [
+            "E1/E3 결실 복제 불능 벡터",
+            "침팬지 아데노바이러스 (ChAd)",
+            "희귀 혈청형 사용 (Ad26, Ad35)",
+            "HEK293 세포 생산"
+        ],
+        "adjuvant_compatibility": [
+            "자체 어주번트 효과 (벡터 innate sensing)",
+            "프라임-부스트 전략 (이종 벡터/mRNA/단백질)",
+            "추가 어주번트 불필요"
+        ],
+        "examples": [
+            "AstraZeneca ChAdOx1 nCoV-19 (Vaxzevria, COVID-19)",
+            "J&J Ad26.COV2.S (COVID-19)",
+            "CanSino Ad5-nCoV (COVID-19)",
+            "Merck/IAVI rVSV-ZEBOV (Ervebo, 에볼라)"
+        ]
+    },
+    {
+        "type": "viral_vector",
+        "name": "MVA 벡터 백신 (Modified Vaccinia Ankara)",
+        "description": "고도로 약독화된 두창 바이러스(MVA)를 벡터로 사용하는 백신 플랫폼으로, 높은 안전성과 큰 유전자 삽입 용량이 특징이다",
+        "advantages": [
+            "뛰어난 안전성 (면역저하자 사용 가능)",
+            "큰 유전자 삽입 용량 (30kb)",
+            "강력한 세포성 면역",
+            "프라임-부스트 전략에 적합"
+        ],
+        "limitations": [
+            "상대적으로 낮은 항체 유도",
+            "대량 생산 복잡 (세포 기반 제조)",
+            "보관 조건 관리 필요",
+            "사전 두창 백신 접종자 면역 간섭"
+        ],
+        "key_technologies": [
+            "MVA 복제 결함 벡터",
+            "다중 삽입 사이트",
+            "CEF/DF-1 세포 생산",
+            "동결건조 제형"
+        ],
+        "adjuvant_compatibility": [
+            "자체 어주번트 효과",
+            "이종 프라임-부스트 (Ad-MVA, DNA-MVA)",
+            "추가 어주번트 불필요"
+        ],
+        "examples": [
+            "Bavarian Nordic MVA-BN (Jynneos, 두창/원숭이두창)",
+            "Oxford MVA-NP+M1 (인플루엔자)",
+            "IDT Biologika MVA-MERS-S (MERS-CoV)"
+        ]
+    },
+    {
+        "type": "live_attenuated",
+        "name": "약독화 생백신",
+        "description": "약독화된 생바이러스 또는 세균을 사용하여 자연 감염과 유사한 광범위한 면역 반응을 유도하는 전통적 백신 플랫폼이다",
+        "advantages": [
+            "강력하고 지속적인 면역 (세포성+체액성+점막)",
+            "단회 투여 가능",
+            "자연 감염 모방으로 면역 기억 우수",
+            "비용 효율적"
+        ],
+        "limitations": [
+            "면역저하자 사용 불가",
+            "복귀 돌연변이 위험",
+            "냉장 유통 필수",
+            "개발 기간 김 (수년)"
+        ],
+        "key_technologies": [
+            "계대 배양 약독화",
+            "코돈 탈최적화 (codon deoptimization)",
+            "합성 약독화 (synthetic attenuation)",
+            "온도 감수성 돌연변이"
+        ],
+        "adjuvant_compatibility": [
+            "추가 어주번트 불필요",
+            "자체 강력한 면역 자극",
+            "TLR 리간드 자연 포함"
+        ],
+        "examples": [
+            "Merck MMR II (홍역, 볼거리, 풍진)",
+            "Sanofi YF-VAX (황열)",
+            "GSK Varilrix (수두)",
+            "Merck RotaTeq (로타바이러스)"
+        ]
+    },
+    {
+        "type": "live_attenuated",
+        "name": "BCG 기반 백신",
+        "description": "BCG(Bacillus Calmette-Guerin)를 기반으로 한 결핵 백신 플랫폼으로, 훈련 면역(trained immunity)을 포함한 비특이적 면역 강화 효과도 보유한다",
+        "advantages": [
+            "100년 이상 사용 경험",
+            "강력한 Th1 면역",
+            "비특이적 면역 강화 (trained immunity)",
+            "저비용 생산 가능"
+        ],
+        "limitations": [
+            "HIV 감염자 사용 제한",
+            "효능 지역차 (위도 의존)",
+            "면역저하자 BCGosis 위험",
+            "배치 간 변동성"
+        ],
+        "key_technologies": [
+            "재조합 BCG (rBCG) 엔지니어링",
+            "항원 과발현 BCG",
+            "ESX-1 분비 시스템 활용",
+            "CFU 표준화"
+        ],
+        "adjuvant_compatibility": [
+            "추가 어주번트 불필요",
+            "자체 TLR2/TLR4 활성화",
+            "부스트 백신과 조합 (BCG prime-subunit boost)"
+        ],
+        "examples": [
+            "BCG (결핵, 전 세계 표준)",
+            "VPM1002 (재조합 BCG, Phase III)",
+            "MTBVAC (약독화 M. tuberculosis, Phase III)"
+        ]
+    },
+    {
+        "type": "inactivated",
+        "name": "불활화 전체 바이러스 백신",
+        "description": "화학적(포르말린, 베타프로피오락톤) 또는 물리적으로 불활화된 전체 바이러스를 사용하는 전통적 백신 플랫폼이다",
+        "advantages": [
+            "검증된 안전성",
+            "다중 항원 에피토프 보존",
+            "안정적 제조 공정",
+            "2-8C 보관 가능"
+        ],
+        "limitations": [
+            "세포성 면역 유도 약함",
+            "어주번트 필요",
+            "바이러스 대량 배양 필요 (BSL 시설)",
+            "효능 상대적으로 낮음"
+        ],
+        "key_technologies": [
+            "Vero 세포/MDCK 세포 배양",
+            "포르말린/BPL 불활화",
+            "정제 및 농축",
+            "불활화 완전성 검증"
+        ],
+        "adjuvant_compatibility": [
+            "Alum (aluminum hydroxide/phosphate)",
+            "CpG ODN 1018",
+            "AS03",
+            "MF59"
+        ],
+        "examples": [
+            "Sanofi IPOL (소아마비, IPV)",
+            "GSK Havrix (A형간염)",
+            "Sinovac CoronaVac (COVID-19)",
+            "Bharat Biotech Covaxin (COVID-19)"
+        ]
+    },
+    {
+        "type": "inactivated",
+        "name": "분할 바이러스/서브비리온 백신",
+        "description": "바이러스를 세제 처리하여 분리한 표면 항원(HA, NA)을 사용하는 인플루엔자 계절 백신의 주류 플랫폼이다",
+        "advantages": [
+            "매우 안전한 프로파일",
+            "대규모 제조 인프라 확립 (계란/세포 배양)",
+            "50년 이상 사용 경험",
+            "계절별 균주 업데이트 가능"
+        ],
+        "limitations": [
+            "면역원성 약함 (특히 고령자)",
+            "매년 균주 업데이트 필요",
+            "계란 알레르기 이슈 (계란 기반)",
+            "세포성 면역 제한"
+        ],
+        "key_technologies": [
+            "유정란/MDCK 세포 배양",
+            "Triton X-100 분할",
+            "자당 밀도 구배 정제",
+            "HA 정량 (SRID)"
+        ],
+        "adjuvant_compatibility": [
+            "MF59 (고령자용 Fluad)",
+            "AS03 (판데믹용)",
+            "Alum",
+            "고용량 항원 (60ug HA, Fluzone HD)"
+        ],
+        "examples": [
+            "Sanofi Fluzone/Fluzone HD (인플루엔자)",
+            "Seqirus Afluria/Fluad (인플루엔자)",
+            "GSK Fluarix/FluLaval (인플루엔자)"
+        ]
+    },
+    {
+        "type": "conjugate",
+        "name": "다당류 접합(Conjugate) 백신",
+        "description": "세균 캡슐 다당류 항원을 운반 단백질(CRM197, TT, DT)에 공유 결합시켜 T세포 의존적 면역 반응을 유도하는 백신 플랫폼이다",
+        "advantages": [
+            "영유아에서 강력한 면역 유도 (T-dependent response)",
+            "면역 기억 형성",
+            "검증된 안전성",
+            "혈청형 확장 가능 (다가 백신)"
+        ],
+        "limitations": [
+            "혈청형 제한적 커버리지",
+            "제조 복잡 (다당류 정제+화학적 결합)",
+            "혈청형 교체 현상 (serotype replacement)",
+            "비용 높음"
+        ],
+        "key_technologies": [
+            "환원성 아민화 결합 (reductive amination)",
+            "CDAP 활성화",
+            "운반 단백질 선택 (CRM197, TT, DT)",
+            "다당류/단백질 비율 최적화"
+        ],
+        "adjuvant_compatibility": [
+            "Alum (aluminum phosphate)",
+            "추가 어주번트 일반적으로 불필요",
+            "운반 단백질 자체가 T세포 도움 제공"
+        ],
+        "examples": [
+            "Pfizer Prevnar 20 (폐렴구균 20가)",
+            "Merck Vaxneuvance (폐렴구균 15가)",
+            "GSK Menveo (수막구균 ACWY)",
+            "Bharat Biotech Typbar-TCV (장티푸스 Vi-TT)"
+        ]
+    },
+    {
+        "type": "DNA",
+        "name": "DNA 플라스미드 백신",
+        "description": "항원 유전자를 포함하는 플라스미드 DNA를 투여하여 체내에서 항원을 발현시키고 면역 반응을 유도하는 핵산 백신 플랫폼이다",
+        "advantages": [
+            "열 안정성 우수 (상온 보관 가능)",
+            "설계 및 제조 간편",
+            "반복 투여 가능 (벡터 면역 없음)",
+            "비용 효율적 대량 생산"
+        ],
+        "limitations": [
+            "낮은 면역원성 (전기천공 장치 필요)",
+            "세포 핵 진입 필요",
+            "게놈 통합 우려 (이론적이나 규제 고려)",
+            "대형 동물/사람에서 효능 제한적"
+        ],
+        "key_technologies": [
+            "전기천공 (electroporation) 장치",
+            "코돈 최적화",
+            "CpG 모티프 최적화",
+            "미니서클 DNA",
+            "유전자총 (gene gun)"
+        ],
+        "adjuvant_compatibility": [
+            "전기천공 장치 (물리적 어주번트 효과)",
+            "CpG ODN",
+            "사이토카인 유전자 공동 발현 (IL-12, GM-CSF)",
+            "Alum"
+        ],
+        "examples": [
+            "Zydus Cadila ZyCoV-D (COVID-19, 인도 승인)",
+            "Inovio INO-4800 (COVID-19, Phase III)",
+            "AnGes AG0301-COVID19 (COVID-19)"
+        ]
+    },
+    {
+        "type": "nanoparticle",
+        "name": "나노입자 백신",
+        "description": "자가 조립 단백질 나노입자(페리틴, I53_dn5 등)에 항원을 디스플레이하여 반복적 항원 배열로 강력한 면역 반응을 극대화하는 차세대 백신 플랫폼이다",
+        "advantages": [
+            "반복 항원 배열로 강력한 B세포 활성화 (생식중심 반응)",
+            "다가 디스플레이로 항체 폭 확대",
+            "크기 최적화 (20-100nm, 림프절 배수 촉진)",
+            "모듈식 설계로 항원 교체 용이"
+        ],
+        "limitations": [
+            "제조 확장성 과제",
+            "조립 조건 최적화 필요",
+            "규제 경험 제한적",
+            "입자 안정성 및 균일성 관리"
+        ],
+        "key_technologies": [
+            "SpyTag/SpyCatcher 결합 시스템",
+            "페리틴 나노입자 (24-mer)",
+            "두성분 나노입자 (I53_dn5, I53-50)",
+            "루마진 합성효소 나노입자 (60-mer)"
+        ],
+        "adjuvant_compatibility": [
+            "Matrix-M (saponin)",
+            "AS01B",
+            "Alum",
+            "자체 반복 항원 배열 효과"
+        ],
+        "examples": [
+            "Novavax NVX-CoV2373 (Matrix-M + 나노입자 형태)",
+            "NIH 페리틴-RBD (COVID-19, Phase I)",
+            "SK bioscience GBP510 (COVID-19, RBD-나노입자)"
+        ]
+    },
+    {
+        "type": "OMV",
+        "name": "외막 소포체 (OMV) 백신",
+        "description": "그람음성균 외막에서 유래한 나노소포체를 사용하는 백신 플랫폼으로, 자연 어주번트 특성(TLR 리간드)을 보유하여 강력한 선천면역을 활성화한다",
+        "advantages": [
+            "자연 어주번트 효과 (LPS, 리포단백질에 의한 TLR 활성화)",
+            "다중 항원 동시 제시 (외막 단백질 천연 구조 보존)",
+            "비용 효율적 생산",
+            "점막 면역 유도 가능"
+        ],
+        "limitations": [
+            "LPS 독성 관리 필요 (detoxification)",
+            "항원 조성 변동성",
+            "보관 안정성 과제",
+            "정량적 품질 관리 어려움"
+        ],
+        "key_technologies": [
+            "GMMA (Generalized Modules for Membrane Antigens)",
+            "유전공학적 LPS 해독 (lpxL1, lpxM 돌연변이)",
+            "과발현 외막 소포 생성 (tolR 돌연변이)",
+            "항원 엔지니어링 (이종 항원 표면 디스플레이)"
+        ],
+        "adjuvant_compatibility": [
+            "자체 어주번트 효과 (TLR2, TLR4 활성화)",
+            "Alum (추가 시 저장 면역 향상)",
+            "추가 어주번트 일반적으로 불필요"
+        ],
+        "examples": [
+            "GSK Bexsero (수막구균 B, OMV 포함)",
+            "GMMA-Shigella (쉬겔라, Phase II)",
+            "GMMA-Salmonella (살모넬라, Phase I)"
+        ]
+    },
+    {
+        "type": "peptide",
+        "name": "다중 에피토프 펩타이드 백신",
+        "description": "면역우성 에피토프를 선별하여 합성 펩타이드로 조합한 정밀 백신 플랫폼으로, 개인맞춤 면역치료 및 암 백신에 적합하다",
+        "advantages": [
+            "정밀한 면역 반응 유도 (특정 에피토프 표적)",
+            "안전성 우수 (감염 위험 없음)",
+            "대량 합성 용이",
+            "개인맞춤 가능 (네오항원 기반)"
+        ],
+        "limitations": [
+            "제한된 면역원성 (어주번트/전달체 필수)",
+            "HLA 다양성 고려 필요 (인구 커버리지)",
+            "B세포 에피토프 구조 재현 어려움",
+            "단독 사용 시 효과 제한적"
+        ],
+        "key_technologies": [
+            "면역정보학 에피토프 예측 (NetMHCpan, IEDB)",
+            "MHC-I/II 결합 친화도 분석",
+            "장쇄 펩타이드 (long peptide, 25-35aa)",
+            "자가 조립 펩타이드 나노구조"
+        ],
+        "adjuvant_compatibility": [
+            "Montanide ISA-51/720",
+            "Poly-ICLC (Hiltonol)",
+            "CpG ODN",
+            "GM-CSF",
+            "Alum"
+        ],
+        "examples": [
+            "ISA Pharmaceuticals ISA101 (HPV 치료 백신)",
+            "Ultimovacs UV1 (hTERT 펩타이드, 암)",
+            "KAEL-GemVax GV1001 (hTERT, 췌장암)"
+        ]
+    }
+]

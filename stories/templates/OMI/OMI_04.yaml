@@ -1,0 +1,71 @@
+# OMI_04: RNA-seq 전사체 분석 파이프라인
+# Omics Stream - Template 04
+# Version: 1.0.0
+
+id: "OMI_04"
+name: "RNA-seq 전사체 분석 파이프라인"
+name_en: "RNA-seq Transcriptome Analysis Pipeline"
+version: "1.0.0"
+stream: "OMI"
+enabled: true
+
+description: |
+  RNA-seq 데이터를 활용한 전사체 분석 파이프라인입니다.
+  문헌 조사를 통해 연구 배경을 파악하고, NGS 데이터 품질 관리 및
+  전처리를 수행한 후, 전사체 수준의 유전자 발현 분석과
+  차별 발현 유전자(DEG) 식별, 경로 분석을 통합적으로 수행합니다.
+
+intents:
+  primary:
+    - transcriptome_analysis
+    - rna_seq
+  secondary:
+    - gene_expression
+    - pathway_analysis
+
+entities:
+  required:
+    - genes
+  optional:
+    - diseases
+    - organisms
+    - tissues
+
+workflow:
+  - agent: Literature_Agent
+    description: "RNA-seq 관련 최신 연구 문헌 검색"
+    timeout: 90
+    optional: false
+
+  - agent: NGS_Agent
+    description: "NGS 데이터 품질 관리 및 전처리"
+    timeout: 60
+    optional: false
+
+  - agent: Transcriptome_Agent
+    description: "전사체 발현 분석 및 DEG 식별"
+    timeout: 60
+    optional: false
+    depends_on:
+      - NGS_Agent
+
+  - agent: Inference_Agent
+    description: "발현 패턴 해석 및 생물학적 추론"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+      - Transcriptome_Agent
+
+  - agent: Recommendation_Agent
+    description: "후속 분석 및 검증 실험 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Inference_Agent
+
+tags:
+  - rna_seq
+  - transcriptome
+  - deg_analysis
+  - gene_expression

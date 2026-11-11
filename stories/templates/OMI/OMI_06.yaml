@@ -1,0 +1,81 @@
+# OMI_06: 멀티오믹스 통합 분석
+# Omics Stream - Template 06
+# Version: 1.0.0
+
+id: "OMI_06"
+name: "멀티오믹스 통합 분석"
+name_en: "Multi-Omics Integration Analysis"
+version: "1.0.0"
+stream: "OMI"
+enabled: true
+
+description: |
+  전사체와 프로테오믹스 데이터를 통합하여 다층적 오믹스 분석을
+  수행합니다. 전사체-단백질체 상관관계 분석, 통합 네트워크 구축,
+  바이오마커 후보 발굴을 통해 유전자 조절 메커니즘을
+  체계적으로 규명하고 핵심 조절 인자를 식별합니다.
+
+intents:
+  primary:
+    - multi_omics
+  secondary:
+    - proteomics
+    - biomarker_discovery_omics
+    - transcriptome_analysis
+
+entities:
+  required: []
+  optional:
+    - genes
+    - proteins
+    - diseases
+    - pathways
+
+workflow:
+  - agent: Literature_Agent
+    description: "멀티오믹스 통합 분석 관련 문헌 검색"
+    timeout: 60
+    optional: false
+    depends_on: []
+
+  - agent: Transcriptome_Agent
+    description: "전사체 발현 프로파일 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Proteomics_Agent
+    description: "프로테오믹스 데이터 분석 및 단백질 정량"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Integration_Agent
+    description: "멀티오믹스 데이터 통합 및 상관관계 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Transcriptome_Agent
+      - Proteomics_Agent
+
+  - agent: Biomarker_Agent
+    description: "통합 분석 기반 바이오마커 후보 발굴"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Integration_Agent
+
+  - agent: Recommendation_Agent
+    description: "검증 전략 및 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Biomarker_Agent
+
+tags:
+  - multi_omics
+  - data_integration
+  - proteomics
+  - transcriptomics

@@ -1,0 +1,15 @@
+[Unit]
+Description=COPAL Redis (세션/이벤트 저장소)
+PartOf=copal.target
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_ROOT@
+# config/redis.conf 에 daemonize no 가 설정돼 있어 포그라운드로 뜬다.
+# systemd 가 프로세스를 직접 감시해야 Restart 가 동작하므로 필수.
+ExecStart=@PROJECT_ROOT@/svc/bin/redis-server @PROJECT_ROOT@/config/redis.conf
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=copal.target

@@ -1,0 +1,49 @@
+id: "DRG_01"
+name: "약물 타겟 발굴 및 검증 전략 수립"
+name_en: "Drug Target Discovery & Validation"
+version: "1.0.0"
+stream: "DRG"
+enabled: true
+description: |
+  질환 연관 약물 타겟을 발굴하고 드러거빌리티를 평가하여
+  타겟 검증 전략과 후속 연구 방향을 제시합니다.
+intents:
+  primary:
+    - drug_target
+  secondary:
+    - disease_association
+    - protein_function
+entities:
+  required:
+    - proteins
+  optional:
+    - diseases
+    - drugs
+workflow:
+  - agent: Literature_Agent
+    description: "타겟 질환 및 약물 타겟 관련 최신 문헌 검색"
+    timeout: 90
+    optional: false
+  - agent: Sequence_Agent
+    description: "타겟 단백질 서열 정보 및 도메인 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+  - agent: Target_Agent
+    description: "약물 타겟 드러거빌리티 평가 및 검증 전략 수립"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+  - agent: Recommendation_Agent
+    description: "종합 결과 기반 타겟 검증 및 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Target_Agent
+tags:
+  - drug_discovery
+  - target_identification
+  - druggability
+  - target_validation

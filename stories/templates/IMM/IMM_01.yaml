@@ -1,0 +1,62 @@
+# IMM_01: 면역세포 프로파일링 및 표현형 분석
+# Immunology & Cell Therapy Stream - Template 01
+# Version: 1.0.0
+
+id: "IMM_01"
+name: "면역세포 프로파일링 및 표현형 분석"
+name_en: "Immune Cell Profiling & Phenotyping"
+version: "1.0.0"
+stream: "IMM"
+enabled: true
+
+description: |
+  면역세포의 표면 마커 패널을 분석하고, 분화 단계 및 기능적 특성을
+  프로파일링합니다. 유세포분석 패널 설계와 결과 해석 가이드를 포함하며,
+  후속 연구 방향을 제안합니다.
+
+intents:
+  primary:
+    - immune_profiling
+  secondary:
+    - cell_therapy
+    - flow_cytometry
+
+entities:
+  required:
+    - proteins
+  optional:
+    - cell_types
+    - organisms
+
+workflow:
+  - agent: Literature_Agent
+    description: "면역세포 관련 최신 문헌 검색"
+    timeout: 90
+    optional: false
+
+  - agent: Immune_Cell_Agent
+    description: "면역세포 특성화, 표면 마커 및 분화 경로 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Flow_Cytometry_Agent
+    description: "유세포분석 패널 설계 및 게이팅 전략"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Immune_Cell_Agent
+
+  - agent: Recommendation_Agent
+    description: "종합 결과 기반 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Flow_Cytometry_Agent
+
+tags:
+  - immune_profiling
+  - flow_cytometry
+  - cell_phenotyping
+  - surface_markers

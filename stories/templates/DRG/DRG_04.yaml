@@ -1,0 +1,56 @@
+id: "DRG_04"
+name: "타겟 구조 기반 드러거빌리티 정량 점수화"
+name_en: "Structure-Based Druggability Scoring"
+version: "1.0.0"
+stream: "DRG"
+enabled: true
+description: |
+  문헌 검색, 서열·구조 정보를 바탕으로 DrugTarget_Score_Agent가
+  pLDDT, 결합 포켓, 소수성 지표를 통합한 druggability_score(0~1)를 산출하고
+  후속 연구 방향을 제시합니다.
+intents:
+  primary:
+    - druggability_scoring
+  secondary:
+    - drug_target
+    - protein_structure
+entities:
+  required:
+    - proteins
+  optional:
+    - genes
+    - diseases
+workflow:
+  - agent: Literature_Agent
+    description: "타겟 단백질 관련 드러거빌리티·구조 문헌 검색"
+    timeout: 90
+    optional: false
+  - agent: Sequence_Agent
+    description: "타겟 단백질 서열 정보 및 도메인 조회"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+  - agent: Structure_Agent
+    description: "AlphaFold 기반 구조 예측 및 pLDDT 신뢰도 확인"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+  - agent: DrugTarget_Score_Agent
+    description: "pLDDT·포켓·소수성 통합 druggability_score(0~1) 산출"
+    timeout: 90
+    optional: false
+    depends_on:
+      - Structure_Agent
+  - agent: Recommendation_Agent
+    description: "드러거빌리티 점수 기반 타겟 검증 및 후속 전략 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - DrugTarget_Score_Agent
+tags:
+  - drug_discovery
+  - druggability
+  - structure_based
+  - target_scoring

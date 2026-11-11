@@ -1,0 +1,55 @@
+id: AGE_02
+name: "대사 경로 분석 및 노화 연관성 연구"
+name_en: "Metabolic Pathway & Aging Association"
+version: "1.0"
+stream: AGE
+enabled: true
+description: "유전자/단백질의 대사 경로 매핑, 대사체 프로파일링 전략, 플럭스 분석 접근법 및 노화-대사 연관성을 분석합니다"
+
+intents:
+  primary:
+    - metabolism_analysis
+    - pathway_analysis
+  secondary:
+    - aging_analysis
+    - drug_target
+
+entities:
+  required:
+    - genes
+    - proteins
+  optional:
+    - pathways
+    - chemicals
+    - diseases
+
+workflow:
+  - agent: Literature_Agent
+    description: "대사 관련 문헌 검색"
+    timeout: 120
+    optional: false
+    depends_on: []
+  - agent: Knowledge_Agent
+    description: "대사 관련 단백질 상호작용 네트워크 분석"
+    timeout: 120
+    optional: false
+    depends_on: []
+  - agent: Metabolism_Agent
+    description: "대사 경로 분석 및 대사체 프로파일링 전략 수립"
+    timeout: 180
+    optional: false
+    depends_on:
+      - Literature_Agent
+      - Knowledge_Agent
+  - agent: Recommendation_Agent
+    description: "대사 연구 방향 및 실험 전략 추천"
+    timeout: 180
+    optional: false
+    depends_on:
+      - Metabolism_Agent
+
+tags:
+  - metabolism
+  - metabolomics
+  - flux_analysis
+  - aging

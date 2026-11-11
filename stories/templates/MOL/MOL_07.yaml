@@ -1,0 +1,70 @@
+# MOL_07: 유전자 기능 연구 및 실험 설계
+# Molecular Biology Stream - Template 07
+# Version: 1.0.0
+
+id: "MOL_07"
+name: "유전자 기능 연구 및 실험 설계"
+name_en: "Gene Function Research & Experiment Design"
+version: "1.0.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  특정 유전자의 기능을 다각도로 분석하고, 연구 가설을 수립한 후
+  검증 실험을 설계합니다. 문헌 조사, 상호작용 네트워크 분석,
+  가설 수립, 프로토콜 생성의 전 과정을 자동화합니다.
+
+intents:
+  primary:
+    - gene_expression
+  secondary:
+    - pathway_analysis
+    - experimental_protocol
+
+entities:
+  required:
+    - genes
+  optional:
+    - organisms
+    - diseases
+    - pathways
+
+workflow:
+  - agent: Literature_Agent
+    description: "유전자 관련 문헌 검색 및 요약"
+    timeout: 60
+    optional: false
+
+  - agent: Knowledge_Agent
+    description: "유전자 상호작용 및 경로 분석"
+    timeout: 90
+    optional: false
+
+  - agent: Hypothesis_Agent
+    description: "유전자 기능에 대한 연구 가설 수립"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+      - Knowledge_Agent
+
+  - agent: Protocol_Agent
+    description: "가설 검증용 실험 프로토콜 생성"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Hypothesis_Agent
+
+  - agent: Recommendation_Agent
+    description: "후속 연구 및 공동 연구 방향 제안"
+    timeout: 60
+    optional: true
+    depends_on:
+      - Hypothesis_Agent
+
+tags:
+  - gene
+  - function
+  - hypothesis
+  - protocol
+  - experiment

@@ -1,0 +1,238 @@
+[
+  {
+    "name": "Dynamic Light Scattering (DLS)",
+    "category": "biophysical",
+    "purpose": "단백질 크기 분포, 단분산도, 응집 상태 평가",
+    "equipment": "Zetasizer Nano ZS (Malvern)",
+    "typical_parameters": {
+      "protein_concentration_mg_ml": "0.5-2.0",
+      "temperature_celsius": 25,
+      "wavelength_nm": 633,
+      "measurement_angle_degrees": 173
+    },
+    "key_metrics": {
+      "hydrodynamic_radius_nm": "typical 2-10 for monomeric proteins",
+      "polydispersity_index": "<0.3 monodisperse, >0.4 polydisperse"
+    },
+    "sample_requirements": {
+      "volume_ul": 20,
+      "purity_percent_min": 90
+    },
+    "duration_hours": 1
+  },
+  {
+    "name": "Surface Plasmon Resonance (SPR)",
+    "category": "binding_kinetics",
+    "purpose": "단백질-리간드 결합 친화도(KD), 결합/해리 속도(ka/kd) 정량 측정",
+    "equipment": "Biacore T200 (Cytiva)",
+    "typical_parameters": {
+      "ligand_immobilization_RU": "200-500",
+      "analyte_concentration_nM": "1-1000 (serial dilution)",
+      "flow_rate_ul_min": 30,
+      "running_buffer": "HBS-EP+ (10 mM HEPES, 150 mM NaCl, 3 mM EDTA, 0.05% P20)"
+    },
+    "key_metrics": {
+      "KD_M": "equilibrium dissociation constant",
+      "ka_per_Ms": "association rate constant",
+      "kd_per_s": "dissociation rate constant",
+      "chi2": "<2.0 for good fit"
+    },
+    "sample_requirements": {
+      "volume_ul": 200,
+      "purity_percent_min": 95
+    },
+    "duration_hours": 6
+  },
+  {
+    "name": "Isothermal Titration Calorimetry (ITC)",
+    "category": "thermodynamics",
+    "purpose": "단백질-리간드 결합의 열역학적 파라미터 (KD, ΔH, ΔS, n) 직접 측정",
+    "equipment": "MicroCal PEAQ-ITC (Malvern)",
+    "typical_parameters": {
+      "cell_protein_concentration_uM": "10-50",
+      "syringe_ligand_concentration_uM": "100-500",
+      "cell_volume_ul": 200,
+      "injection_volume_ul": 2,
+      "number_of_injections": 19,
+      "temperature_celsius": 25,
+      "reference_power_ucal_s": 10
+    },
+    "key_metrics": {
+      "KD_M": "equilibrium dissociation constant",
+      "delta_H_kcal_mol": "enthalpy change",
+      "delta_S_cal_mol_K": "entropy change",
+      "stoichiometry_n": "binding stoichiometry (ideally ~1.0)"
+    },
+    "sample_requirements": {
+      "volume_ul": 400,
+      "purity_percent_min": 95
+    },
+    "duration_hours": 3
+  },
+  {
+    "name": "Differential Scanning Fluorimetry (DSF / Thermal Shift Assay)",
+    "category": "stability",
+    "purpose": "단백질 열 안정성 평가, 리간드 결합에 의한 Tm 변화 스크리닝",
+    "equipment": "Real-Time PCR System (Applied Biosystems QuantStudio 5)",
+    "typical_parameters": {
+      "protein_concentration_uM": "1-5",
+      "sypro_orange_dilution": "5x",
+      "temperature_range_celsius": "25-95",
+      "heating_rate_celsius_per_min": 1,
+      "well_volume_ul": 20
+    },
+    "key_metrics": {
+      "Tm_celsius": "melting temperature (midpoint of unfolding transition)",
+      "delta_Tm_celsius": ">2°C shift indicates significant ligand stabilization"
+    },
+    "sample_requirements": {
+      "volume_ul": 20,
+      "purity_percent_min": 85
+    },
+    "duration_hours": 2
+  },
+  {
+    "name": "Circular Dichroism (CD) Spectroscopy",
+    "category": "structural",
+    "purpose": "단백질 2차 구조 조성 (α-helix, β-sheet, random coil) 및 폴딩 상태 분석",
+    "equipment": "Jasco J-1500 CD Spectrometer",
+    "typical_parameters": {
+      "protein_concentration_mg_ml": "0.1-0.5",
+      "path_length_mm": 1,
+      "wavelength_range_nm": "190-260 (far-UV) or 250-320 (near-UV)",
+      "scan_speed_nm_per_min": 50,
+      "accumulations": 3,
+      "buffer": "10 mM phosphate buffer, pH 7.4 (low-UV absorbing)"
+    },
+    "key_metrics": {
+      "mre_deg_cm2_dmol": "mean residue ellipticity",
+      "alpha_helix_percent": "estimated from [θ]222",
+      "beta_sheet_percent": "estimated from [θ]218"
+    },
+    "sample_requirements": {
+      "volume_ul": 300,
+      "purity_percent_min": 95
+    },
+    "duration_hours": 2
+  },
+  {
+    "name": "Size-Exclusion Chromatography with Multi-Angle Light Scattering (SEC-MALS)",
+    "category": "biophysical",
+    "purpose": "용액 상태에서 단백질 절대 분자량, 올리고머 상태, 응집 비율 결정",
+    "equipment": "AKTA Pure FPLC (Cytiva) + miniDAWN MALS detector (Wyatt) + Optilab dRI detector",
+    "typical_parameters": {
+      "column": "Superdex 200 Increase 10/300 GL",
+      "flow_rate_ml_min": 0.5,
+      "injection_volume_ul": 100,
+      "protein_concentration_mg_ml": "1-5",
+      "running_buffer": "20 mM Tris-HCl pH 8.0, 150 mM NaCl"
+    },
+    "key_metrics": {
+      "molar_mass_kDa": "absolute molar mass (independent of shape)",
+      "polydispersity_Mw_Mn": "<1.05 for monodisperse",
+      "monomer_percent": ">95% desirable"
+    },
+    "sample_requirements": {
+      "volume_ul": 100,
+      "purity_percent_min": 90
+    },
+    "duration_hours": 2
+  },
+  {
+    "name": "Native Mass Spectrometry",
+    "category": "biophysical",
+    "purpose": "천연 상태 단백질 복합체의 정확한 분자량, 화학양론, 리간드 결합 확인",
+    "equipment": "Q Exactive UHMR (Thermo Fisher) or Synapt G2-Si (Waters)",
+    "typical_parameters": {
+      "protein_concentration_uM": "5-20",
+      "buffer": "200 mM ammonium acetate, pH 7.0",
+      "desalting": "Zeba spin column or buffer exchange",
+      "capillary_voltage_kV": "1.0-1.5",
+      "source_temperature_celsius": 25
+    },
+    "key_metrics": {
+      "intact_mass_Da": "accuracy <0.01%",
+      "complex_stoichiometry": "oligomeric state assignment",
+      "ligand_binding_occupancy": "fraction of ligand-bound protein"
+    },
+    "sample_requirements": {
+      "volume_ul": 10,
+      "purity_percent_min": 95
+    },
+    "duration_hours": 4
+  },
+  {
+    "name": "Analytical Ultracentrifugation (AUC)",
+    "category": "biophysical",
+    "purpose": "단백질 침강 계수, 분자량, 자기 결합(self-association) 평형 분석",
+    "equipment": "Beckman Optima AUC",
+    "typical_parameters": {
+      "protein_concentration_mg_ml": "0.1-1.0",
+      "rotor_speed_rpm": "40000-50000 (SV) or 10000-20000 (SE)",
+      "temperature_celsius": 20,
+      "detection": "absorbance (280 nm) or interference",
+      "run_duration_hours": "6-8 (SV) or 24-48 (SE)"
+    },
+    "key_metrics": {
+      "sedimentation_coefficient_S": "corrected to s20,w",
+      "frictional_ratio_f_f0": "1.0 sphere, >1.2 elongated",
+      "molar_mass_kDa": "from sedimentation equilibrium",
+      "KD_uM": "from sedimentation equilibrium self-association"
+    },
+    "sample_requirements": {
+      "volume_ul": 400,
+      "purity_percent_min": 95
+    },
+    "duration_hours": 10
+  },
+  {
+    "name": "Fluorescence Spectroscopy",
+    "category": "biophysical",
+    "purpose": "단백질 내재 형광(Trp) 기반 구조 변화, 리간드 결합, 폴딩/언폴딩 모니터링",
+    "equipment": "Fluoromax-4 Spectrofluorometer (Horiba) or CLARIOstar plate reader (BMG)",
+    "typical_parameters": {
+      "excitation_wavelength_nm": 280,
+      "emission_range_nm": "300-400",
+      "protein_concentration_uM": "0.5-5",
+      "slit_width_nm": 5,
+      "temperature_celsius": 25,
+      "buffer": "20 mM Tris-HCl pH 7.5, 150 mM NaCl"
+    },
+    "key_metrics": {
+      "emission_max_nm": "330 nm (buried Trp) vs 350 nm (exposed Trp)",
+      "quenching_constant_Ksv": "Stern-Volmer quenching constant",
+      "binding_KD_uM": "from titration curve fitting"
+    },
+    "sample_requirements": {
+      "volume_ul": 200,
+      "purity_percent_min": 90
+    },
+    "duration_hours": 2
+  },
+  {
+    "name": "Enzyme Activity Assay",
+    "category": "functional",
+    "purpose": "효소 활성 측정, 속도론적 파라미터(Km, Vmax, kcat) 결정, 저해제 IC50 평가",
+    "equipment": "Microplate Reader (SpectraMax M5, Molecular Devices) or UV-Vis Spectrophotometer",
+    "typical_parameters": {
+      "enzyme_concentration_nM": "1-100",
+      "substrate_concentration_range_uM": "0.1-10x Km",
+      "buffer": "assay-specific (e.g., 50 mM Tris-HCl pH 7.5, 1 mM DTT)",
+      "temperature_celsius": 37,
+      "detection_mode": "absorbance, fluorescence, or luminescence",
+      "time_points_min": "0, 1, 2, 5, 10, 15, 30"
+    },
+    "key_metrics": {
+      "Km_uM": "Michaelis constant",
+      "Vmax_umol_per_min": "maximum velocity",
+      "kcat_per_s": "turnover number",
+      "kcat_over_Km_per_M_per_s": "catalytic efficiency",
+      "IC50_uM": "half-maximal inhibitory concentration (for inhibitor screening)"
+    },
+    "sample_requirements": {
+      "volume_ul": 100,
+      "purity_percent_min": 90
+    },
+    "duration_hours": 4
+  }
+]

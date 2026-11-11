@@ -1,0 +1,152 @@
+[
+    {
+        "type": "gram_negative_bacteria",
+        "name": "그람음성 장내세균",
+        "examples": ["Escherichia coli", "Klebsiella pneumoniae", "Enterobacter cloacae", "Serratia marcescens"],
+        "key_features": ["외막 LPS 구조", "포린(porin) 채널", "다양한 부착 섬모(fimbriae)", "Type III/VI 분비 시스템"],
+        "virulence_factors": ["LPS 내독소", "캡슐 다당류", "철 획득 시스템(siderophore)", "Type III 분비 시스템(T3SS)", "용혈소(hemolysin)"],
+        "resistance_mechanisms": ["ESBL(CTX-M, TEM, SHV)", "carbapenemase(KPC, NDM, OXA-48)", "AmpC 과발현", "포린 손실(OmpK35/36)", "유출 펌프(AcrAB-TolC)"],
+        "diagnostic_targets": ["16S rRNA", "MALDI-TOF MS", "ESBL 표현형 검사", "carbapenemase PCR(blaKPC, blaNDM)", "MLST"],
+        "treatment_options": ["carbapenem (ESBL용)", "ceftazidime-avibactam (KPC용)", "aztreonam+avibactam (NDM용)", "colistin (최후수단)", "meropenem-vaborbactam"]
+    },
+    {
+        "type": "gram_negative_bacteria",
+        "name": "비발효 그람음성균",
+        "examples": ["Pseudomonas aeruginosa", "Acinetobacter baumannii", "Stenotrophomonas maltophilia", "Burkholderia cepacia complex"],
+        "key_features": ["자연 내성 광범위", "환경 적응력 높음", "바이오필름 형성 우수", "병원 환경 오염 지속"],
+        "virulence_factors": ["알지네이트(alginate) 바이오필름", "Type III/VI 분비 시스템", "엘라스타제/프로테아제", "pyocyanin 독소", "quorum sensing"],
+        "resistance_mechanisms": ["MBL(VIM, IMP, NDM)", "OXA형 carbapenemase", "유출 펌프(MexAB-OprM)", "AmpC 과발현", "포린 변이(OprD 손실)"],
+        "diagnostic_targets": ["MALDI-TOF MS", "MBL 표현형 검사(EDTA SMA)", "blaVIM/blaIMP PCR", "MLST/cgMLST", "WGS"],
+        "treatment_options": ["ceftolozane-tazobactam", "cefiderocol", "imipenem-relebactam", "colistin", "sulbactam-durlobactam (A. baumannii)"]
+    },
+    {
+        "type": "gram_positive_bacteria",
+        "name": "그람양성 구균",
+        "examples": ["Staphylococcus aureus (MRSA)", "Enterococcus faecium (VRE)", "Streptococcus pneumoniae", "Streptococcus pyogenes"],
+        "key_features": ["두꺼운 펩티도글리칸 세포벽", "테이코산(teichoic acid)", "표면 단백질(Protein A, M protein)", "독소 생성 능력"],
+        "virulence_factors": ["PVL(Panton-Valentine Leukocidin)", "TSST-1(독소쇼크증후군독소)", "streptolysin O/S", "coagulase", "superantigen"],
+        "resistance_mechanisms": ["mecA/mecC (MRSA)", "vanA/vanB (VRE)", "PBP2a 변이", "cfr 메틸화(linezolid 내성)", "daptomycin 내성(mprF 변이)"],
+        "diagnostic_targets": ["mecA PCR", "PBP2a 라텍스 응집", "vanA/vanB PCR", "MALDI-TOF MS", "spa typing", "SCCmec typing"],
+        "treatment_options": ["vancomycin (MRSA)", "daptomycin", "linezolid", "ceftaroline", "dalbavancin/oritavancin"]
+    },
+    {
+        "type": "gram_positive_bacteria",
+        "name": "그람양성 간균 및 혐기균",
+        "examples": ["Clostridioides difficile", "Mycobacterium tuberculosis", "Listeria monocytogenes", "Bacillus anthracis"],
+        "key_features": ["포자 형성(C. difficile, Bacillus)", "세포내 기생(M. tuberculosis, Listeria)", "느린 성장(M. tuberculosis)", "복잡한 세포벽(mycolic acid)"],
+        "virulence_factors": ["TcdA/TcdB 독소(C. difficile)", "ESAT-6/CFP-10(M. tuberculosis)", "listeriolysin O", "탄저독소(PA+LF+EF)", "InlA/InlB 인터널린"],
+        "resistance_mechanisms": ["rpoB 변이(rifampicin 내성)", "katG/inhA 변이(isoniazid 내성)", "embB 변이(ethambutol 내성)", "gyrA 변이(fluoroquinolone 내성)", "tcdR 과발현"],
+        "diagnostic_targets": ["GeneXpert MTB/RIF", "GDH/독소 2단계 검사", "tcdB NAAT", "IGRA(잠복결핵)", "MIRU-VNTR", "ribotyping"],
+        "treatment_options": ["RHZE 복합요법(결핵)", "fidaxomicin(C. difficile)", "FMT(재발성 CDI)", "ampicillin+gentamicin(Listeria)", "bedaquiline/pretomanid(MDR-TB)"]
+    },
+    {
+        "type": "rna_virus",
+        "name": "호흡기 RNA 바이러스",
+        "examples": ["SARS-CoV-2", "Influenza A/B virus", "RSV(respiratory syncytial virus)", "Human metapneumovirus"],
+        "key_features": ["높은 돌연변이율", "항원 변이(drift/shift)", "비말/에어로졸 전파", "계절적 유행 패턴", "인수공통 기원"],
+        "virulence_factors": ["Spike protein(SARS-CoV-2)", "Hemagglutinin/Neuraminidase(Influenza)", "Fusion protein(RSV)", "NSP 면역 회피 단백질", "ORF8 면역 조절"],
+        "resistance_mechanisms": ["oseltamivir 내성(H275Y, Influenza)", "nirmatrelvir 내성(Mpro 변이)", "remdesivir 내성(nsp12 변이)", "spike 돌연변이 면역 회피", "M2 채널 변이(amantadine 내성)"],
+        "diagnostic_targets": ["RT-qPCR(N/RdRp gene)", "신속항원검사(RAT)", "전장 게놈 시퀀싱(WGS)", "HA/NA 아형 분류", "GISAID/GISRS 계통 분석"],
+        "treatment_options": ["nirmatrelvir/ritonavir(COVID-19)", "oseltamivir(Influenza)", "nirsevimab(RSV 예방)", "remdesivir", "molnupiravir"]
+    },
+    {
+        "type": "rna_virus",
+        "name": "혈액매개/절지동물매개 RNA 바이러스",
+        "examples": ["HIV-1", "Hepatitis C virus(HCV)", "Dengue virus", "Zika virus", "Ebola virus"],
+        "key_features": ["만성 감염 가능(HIV, HCV)", "높은 유전적 다양성", "절지동물 매개(arbovirus)", "출혈열 유발 가능", "역전사효소(HIV)"],
+        "virulence_factors": ["gp120/gp41 외피 당단백(HIV)", "NS3/NS5A/NS5B(HCV)", "NS1 단백질(Dengue)", "VP24/VP35 면역 회피(Ebola)", "CD4 수용체 결합"],
+        "resistance_mechanisms": ["NRTI/NNRTI/PI 내성 돌연변이(HIV)", "NS5A/NS3 내성(HCV DAA)", "ADE(항체의존증강, Dengue)", "잠복 저장소(latent reservoir, HIV)", "유전형간 내성 차이"],
+        "diagnostic_targets": ["4세대 Ag/Ab 검사(HIV)", "anti-HCV Ab + RNA PCR", "NS1 항원(Dengue)", "RT-PCR(Ebola)", "Stanford HIVdb(내성 해석)"],
+        "treatment_options": ["cART 병합요법(HIV)", "sofosbuvir/velpatasvir(HCV)", "supportive care(Dengue)", "monoclonal Ab(Ebola)", "dolutegravir 기반 요법"]
+    },
+    {
+        "type": "dna_virus",
+        "name": "DNA 바이러스",
+        "examples": ["Hepatitis B virus(HBV)", "HPV(Human papillomavirus)", "Mpox virus", "Herpes simplex virus(HSV)", "CMV(Cytomegalovirus)"],
+        "key_features": ["잠복 감염/재활성화", "종양 유발 가능(HBV, HPV)", "cccDNA/에피솜 지속(HBV, HPV)", "이중가닥 DNA 게놈", "낮은 돌연변이율(poxvirus 제외)"],
+        "virulence_factors": ["HBx 단백질(HBV)", "E6/E7 종양단백질(HPV)", "ICP0/ICP47 면역 회피(HSV)", "UL97/UL54(CMV)", "면역 조절 단백질(Mpox)"],
+        "resistance_mechanisms": ["rtM204V/I(lamivudine 내성, HBV)", "UL97 변이(ganciclovir 내성, CMV)", "UL54 변이(foscarnet 내성)", "thymidine kinase 변이(acyclovir 내성, HSV)", "tecovirimat 내성 가능(Mpox)"],
+        "diagnostic_targets": ["HBsAg/HBeAg/anti-HBc", "HPV genotyping(L1 PCR)", "real-time PCR(바이러스 부하)", "CMV pp65 항원혈증", "WGS(Mpox clade 분류)"],
+        "treatment_options": ["tenofovir/entecavir(HBV)", "ganciclovir/valganciclovir(CMV)", "acyclovir/valacyclovir(HSV)", "tecovirimat(Mpox)", "HPV 백신(예방)"]
+    },
+    {
+        "type": "fungal",
+        "name": "효모형 진균",
+        "examples": ["Candida albicans", "Candida auris", "Cryptococcus neoformans", "Pneumocystis jirovecii"],
+        "key_features": ["기회감염 주요 원인", "면역저하 환자 고위험", "바이오필름 형성(Candida)", "환경 잔존력(C. auris)", "에르고스테롤 세포막"],
+        "virulence_factors": ["형태 전환(yeast-hyphae, C. albicans)", "바이오필름 형성", "포스포리파제/프로테아제", "멜라닌(Cryptococcus)", "캡슐(Cryptococcus)"],
+        "resistance_mechanisms": ["ERG11 변이(azole 내성)", "FKS1 변이(echinocandin 내성)", "유출 펌프(CDR1/CDR2, MDR1)", "ERG3 변이(amphotericin B 내성)", "다제내성(C. auris clade-specific)"],
+        "diagnostic_targets": ["MALDI-TOF MS", "ITS/D1D2 시퀀싱", "1,3-beta-D-glucan", "cryptococcal antigen(CrAg)", "AFST(EUCAST/CLSI)", "T2Candida"],
+        "treatment_options": ["fluconazole(C. albicans)", "echinocandin(C. auris 1차)", "amphotericin B(Cryptococcus)", "TMP-SMX(Pneumocystis)", "ibrexafungerp(신규)"]
+    },
+    {
+        "type": "fungal",
+        "name": "사상형 진균",
+        "examples": ["Aspergillus fumigatus", "Mucor/Rhizopus(mucormycosis)", "Fusarium spp.", "Scedosporium spp."],
+        "key_features": ["환경 유래 기회감염", "침습성 감염 높은 사망률", "호중구감소증 환자 고위험", "포자(conidia) 흡입 감염", "혈관 침습성(Mucor)"],
+        "virulence_factors": ["gliotoxin(Aspergillus)", "melanin 색소", "thermotolerance", "hydrophobin", "siderophore 철 획득", "protease 분비"],
+        "resistance_mechanisms": ["cyp51A 변이(TR34/L98H, azole 내성)", "환경 유래 azole 내성(농약 교차내성)", "amphotericin B 자연 내성(Fusarium)", "echinocandin 자연 내성(Mucor)", "biofilm 매개 내성"],
+        "diagnostic_targets": ["galactomannan 항원(Aspergillus)", "배양+형태/분자동정", "cyp51A 시퀀싱", "beta-D-glucan(범진균)", "CT halo sign(영상)", "PCR"],
+        "treatment_options": ["voriconazole(Aspergillus 1차)", "isavuconazole", "amphotericin B(Mucor 1차)", "posaconazole(예방/구제)", "외과적 절제(Mucor)"]
+    },
+    {
+        "type": "parasitic",
+        "name": "말라리아 원충",
+        "examples": ["Plasmodium falciparum", "Plasmodium vivax", "Plasmodium malariae", "Plasmodium knowlesi"],
+        "key_features": ["복잡한 생활사(모기-인체)", "적혈구 침입/파괴", "중증 말라리아(P. falciparum)", "잠복 간기(P. vivax hypnozoites)", "모기 매개 전파"],
+        "virulence_factors": ["PfEMP1(적혈구 표면 변이항원)", "merozoite 침입 리간드", "rosetting/sequestration", "knob 구조", "gametocyte 형성"],
+        "resistance_mechanisms": ["pfkelch13 변이(artemisinin 부분내성)", "pfmdr1 증폭(mefloquine 내성)", "pfcrt 변이(chloroquine 내성)", "dhfr/dhps 변이(SP 내성)", "pfhrp2/3 결실(RDT 위음성)"],
+        "diagnostic_targets": ["말초혈액 도말(현미경)", "RDT(HRP2/pLDH)", "nested PCR(종 감별)", "pfkelch13 시퀀싱", "microsatellite typing"],
+        "treatment_options": ["ACT(artemisinin 병합요법)", "chloroquine(P. vivax)", "primaquine(P. vivax 간기)", "IV artesunate(중증)", "tafenoquine(P. vivax 근치)"]
+    },
+    {
+        "type": "parasitic",
+        "name": "원충류 기생충",
+        "examples": ["Leishmania donovani", "Trypanosoma cruzi", "Toxoplasma gondii", "Cryptosporidium parvum"],
+        "key_features": ["세포내 기생(대식세포, 근육세포)", "만성 감염 가능", "면역저하 시 재활성화", "벡터 매개(모래파리, 침노린재)", "복잡한 면역 회피"],
+        "virulence_factors": ["LPG(lipophosphoglycan, Leishmania)", "trans-sialidase(T. cruzi)", "ROP/GRA 단백질(Toxoplasma)", "GP63 메탈로프로테아제", "면역 조절 인자"],
+        "resistance_mechanisms": ["antimonial 내성(Leishmania)", "miltefosine 내성 마커", "benznidazole 내성(T. cruzi)", "nitazoxanide 제한적 효과(Cryptosporidium)", "약제 유출 펌프(ABC transporter)"],
+        "diagnostic_targets": ["rK39 RDT(Leishmania)", "혈청검사(ELISA/IFA)", "PCR(kDNA, ITS)", "조직 생검(현미경)", "modified acid-fast stain(Cryptosporidium)"],
+        "treatment_options": ["AmBisome(내장리슈만편모충증)", "benznidazole(Chagas)", "pyrimethamine+sulfadiazine(Toxoplasma)", "nitazoxanide(Cryptosporidium)", "miltefosine"]
+    },
+    {
+        "type": "parasitic",
+        "name": "연충류 기생충",
+        "examples": ["Schistosoma mansoni", "Ascaris lumbricoides", "Wuchereria bancrofti", "Strongyloides stercoralis"],
+        "key_features": ["복잡한 생활사(중간숙주)", "조직 이행/기생", "면역 조절(Th2 편향)", "만성 감염 수년-수십년", "대량 감염 시 합병증"],
+        "virulence_factors": ["cercarial elastase(Schistosoma)", "ES(excretory-secretory) 산물", "tegument 면역 회피", "omega-1 리보뉴클리아제", "면역 조절 당지질"],
+        "resistance_mechanisms": ["praziquantel 감수성 저하(Schistosoma)", "ivermectin 내성 우려(Onchocerca)", "albendazole/mebendazole 효과 저하", "beta-tubulin 변이", "약제 대사 변이"],
+        "diagnostic_targets": ["충란 검출(Kato-Katz)", "혈청검사(IgE, 호산구)", "PCR(종 특이적)", "CAA/CCA 항원검사(Schistosoma)", "영상검사(초음파, CT)"],
+        "treatment_options": ["praziquantel(Schistosoma)", "albendazole/mebendazole(토양매개선충)", "ivermectin(Strongyloides, 사상충)", "DEC(림프사상충)", "triclabendazole(간흡충)"]
+    },
+    {
+        "type": "gram_negative_bacteria",
+        "name": "성매개/호흡기 그람음성균",
+        "examples": ["Neisseria gonorrhoeae", "Neisseria meningitidis", "Haemophilus influenzae", "Bordetella pertussis"],
+        "key_features": ["인체 특이 병원체(Neisseria)", "캡슐 항원(혈청형)", "IgA 프로테아제 생성", "항원 변이(pilin, Opa)", "백신 예방 가능"],
+        "virulence_factors": ["Type IV pili(부착/운동)", "Opa/Opc 단백질", "LOS(lipooligosaccharide)", "IgA1 프로테아제", "pertussis toxin(PT)", "adenylate cyclase toxin"],
+        "resistance_mechanisms": ["penA mosaic 변이(ceftriaxone 내성, 임균)", "mtrCDE 유출 펌프", "gyrA/parC 변이(fluoroquinolone 내성)", "beta-lactamase(TEM-1)", "23S rRNA 변이(azithromycin 내성)"],
+        "diagnostic_targets": ["NAAT(임균/클라미디아 동시)", "배양+항균제 감수성", "MALDI-TOF MS", "혈청형/유전형(수막구균)", "penA genotyping"],
+        "treatment_options": ["ceftriaxone(임균 1차)", "dual therapy(ceftriaxone+azithromycin)", "rifampicin/ciprofloxacin(수막구균 예방)", "수막구균 백신(ACWY, B)", "DTaP/Tdap(백일해 백신)"]
+    },
+    {
+        "type": "gram_negative_bacteria",
+        "name": "세포내 기생 세균",
+        "examples": ["Mycobacterium tuberculosis", "Brucella melitensis", "Coxiella burnetii", "Legionella pneumophila"],
+        "key_features": ["세포내 생존/증식", "대식세포 기생", "만성/잠복 감염 가능", "육아종 형성(결핵, 브루셀라)", "특수 배양 조건 필요"],
+        "virulence_factors": ["ESAT-6/CFP-10(결핵)", "Type IV 분비 시스템(Brucella, Legionella)", "Dot/Icm 시스템(Legionella)", "phase variation(Coxiella)", "cord factor(trehalose dimycolate)"],
+        "resistance_mechanisms": ["rpoB 변이(rifampicin 내성)", "katG/inhA 변이(isoniazid 내성)", "gyrA/B 변이(fluoroquinolone 내성)", "pncA 변이(pyrazinamide 내성)", "자연 내성(세포벽 불투과성)"],
+        "diagnostic_targets": ["GeneXpert MTB/RIF Ultra", "IGRA(QFT-Plus, T-SPOT)", "Brucella 혈청 응집(SAT)", "Legionella 요항원(UAT)", "WGS(결핵 전파 분석)"],
+        "treatment_options": ["RHZE 4제 복합(결핵)", "doxycycline+rifampicin(브루셀라)", "azithromycin/fluoroquinolone(Legionella)", "doxycycline(Q fever)", "bedaquiline/pretomanid/linezolid(XDR-TB)"]
+    },
+    {
+        "type": "emerging_pathogen",
+        "name": "신종/재출현 병원체",
+        "examples": ["SARS-CoV-2 variants", "Mpox virus(Clade I/II)", "Candida auris", "Carbapenem-resistant organisms", "Avian influenza H5N1"],
+        "key_features": ["급속 확산 잠재력", "높은 사망률/이환율", "제한적 치료 옵션", "WHO 우선순위 목록 포함", "One Health 접근 필요"],
+        "virulence_factors": ["신규 변이 축적", "면역 회피 능력 강화", "종간 전파 적응", "환경 잔존 능력", "높은 전파력(R0 증가)"],
+        "resistance_mechanisms": ["pan-drug resistance(C. auris)", "다제내성(CRE, CRAB)", "항바이러스 내성 변이 축적", "면역 회피 돌연변이", "biofilm/환경 적응 내성"],
+        "diagnostic_targets": ["WGS 기반 실시간 감시", "변이 특이적 PCR", "wastewater surveillance", "genomic epidemiology", "One Health surveillance"],
+        "treatment_options": ["신규 항생제 파이프라인", "monoclonal antibody", "phage therapy(실험적)", "combination therapy", "pandemic preparedness 백신 플랫폼"]
+    }
+]

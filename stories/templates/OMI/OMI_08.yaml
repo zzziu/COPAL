@@ -1,0 +1,70 @@
+# OMI_08: 프로테오믹스 기반 단백질 분석
+# Omics Stream - Template 08
+# Version: 1.0.0
+
+id: "OMI_08"
+name: "프로테오믹스 기반 단백질 분석"
+name_en: "Proteomics-Based Protein Analysis"
+version: "1.0.0"
+stream: "OMI"
+enabled: true
+
+description: |
+  프로테오믹스 접근법을 활용한 단백질 분석 파이프라인입니다.
+  문헌 조사와 서열 분석을 통해 타겟 단백질을 특성화하고,
+  질량분석 기반 정량 프로테오믹스, 번역 후 변형(PTM) 분석,
+  단백질 상호작용 네트워크 분석을 통합적으로 수행합니다.
+
+intents:
+  primary:
+    - proteomics
+  secondary:
+    - protein_interaction
+    - sequence_analysis
+
+entities:
+  required:
+    - proteins
+  optional:
+    - genes
+    - organisms
+    - pathways
+
+workflow:
+  - agent: Literature_Agent
+    description: "프로테오믹스 관련 최신 연구 문헌 검색"
+    timeout: 90
+    optional: false
+
+  - agent: Sequence_Agent
+    description: "타겟 단백질 서열 정보 조회 및 분석"
+    timeout: 60
+    optional: false
+
+  - agent: Proteomics_Agent
+    description: "질량분석 기반 단백질 정량 및 PTM 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+
+  - agent: Knowledge_Agent
+    description: "단백질 상호작용 네트워크 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Proteomics_Agent
+
+  - agent: Inference_Agent
+    description: "프로테오믹스 데이터 종합 해석 및 추론"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+      - Knowledge_Agent
+
+tags:
+  - proteomics
+  - mass_spectrometry
+  - protein_quantification
+  - ptm_analysis

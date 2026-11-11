@@ -1,0 +1,65 @@
+id: "INF_04"
+name: "감염병 종합 진단 파이프라인"
+name_en: "Infectious Disease Diagnostic Pipeline"
+version: "1.0.0"
+stream: "INF"
+enabled: true
+description: |
+  병원체 게놈 분석부터 백신 설계, 진단법 개발까지 감염병 대응을 위한
+  종합적인 연구 파이프라인을 제공합니다.
+intents:
+  primary:
+    - diagnostic_development
+  secondary:
+    - pathogen_analysis
+    - vaccine_design
+    - immunogenicity
+entities:
+  required:
+    - organisms
+  optional:
+    - proteins
+    - genes
+    - diseases
+    - techniques
+workflow:
+  - agent: Literature_Agent
+    description: "감염병 병원체 및 진단법 관련 최신 문헌 검색"
+    timeout: 90
+    optional: false
+  - agent: Sequence_Agent
+    description: "병원체 단백질 및 핵산 서열 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+  - agent: Pathogen_Agent
+    description: "병원체 특성 분석, 독력인자 식별, 진단 타겟 선정"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+  - agent: Vaccine_Agent
+    description: "백신 후보 항원 설계 및 면역원성 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Pathogen_Agent
+  - agent: Diagnostics_Agent
+    description: "감염병 진단법 설계 및 임상 검증 전략"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Vaccine_Agent
+  - agent: Recommendation_Agent
+    description: "종합 감염병 대응 전략 및 후속 연구 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Diagnostics_Agent
+tags:
+  - infectious_disease
+  - diagnostics
+  - comprehensive_pipeline
+  - pathogen
+  - vaccine

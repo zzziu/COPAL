@@ -1,0 +1,65 @@
+# MOL_03: 종합 단백질 분석
+# 서열, 구조, 상호작용, 문헌을 통합 분석하는 워크플로우
+
+id: "MOL_03"
+name: "종합 단백질 분석"
+name_en: "Comprehensive Protein Analysis"
+version: "1.1.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  단백질/유전자에 대한 종합적인 분석을 수행합니다.
+  PubMed 문헌, UniProt 서열, AlphaFold 구조, STRING 상호작용을
+  통합하여 단백질의 전체적인 프로파일을 제공합니다.
+
+intents:
+  primary:
+    - protein_function
+    - literature_search
+  secondary:
+    - structure_prediction
+    - protein_interaction
+    - sequence_analysis
+
+entities:
+  required: []
+  optional:
+    - genes
+    - proteins
+    - organisms
+
+workflow:
+  - agent: Literature_Agent
+    description: "관련 문헌 검색 및 핵심 단백질 탐색"
+    timeout: 60
+    optional: false
+    depends_on: []
+
+  - agent: Sequence_Agent
+    description: "UniProt 서열/기능 정보 조회"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Structure_Agent
+    description: "AlphaFold 구조 예측"
+    timeout: 90
+    optional: true
+    depends_on:
+      - Sequence_Agent
+
+  - agent: Knowledge_Agent
+    description: "STRING PPI 네트워크 조회"
+    timeout: 90
+    optional: true
+    depends_on:
+      - Sequence_Agent
+      - Literature_Agent
+
+tags:
+  - comprehensive
+  - protein
+  - analysis
+  - multi-source

@@ -1,0 +1,77 @@
+# IMM_07: 세포치료 제조 프로토콜 설계
+# Immunology & Cell Therapy Stream - Template 07
+# Version: 1.0.0
+
+id: "IMM_07"
+name: "세포치료 제조 프로토콜 설계"
+name_en: "Cell Therapy Manufacturing Protocol"
+version: "1.0.0"
+stream: "IMM"
+enabled: true
+
+description: |
+  세포치료 제품의 제조 공정을 설계합니다. 면역세포 특성화를 기반으로
+  제조 프로토콜, QC 기준, 유세포분석 모니터링 패널을 포함하며,
+  GMP 규제 요건을 고려한 실험 프로토콜을 생성합니다.
+
+intents:
+  primary:
+    - cell_therapy
+  secondary:
+    - experimental_protocol
+    - flow_cytometry
+
+entities:
+  required:
+    - cell_types
+  optional:
+    - proteins
+    - organisms
+
+workflow:
+  - agent: Literature_Agent
+    description: "세포치료 제조 관련 문헌 및 규제 가이드라인 검색"
+    timeout: 90
+    optional: false
+
+  - agent: Immune_Cell_Agent
+    description: "치료 세포 특성화 및 품질 마커 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Cell_Therapy_Agent
+    description: "제조 프로토콜, QC 기준, GMP 공정 설계"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Immune_Cell_Agent
+
+  - agent: Flow_Cytometry_Agent
+    description: "제품 QC 및 공정 모니터링 패널 설계"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Cell_Therapy_Agent
+
+  - agent: Protocol_Agent
+    description: "종합 실험 프로토콜 생성"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Flow_Cytometry_Agent
+
+  - agent: Recommendation_Agent
+    description: "스케일업 및 임상 진입 전략 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Protocol_Agent
+
+tags:
+  - cell_therapy
+  - manufacturing
+  - gmp
+  - quality_control
+  - protocol

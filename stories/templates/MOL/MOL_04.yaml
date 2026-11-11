@@ -1,0 +1,45 @@
+# MOL_04: 문헌 기반 단백질 연구
+# 문헌 검색 중심의 단백질 분석 워크플로우
+
+id: "MOL_04"
+name: "문헌 기반 단백질 연구"
+name_en: "Literature-Based Protein Research"
+version: "1.0.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  PubMed를 중심으로 특정 단백질/유전자에 대한 최신 연구 동향을 파악합니다.
+  관련 문헌 검색, 서열 정보 확인을 통해 해당 단백질의 연구 현황을 제공합니다.
+
+intents:
+  primary:
+    - literature_search
+  secondary:
+    - protein_function
+    - sequence_analysis
+    - mechanism
+
+entities:
+  required: []
+  optional:
+    - genes
+    - diseases
+    - pathways
+
+workflow:
+  - agent: Literature_Agent
+    description: "PubMed 문헌 검색"
+    timeout: 60
+    optional: false
+
+  - agent: Sequence_Agent
+    description: "UniProt 서열 정보 (보조)"
+    timeout: 60
+    optional: true
+
+tags:
+  - literature
+  - pubmed
+  - review
+  - research

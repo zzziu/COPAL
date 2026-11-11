@@ -1,0 +1,17 @@
+[Unit]
+Description=COPAL 리버스 프록시 (외부 공개 창구)
+After=copal-ui.service
+PartOf=copal.target
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_ROOT@
+# config/nginx.conf 에 daemon off 설정됨 → 포그라운드
+ExecStartPre=/bin/mkdir -p @PROJECT_ROOT@/logs/nginx_tmp/client @PROJECT_ROOT@/logs/nginx_tmp/proxy @PROJECT_ROOT@/logs/nginx_tmp/fastcgi @PROJECT_ROOT@/logs/nginx_tmp/uwsgi @PROJECT_ROOT@/logs/nginx_tmp/scgi
+ExecStart=@PROJECT_ROOT@/svc/sbin/nginx -e @PROJECT_ROOT@/logs/nginx_error.log -c @PROJECT_ROOT@/config/nginx.conf
+ExecReload=@PROJECT_ROOT@/svc/sbin/nginx -e @PROJECT_ROOT@/logs/nginx_error.log -c @PROJECT_ROOT@/config/nginx.conf -s reload
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=copal.target

@@ -1,0 +1,51 @@
+id: "DRG_05"
+name: "히트 발굴에서 ADMET 계산까지 통합 파이프라인"
+name_en: "Hit Discovery to ADMET Calculation Pipeline"
+version: "1.0.0"
+stream: "DRG"
+enabled: true
+description: |
+  문헌 검색에서 출발하여 MolScreen_Agent가 ChEMBL 화합물을 스크리닝하고,
+  ADMET_Calc_Agent가 상위 히트의 약물동태 특성을 예측하여 최종 리드 후보를
+  선정합니다.
+intents:
+  primary:
+    - virtual_screening
+  secondary:
+    - admet_calculation
+    - lead_optimization
+entities:
+  required:
+    - drugs
+  optional:
+    - proteins
+    - diseases
+    - chemicals
+workflow:
+  - agent: Literature_Agent
+    description: "타겟 및 히트 화합물 관련 문헌 및 기존 리간드 정보 검색"
+    timeout: 90
+    optional: false
+  - agent: MolScreen_Agent
+    description: "ChEMBL 기반 가상 스크리닝 및 Morgan fingerprint 유사도 순위 산출"
+    timeout: 120
+    optional: false
+    depends_on:
+      - Literature_Agent
+  - agent: ADMET_Calc_Agent
+    description: "리드 화합물 ADMET 기술자 예측 및 Lipinski/Veber 규칙 필터링"
+    timeout: 120
+    optional: false
+    depends_on:
+      - MolScreen_Agent
+  - agent: Recommendation_Agent
+    description: "스크리닝·ADMET 통합 결과 기반 최적 리드 선정 및 최적화 전략 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - ADMET_Calc_Agent
+tags:
+  - drug_discovery
+  - virtual_screening
+  - admet
+  - lead_optimization

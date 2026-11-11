@@ -1,0 +1,73 @@
+# MIC_01: 마이크로바이옴 군집 분석 및 다양성 평가
+# Microbiome Stream - Template 01
+# Version: 1.1.0
+
+id: "MIC_01"
+name: "마이크로바이옴 군집 분석 및 다양성 평가"
+name_en: "Microbiome Community Analysis & Diversity"
+version: "1.1.0"
+stream: "MIC"
+enabled: true
+
+description: |
+  마이크로바이옴 시료의 군집 구조 분석, 다양성 평가, 기능 예측을 위한
+  종합 분석 전략을 설계합니다. 시퀀싱 전략 선택부터 통계 분석까지
+  전체 워크플로우를 포함하며, 후속 연구 방향을 제안합니다.
+
+intents:
+  primary:
+    - microbiome_analysis
+  secondary:
+    - metagenomics
+    - diversity_analysis
+    - taxonomic_classification
+
+entities:
+  required:
+    - microbiome
+  optional:
+    - environment
+    - diversity
+
+workflow:
+  - agent: Literature_Agent
+    description: "마이크로바이옴 관련 최신 문헌 검색"
+    timeout: 90
+    optional: false
+
+  - agent: Microbiome_Agent
+    description: "마이크로바이옴 군집 분석 전략 설계 및 방법론 추천"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+
+  - agent: Taxonomy_Agent
+    description: "16S/전장유전체 기반 분류학적 조성 및 계통 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Microbiome_Agent
+
+  - agent: Hypothesis_Agent
+    description: "군집 구조·분류학적 조성 기반 연구 가설 수립"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Taxonomy_Agent
+
+  - agent: Recommendation_Agent
+    description: "종합 결과 기반 후속 연구 방향 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Hypothesis_Agent
+
+tags:
+  - microbiome
+  - metagenomics
+  - diversity
+  - 16S
+  - community
+  - taxonomy
+  - phylogeny

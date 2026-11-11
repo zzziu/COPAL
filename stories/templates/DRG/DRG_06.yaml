@@ -1,0 +1,73 @@
+id: "DRG_06"
+name: "신약개발 전략-계산 통합 종합 파이프라인"
+name_en: "Integrated Drug Discovery Strategy & Analytics Pipeline"
+version: "1.0.0"
+stream: "DRG"
+enabled: true
+description: |
+  Target_Agent의 전략적 타겟 평가부터 구조 분석, 드러거빌리티 점수화,
+  가상 스크리닝, ADMET 계산까지 신약개발 전 단계를
+  단일 워크플로우로 통합 실행합니다.
+intents:
+  primary:
+    - drug_discovery
+  secondary:
+    - druggability_scoring
+    - virtual_screening
+    - admet_calculation
+entities:
+  required:
+    - proteins
+  optional:
+    - genes
+    - diseases
+    - drugs
+    - chemicals
+workflow:
+  - agent: Target_Agent
+    description: "타겟 발굴 전략 수립, 드러거빌리티 정성 평가, 경쟁 현황 분석"
+    timeout: 90
+    optional: false
+  - agent: Sequence_Agent
+    description: "타겟 단백질 서열 정보 및 도메인 구조 분석"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Target_Agent
+  - agent: Structure_Agent
+    description: "AlphaFold 구조 예측 및 pLDDT 신뢰도 확인"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Sequence_Agent
+  - agent: DrugTarget_Score_Agent
+    description: "pLDDT·포켓·소수성 기반 druggability_score(0~1) 정량 산출"
+    timeout: 90
+    optional: false
+    depends_on:
+      - Structure_Agent
+  - agent: MolScreen_Agent
+    description: "ChEMBL 가상 스크리닝 및 분자 유사도 순위 산출"
+    timeout: 120
+    optional: false
+    depends_on:
+      - DrugTarget_Score_Agent
+  - agent: ADMET_Calc_Agent
+    description: "리드 화합물 ADMET 특성 예측 및 약물 유사성 필터링"
+    timeout: 120
+    optional: false
+    depends_on:
+      - MolScreen_Agent
+  - agent: Recommendation_Agent
+    description: "전략·계산 통합 분석 결과 기반 최종 리드 선정 및 임상 진입 전략 제안"
+    timeout: 60
+    optional: false
+    depends_on:
+      - ADMET_Calc_Agent
+tags:
+  - drug_discovery
+  - comprehensive
+  - druggability
+  - virtual_screening
+  - admet
+  - lead_optimization

@@ -1,0 +1,62 @@
+id: AGE_03
+name: "후성유전체 분석 및 에이징 시계"
+name_en: "Epigenome Analysis & Aging Clock"
+version: "1.0"
+stream: AGE
+enabled: true
+description: "유전자/단백질의 후성유전적 조절 분석, DNA 메틸화 패턴, 히스톤 변형, 크로마틴 접근성 분석 및 에이징 시계 해석 전략을 수립합니다"
+
+intents:
+  primary:
+    - epigenetics_analysis
+    - aging_analysis
+  secondary:
+    - gene_expression
+    - disease_association
+
+entities:
+  required:
+    - genes
+  optional:
+    - proteins
+    - diseases
+    - tissues
+    - cell_types
+
+workflow:
+  - agent: Literature_Agent
+    description: "후성유전학 관련 문헌 검색"
+    timeout: 120
+    optional: false
+    depends_on: []
+  - agent: Epigenetics_Agent
+    description: "후성유전체 분석 전략 수립"
+    timeout: 180
+    optional: false
+    depends_on:
+      - Literature_Agent
+  - agent: Aging_Agent
+    description: "노화 관련 후성유전적 변화 분석"
+    timeout: 180
+    optional: true
+    depends_on:
+      - Epigenetics_Agent
+  - agent: Protocol_Agent
+    description: "후성유전체 실험 프로토콜 생성"
+    timeout: 180
+    optional: false
+    depends_on:
+      - Epigenetics_Agent
+  - agent: Recommendation_Agent
+    description: "후성유전체 연구 방향 추천"
+    timeout: 180
+    optional: false
+    depends_on:
+      - Protocol_Agent
+
+tags:
+  - epigenetics
+  - methylation
+  - histone
+  - chromatin
+  - epigenetic_clock

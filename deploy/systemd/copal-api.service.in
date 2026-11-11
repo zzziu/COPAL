@@ -1,0 +1,23 @@
+[Unit]
+Description=COPAL FastAPI 게이트웨이
+After=copal-warmup.service
+PartOf=copal.target
+
+[Service]
+Type=simple
+WorkingDirectory=@PROJECT_ROOT@
+EnvironmentFile=@PROJECT_ROOT@/.env
+Environment=PYTHONPATH=@PROJECT_ROOT@
+# 주소·포트는 scripts/install_units.sh 가 .env 의 API_BIND(없으면 BIND_HOST, 기본 127.0.0.1)·API_PORT 로 채운다.
+# .env 에서 바꿨으면 ./scripts/install_units.sh --apply 를 다시 실행한다.
+# --workers 는 쓰지 않는다 — 세션 상태가 프로세스 내 메모리라 공유 불가.
+ExecStart=@PROJECT_ROOT@/env/bin/python -m uvicorn gateway.main:app \
+    --host @API_BIND@ --port @API_PORT@ \
+    --limit-concurrency 50 --timeout-keep-alive 30 --access-log
+Restart=always
+RestartSec=5
+StandardOutput=append:@PROJECT_ROOT@/logs/api.log
+StandardError=append:@PROJECT_ROOT@/logs/api.log
+
+[Install]
+WantedBy=copal.target

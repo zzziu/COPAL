@@ -1,0 +1,62 @@
+# MOL_05: 단백질 기능 가설 수립 및 검증 설계
+# Molecular Biology Stream - Template 05
+# Version: 1.0.0
+
+id: "MOL_05"
+name: "단백질 기능 가설 수립 및 검증 설계"
+name_en: "Protein Function Hypothesis & Validation Design"
+version: "1.0.0"
+stream: "MOL"
+enabled: true
+
+description: |
+  단백질의 기능에 대한 연구 가설을 수립하고, 이를 검증하기 위한
+  실험 프로토콜까지 자동 생성합니다. 문헌과 서열 분석 결과를 기반으로
+  가설을 수립한 후 실험 검증 방안을 제시합니다.
+
+intents:
+  primary:
+    - protein_function
+  secondary:
+    - experimental_protocol
+    - sequence_analysis
+
+entities:
+  required:
+    - proteins
+  optional:
+    - genes
+    - organisms
+    - techniques
+
+workflow:
+  - agent: Literature_Agent
+    description: "관련 문헌 검색 및 기존 연구 조사"
+    timeout: 60
+    optional: false
+
+  - agent: Sequence_Agent
+    description: "단백질 서열 조회 및 도메인 분석"
+    timeout: 90
+    optional: false
+
+  - agent: Hypothesis_Agent
+    description: "문헌/서열 데이터 기반 연구 가설 수립"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Literature_Agent
+      - Sequence_Agent
+
+  - agent: Protocol_Agent
+    description: "가설 검증을 위한 실험 프로토콜 생성"
+    timeout: 60
+    optional: false
+    depends_on:
+      - Hypothesis_Agent
+
+tags:
+  - protein
+  - hypothesis
+  - protocol
+  - experimental-design

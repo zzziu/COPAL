@@ -1,0 +1,376 @@
+[
+  {
+    "tool_name": "10x Chromium",
+    "category": "platform",
+    "description": "Droplet-based single-cell partitioning platform using Gel Beads-in-emulsion (GEMs) for high-throughput scRNA-seq, scATAC-seq, and multiome assays.",
+    "language": "Instrument/Wet-lab",
+    "input_format": "Single-cell suspension (viability > 90%)",
+    "output_format": "FASTQ files via Illumina sequencing",
+    "key_features": ["High throughput (500-10,000 cells per sample)", "Barcoded GEM partitioning", "3' and 5' gene expression", "Multiome (RNA + ATAC)", "Feature barcoding (CITE-seq compatible)", "Fixed RNA profiling (FFPE)"],
+    "parameters": {
+      "target_cell_recovery": "3000-10000",
+      "sequencing_depth": "20000-50000 reads/cell (3' GEX)",
+      "chemistry": "v3.1 (3' GEX) / v2 (5' GEX)",
+      "multiplex_capacity": "up to 16 samples (CellPlex)"
+    },
+    "best_for": ["Standard scRNA-seq experiments", "Large-scale cell atlas projects", "Multimodal single-cell profiling"],
+    "limitations": ["Cost per sample ($1000-3000)", "Requires fresh viable cells", "Droplet doublet rate ~0.8% per 1000 cells", "3' bias for standard chemistry"],
+    "citation": "Zheng GXY et al. Nature Communications 2017;8:14049"
+  },
+  {
+    "tool_name": "Drop-seq",
+    "category": "platform",
+    "description": "Microfluidic droplet-based scRNA-seq platform using barcoded beads co-encapsulated with single cells for cost-effective high-throughput profiling.",
+    "language": "Instrument/Wet-lab",
+    "input_format": "Single-cell suspension",
+    "output_format": "FASTQ files",
+    "key_features": ["Low-cost per cell ($0.10-0.50)", "Custom microfluidic device", "Open protocol", "Scalable to millions of cells"],
+    "parameters": {
+      "bead_type": "Barcoded microparticles",
+      "UMI_length": "8 bp",
+      "cell_barcode_length": "12 bp",
+      "capture": "3' poly-A"
+    },
+    "best_for": ["Cost-sensitive large-scale experiments", "Cell atlas projects", "Labs with microfluidic expertise"],
+    "limitations": ["Lower per-cell sensitivity than 10x", "Requires microfluidic expertise", "Higher doublet rate", "3' end bias"],
+    "citation": "Macosko EZ et al. Cell 2015;161:1202-1214"
+  },
+  {
+    "tool_name": "Smart-seq2",
+    "category": "platform",
+    "description": "Plate-based full-length scRNA-seq protocol using oligo-dT priming and template switching for high-sensitivity, full-coverage transcriptome profiling.",
+    "language": "Wet-lab protocol",
+    "input_format": "FACS-sorted single cells in 96/384-well plates",
+    "output_format": "FASTQ files (paired-end)",
+    "key_features": ["Full-length transcript coverage", "High sensitivity (>10,000 genes/cell)", "Isoform detection", "SNP calling from scRNA-seq", "No UMI (read-count based)"],
+    "parameters": {
+      "PCR_cycles": "18-21",
+      "tagmentation": "Tn5 (Nextera)",
+      "sequencing_depth": "0.5-1M reads/cell",
+      "read_length": "2x75-150 bp"
+    },
+    "best_for": ["Full-length isoform analysis", "Rare cell population deep profiling", "Allele-specific expression", "Splice variant detection"],
+    "limitations": ["Low throughput (96-384 cells/plate)", "High cost per cell", "No UMI for deduplication", "Labor-intensive FACS sorting"],
+    "citation": "Picelli S et al. Nature Methods 2013;10:1096-1098"
+  },
+  {
+    "tool_name": "Seurat",
+    "category": "preprocessing",
+    "description": "Comprehensive R toolkit for single-cell genomics analysis including QC, normalization, clustering, differential expression, and multi-modal integration.",
+    "language": "R",
+    "input_format": "10x CellRanger output (HDF5/MEX), count matrices",
+    "output_format": "Seurat object, UMAP/tSNE plots, marker gene lists",
+    "key_features": ["SCTransform normalization", "WNN (Weighted Nearest Neighbor) for multimodal", "Integration (CCA, RPCA, Harmony)", "Reference mapping (Azimuth)", "Spatial transcriptomics support", "Bridge integration"],
+    "parameters": {
+      "min_features": 200,
+      "max_features": 5000,
+      "percent_mt": 20,
+      "n_variable_features": 2000,
+      "n_pcs": 30,
+      "resolution": "0.5-1.5"
+    },
+    "best_for": ["Standard scRNA-seq analysis pipeline", "Multi-modal data integration", "Reference-based cell annotation", "Spatial transcriptomics"],
+    "limitations": ["Memory-intensive for large datasets (>500K cells)", "R ecosystem only", "Version compatibility issues (v4 vs v5)", "Many parameters to tune"],
+    "citation": "Hao Y et al. Cell 2021;184:3573-3587"
+  },
+  {
+    "tool_name": "Scanpy",
+    "category": "preprocessing",
+    "description": "Python-based scalable toolkit for analyzing single-cell gene expression data, integrated with the AnnData data structure and scverse ecosystem.",
+    "language": "Python",
+    "input_format": "AnnData (H5AD), 10x HDF5, count matrices",
+    "output_format": "AnnData object, UMAP/tSNE embeddings, ranked marker genes",
+    "key_features": ["Scalable to millions of cells", "AnnData standard format", "GPU acceleration (rapids-singlecell)", "Integration with scvi-tools", "Comprehensive visualization (sc.pl)", "Backed mode for out-of-core data"],
+    "parameters": {
+      "min_genes": 200,
+      "min_cells": 3,
+      "n_top_genes": 2000,
+      "n_pcs": 50,
+      "n_neighbors": 15,
+      "resolution": "0.5-1.5"
+    },
+    "best_for": ["Large-scale single-cell analysis", "Python-based pipelines", "Integration with deep learning frameworks", "Scalable atlas-level analysis"],
+    "limitations": ["Fewer integration methods than Seurat natively", "Visualization less polished than ggplot2/Seurat", "Normalization options less diverse than Seurat"],
+    "citation": "Wolf FA, Angerer P, Theis FJ. Genome Biology 2018;19:15"
+  },
+  {
+    "tool_name": "scran Normalization",
+    "category": "preprocessing",
+    "description": "Pool-based size factor estimation for single-cell RNA-seq data that accounts for zero-inflated count distributions using deconvolution.",
+    "language": "R",
+    "input_format": "SingleCellExperiment object with raw counts",
+    "output_format": "Normalized log-expression values, size factors",
+    "key_features": ["Deconvolution-based size factors", "Handles zero inflation", "Cluster-aware normalization", "Variance modeling (modelGeneVar)"],
+    "parameters": {
+      "clusters": "quickCluster output",
+      "min_mean": 0.1,
+      "sizes": "seq(21, 101, 5)"
+    },
+    "best_for": ["Accurate normalization for clustering", "Downstream differential expression", "Integration with Bioconductor ecosystem"],
+    "limitations": ["Requires pre-clustering for optimal results", "R/Bioconductor only", "Slower than simpler methods (library size)"],
+    "citation": "Lun ATL, Bach K, Marioni JC. Genome Biology 2016;17:75"
+  },
+  {
+    "tool_name": "CellRanger",
+    "category": "preprocessing",
+    "description": "10x Genomics pipeline for processing Chromium single-cell data: demultiplexing, alignment (STAR), barcode counting, and feature-barcode matrix generation.",
+    "language": "Command-line (C/Python)",
+    "input_format": "BCL files or FASTQ files",
+    "output_format": "Filtered/raw feature-barcode matrices (HDF5, MEX), BAM, web summary HTML, Loupe browser file",
+    "key_features": ["End-to-end 10x data processing", "EmptyDrops cell calling", "Intronic read counting (include-introns)", "Multi-library aggregation (aggr)", "CRISPR/antibody feature processing"],
+    "parameters": {
+      "reference": "GRCh38 / mm10 pre-built or custom",
+      "expect_cells": 3000,
+      "include_introns": true,
+      "chemistry": "auto / SC3Pv3 / SC5P-PE"
+    },
+    "best_for": ["Standard 10x Chromium data processing", "Initial QC and cell calling", "Generating input for Seurat/Scanpy"],
+    "limitations": ["10x data only", "Computationally heavy (64 GB RAM recommended)", "Closed-source", "Limited customization"],
+    "citation": "10x Genomics. CellRanger documentation (2024)"
+  },
+  {
+    "tool_name": "STARsolo",
+    "category": "preprocessing",
+    "description": "Built-in single-cell mode of STAR aligner for processing droplet-based scRNA-seq data (10x, Drop-seq) with barcode demultiplexing and UMI counting.",
+    "language": "Command-line (C++)",
+    "input_format": "FASTQ files + whitelist barcodes",
+    "output_format": "BAM, gene count matrix (MEX format), barcode stats",
+    "key_features": ["Drop-in CellRanger replacement", "Open-source", "Faster than CellRanger", "Multiple barcode types (10x, Drop-seq, inDrop)", "EmptyDrops-like cell filtering"],
+    "parameters": {
+      "soloType": "CB_UMI_Simple / CB_UMI_Complex",
+      "soloCBwhitelist": "barcode whitelist file",
+      "soloFeatures": "Gene / GeneFull / Velocyto",
+      "soloCellFilter": "EmptyDrops_CR / CellRanger2 / TopCells"
+    },
+    "best_for": ["Open-source 10x data processing", "Custom barcode schemes", "HPC environments", "Pipeline integration"],
+    "limitations": ["Less polished QC reports than CellRanger", "Requires manual barcode whitelist", "No built-in web summary"],
+    "citation": "Kaminow B, Yunusov D, Dobin A. bioRxiv 2021;2021.05.05.442755"
+  },
+  {
+    "tool_name": "Harmony Integration",
+    "category": "integration",
+    "description": "Fast and memory-efficient batch correction for single-cell data using iterative clustering and linear correction in PCA space.",
+    "language": "R / Python",
+    "input_format": "PCA embeddings + batch labels",
+    "output_format": "Corrected PCA embeddings (harmony embeddings)",
+    "key_features": ["Fast iterative correction", "Works in PCA space (lightweight)", "Preserves biological variation", "Multiple batch variables simultaneously", "Available in both R and Python"],
+    "parameters": {
+      "theta": "2 (diversity clustering penalty)",
+      "lambda": "1 (ridge regression penalty)",
+      "nclust": 100,
+      "max_iter_harmony": 10,
+      "sigma": 0.1
+    },
+    "best_for": ["Quick batch correction", "Large datasets with multiple batches", "Seurat/Scanpy integration workflows"],
+    "limitations": ["Linear correction may miss complex batch effects", "Over-correction possible with high theta", "Embedding-level only (no corrected expression)"],
+    "citation": "Korsunsky I et al. Nature Methods 2019;16:1289-1296"
+  },
+  {
+    "tool_name": "scVI (Single-cell Variational Inference)",
+    "category": "integration",
+    "description": "Deep generative model for single-cell RNA-seq data analysis using variational autoencoders for batch correction, normalization, and differential expression.",
+    "language": "Python (scvi-tools)",
+    "input_format": "AnnData object with raw counts",
+    "output_format": "Latent space embeddings, denoised expression, differential expression results",
+    "key_features": ["Probabilistic framework", "Joint batch correction and normalization", "Uncertainty quantification", "Transfer learning", "GPU acceleration", "scANVI for semi-supervised annotation"],
+    "parameters": {
+      "n_latent": 10,
+      "n_layers": 1,
+      "n_hidden": 128,
+      "dropout_rate": 0.1,
+      "gene_likelihood": "zinb / nb",
+      "max_epochs": 400
+    },
+    "best_for": ["Complex batch effects", "Large atlas integration", "Probabilistic DE analysis", "Transfer learning to new datasets"],
+    "limitations": ["Requires GPU for large datasets", "Training time", "Hyperparameter sensitivity", "Black-box nature of deep learning"],
+    "citation": "Lopez R et al. Nature Methods 2018;15:1053-1058"
+  },
+  {
+    "tool_name": "UMAP",
+    "category": "visualization",
+    "description": "Uniform Manifold Approximation and Projection for dimension reduction, preserving both local and global structure for single-cell visualization.",
+    "language": "Python (umap-learn) / R (uwot)",
+    "input_format": "High-dimensional embeddings (PCA, Harmony, scVI latent)",
+    "output_format": "2D/3D coordinates for visualization",
+    "key_features": ["Preserves local and global structure", "Deterministic with fixed seed", "Scalable to millions of cells", "Parametric version available", "Standard for single-cell visualization"],
+    "parameters": {
+      "n_neighbors": 15,
+      "min_dist": 0.5,
+      "metric": "euclidean / cosine",
+      "n_components": 2,
+      "spread": 1.0
+    },
+    "best_for": ["Standard single-cell visualization", "Cluster visualization", "Trajectory visualization"],
+    "limitations": ["Not suitable for quantitative distance interpretation", "Sensitive to n_neighbors and min_dist", "Can create artificial clusters", "Run-to-run variability without seed"],
+    "citation": "McInnes L, Healy J, Melville J. arXiv 2018;1802.03426"
+  },
+  {
+    "tool_name": "t-SNE",
+    "category": "visualization",
+    "description": "t-distributed Stochastic Neighbor Embedding for nonlinear dimension reduction, emphasizing local structure preservation for cluster visualization.",
+    "language": "Python (sklearn / openTSNE) / R (Rtsne)",
+    "input_format": "High-dimensional embeddings (PCA)",
+    "output_format": "2D/3D coordinates",
+    "key_features": ["Strong local structure preservation", "Cluster separation", "FIt-SNE for scalability", "Well-established in single-cell field"],
+    "parameters": {
+      "perplexity": "30 (5-50 range)",
+      "learning_rate": "n_cells / 12",
+      "n_iter": 1000,
+      "early_exaggeration": 12,
+      "metric": "euclidean"
+    },
+    "best_for": ["Cluster-focused visualization", "Identifying rare populations", "Publication figures"],
+    "limitations": ["Does not preserve global structure", "Slow for large datasets without FIt-SNE", "Perplexity-sensitive", "Distances between clusters not meaningful"],
+    "citation": "van der Maaten L, Hinton G. JMLR 2008;9:2579-2605"
+  },
+  {
+    "tool_name": "Leiden Clustering",
+    "category": "clustering",
+    "description": "Community detection algorithm for graph-based clustering that guarantees well-connected communities, improving upon the Louvain algorithm.",
+    "language": "Python (leidenalg) / R (igraph)",
+    "input_format": "k-nearest neighbor graph (from PCA/Harmony embeddings)",
+    "output_format": "Cluster assignments per cell",
+    "key_features": ["Guaranteed connected communities", "Resolution parameter for granularity control", "Fast on large graphs", "Default in Scanpy", "Modularity optimization"],
+    "parameters": {
+      "resolution": "0.5-2.0",
+      "n_neighbors": 15,
+      "n_iterations": -1,
+      "partition_type": "RBConfigurationVertexPartition"
+    },
+    "best_for": ["Standard single-cell clustering", "Identifying cell populations", "Multi-resolution analysis"],
+    "limitations": ["Resolution parameter requires tuning", "May over-cluster rare populations", "Graph construction affects results"],
+    "citation": "Traag VA, Waltman L, van Eck NJ. Scientific Reports 2019;9:5233"
+  },
+  {
+    "tool_name": "SingleR Annotation",
+    "category": "annotation",
+    "description": "Reference-based automatic cell type annotation using correlation of single-cell expression profiles with bulk reference transcriptomic datasets.",
+    "language": "R (Bioconductor)",
+    "input_format": "Normalized expression matrix + reference dataset (e.g., HPCA, DICE, ImmGen)",
+    "output_format": "Cell type labels with confidence scores, pruned labels for low-confidence assignments",
+    "key_features": ["Automated annotation", "Multiple built-in references", "Per-cell and per-cluster mode", "Fine and coarse label granularity", "No training required"],
+    "parameters": {
+      "ref": "HumanPrimaryCellAtlasData / DatabaseImmuneCellExpressionData / MonacoImmuneData",
+      "labels": "reference cell type labels",
+      "de.method": "classic / wilcox / t",
+      "prune": true
+    },
+    "best_for": ["Quick automated cell type annotation", "Cross-referencing with known cell types", "Immune cell subtype identification"],
+    "limitations": ["Accuracy depends on reference quality", "Novel cell types not in reference will be misclassified", "Bulk reference may not capture single-cell heterogeneity"],
+    "citation": "Aran D et al. Nature Immunology 2019;20:163-172"
+  },
+  {
+    "tool_name": "CellTypist",
+    "category": "annotation",
+    "description": "Machine learning-based cell type classification using logistic regression models trained on curated single-cell reference atlases with hierarchical cell type ontology.",
+    "language": "Python",
+    "input_format": "AnnData object with normalized expression",
+    "output_format": "Predicted cell type labels, probability scores, decision matrix",
+    "key_features": ["Pre-trained models for 100+ cell types", "Immune cell atlas models", "Multi-label classification", "Majority voting across cells", "Cell ontology integration", "Over-clustering guard"],
+    "parameters": {
+      "model": "Immune_All_Low / Immune_All_High / custom",
+      "majority_voting": true,
+      "over_clustering": "leiden_2.0",
+      "min_prop": 0.0
+    },
+    "best_for": ["Immune cell subtype annotation", "Automated atlas-level annotation", "Python/Scanpy workflows"],
+    "limitations": ["Limited to cell types in training data", "Logistic regression may miss complex patterns", "Model updates lag behind new cell types"],
+    "citation": "Dominguez Conde C et al. Science 2022;376:eabl5197"
+  },
+  {
+    "tool_name": "scVelo (RNA Velocity)",
+    "category": "trajectory",
+    "description": "RNA velocity analysis using the ratio of unspliced to spliced mRNA to infer the future state of individual cells and reconstruct developmental dynamics.",
+    "language": "Python",
+    "input_format": "AnnData object with spliced/unspliced counts (from velocyto or STARsolo)",
+    "output_format": "Velocity vectors, velocity embedding stream plot, latent time, driver genes",
+    "key_features": ["Dynamical model for velocity estimation", "Latent time inference", "Velocity confidence scores", "Driver gene identification", "Stochastic and deterministic modes"],
+    "parameters": {
+      "mode": "stochastic / deterministic / dynamical",
+      "n_top_genes": 2000,
+      "min_shared_counts": 30,
+      "n_neighbors": 30,
+      "fit_scaling": true
+    },
+    "best_for": ["Inferring cell state transitions", "Developmental trajectory direction", "Identifying fate-decision drivers"],
+    "limitations": ["Assumes steady-state or dynamical model", "Noisy for non-developmental processes", "Requires spliced/unspliced quantification", "Interpretation can be ambiguous"],
+    "citation": "Bergen V et al. Nature Biotechnology 2020;38:1408-1414"
+  },
+  {
+    "tool_name": "Monocle3 Trajectory",
+    "category": "trajectory",
+    "description": "Trajectory analysis using UMAP and reversed graph embedding to learn principal graphs representing developmental trajectories with branching.",
+    "language": "R",
+    "input_format": "cell_data_set object with expression and metadata",
+    "output_format": "Pseudotime values, trajectory graph, branch points, trajectory-variable genes",
+    "key_features": ["Complex branching trajectories", "Graph-based learning", "Differential expression along trajectory", "Partition-based trajectory", "3D trajectory support"],
+    "parameters": {
+      "reduction_method": "UMAP",
+      "cluster_cells": "leiden",
+      "learn_graph": "principal graph",
+      "order_cells": "root node selection",
+      "use_partition": true
+    },
+    "best_for": ["Complex developmental trajectories", "Branching fate decisions", "Large-scale trajectory analysis"],
+    "limitations": ["Root cell selection is manual", "Sensitive to UMAP parameters", "May connect unrelated clusters", "Trajectory interpretation requires expertise"],
+    "citation": "Cao J et al. Nature 2019;566:496-502"
+  },
+  {
+    "tool_name": "CellChat",
+    "category": "communication",
+    "description": "Inference and analysis of cell-cell communication from single-cell data using a curated database of ligand-receptor interactions including multimeric complexes.",
+    "language": "R",
+    "input_format": "Normalized expression matrix + cell type annotations",
+    "output_format": "Communication networks, signaling pathways, ligand-receptor pairs, network centrality scores",
+    "key_features": ["Curated L-R database (CellChatDB)", "Multimeric complex support", "Communication probability modeling", "Pathway-level and network-level analysis", "Comparison between conditions"],
+    "parameters": {
+      "type": "triMean / truncatedMean / median",
+      "trim": 0.1,
+      "population.size": true,
+      "min.cells": 10,
+      "thresh": 0.05
+    },
+    "best_for": ["Cell-cell communication analysis", "Tumor microenvironment interactions", "Immune-stromal crosstalk"],
+    "limitations": ["Depends on database completeness", "Requires accurate cell annotation", "Spatial information not used (inferred)", "Assumes expression correlates with protein"],
+    "citation": "Jin S et al. Nature Communications 2021;12:1088"
+  },
+  {
+    "tool_name": "SCENIC (Single-Cell Regulatory Network Inference and Clustering)",
+    "category": "regulatory",
+    "description": "Reconstructs gene regulatory networks (regulons) from scRNA-seq data by combining co-expression analysis with motif enrichment (RcisTarget) and activity scoring (AUCell).",
+    "language": "R (SCENIC) / Python (pySCENIC)",
+    "input_format": "Expression matrix (genes x cells)",
+    "output_format": "Regulon list, regulon activity scores (AUC matrix), GRN (gene regulatory network)",
+    "key_features": ["Transcription factor regulon inference", "Motif-based validation (RcisTarget)", "Per-cell regulon activity (AUCell)", "Cross-species support", "SCENIC+ (multimodal with ATAC)"],
+    "parameters": {
+      "co_expression": "GRNBoost2 / GENIE3",
+      "motif_db": "hg38_refseq-r80 / mm10_refseq-r80",
+      "nes_threshold": 3.0,
+      "auc_threshold": 0.05,
+      "min_regulon_genes": 20
+    },
+    "best_for": ["Gene regulatory network inference", "Transcription factor activity analysis", "Cell state characterization by regulons"],
+    "limitations": ["Computationally intensive (GRNBoost2)", "Motif database limitations", "False positives in co-expression", "Requires large cell numbers"],
+    "citation": "Aibar S et al. Nature Methods 2017;14:1083-1086"
+  },
+  {
+    "tool_name": "ArchR",
+    "category": "epigenomics",
+    "description": "Comprehensive R package for single-cell ATAC-seq analysis including quality control, dimensionality reduction, clustering, peak calling, and multi-omic integration.",
+    "language": "R",
+    "input_format": "Fragment files (10x scATAC), Arrow files",
+    "output_format": "ArchRProject, peak matrix, gene score matrix, co-accessibility, footprinting results",
+    "key_features": ["Arrow file format for scalability", "Iterative LSI dimensionality reduction", "MACS2 peak calling integration", "Gene score imputation", "Footprinting analysis", "Integration with scRNA-seq"],
+    "parameters": {
+      "minTSS": 4,
+      "minFrags": 1000,
+      "nIterations": 2,
+      "resolution": 0.5,
+      "addGroupCoverages_params": "default",
+      "pathToMacs2": "macs2"
+    },
+    "best_for": ["Single-cell ATAC-seq analysis", "Chromatin accessibility profiling", "Multi-omic integration (RNA + ATAC)", "TF motif analysis"],
+    "limitations": ["R only", "High memory for large datasets", "Arrow file management complexity", "Requires MACS2 installation"],
+    "citation": "Granja JM et al. Nature Genetics 2021;53:403-411"
+  }
+]
